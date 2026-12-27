@@ -1,0 +1,7 @@
+Con oneTBB|uantibibí no creas hilos tú. Dices qué se puede repartir y la biblioteca lo divide en tareas. Un bucle pasa a ser parallel_for.|párale-for. Cada vuelta es una función sin nombre, llamada lambda, que multiplica un número por dos. Las dos tareas se reparten las casillas.
+Como el orden no está garantizado, cada vuelta tiene que ser independiente. Aquí cada una toca solo la suya. Pero si una casilla necesitara el resultado de la anterior, no se podría repartir sin más.
+Para sumar se usa parallel_reduce.|párale-ridiús. Recibe cuatro cosas. Un rango, que dice qué posiciones. La identidad, el valor de partida que no cambia nada: en la suma, cero. Cómo sumar un trozo. Y cómo juntar dos resultados.
+Mira cómo trabaja. La primera tarea suma uno y dos, y le salen tres. La segunda suma tres y cuatro, y le salen siete. Al final se combinan los dos parciales y queda diez. Nadie comparte el acumulador.
+¿Y por qué no un bucle repartido con un cerrojo? Funcionaría, pero cada suma tendría que esperar su turno, y acabarías sumando de uno en uno. Así cada tarea suma en su propia caja y solo se juntan al final. Nadie espera.
+Si tienes dos trabajos distintos, usa parallel_invoke.|párale-invouk. Le pasas dos lambdas, que son funciones sin nombre. Una busca el mínimo y la otra el máximo. El programa no pasa de esa línea hasta que acaban las dos.
+Te toca. Completa los cinco huecos sin mirar atrás.

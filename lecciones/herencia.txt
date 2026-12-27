@@ -1,0 +1,7 @@
+Esta es la clase vecnum: su resumen es la suma. Ahora vecmax hereda de ella. Un vecmax es un vecnum, con todo lo del padre, pero su resumen es el máximo. Si una función pide un vecnum y le paso m,|eme, ¿qué sale?
+Sale ocho, la suma. Sin virtual, el compilador solo mira el tipo de la referencia, que es vecnum. La solución es escribir virtual delante de la función en el padre. Así decide el objeto de verdad. ¿Qué saldrá ahora?
+Sale cinco. El objeto es un vecmax y manda su versión. En el hijo escribimos override,|overráid, y el compilador comprueba que de verdad sustituyes una función virtual. Si la escribes mal, no compila, en lugar de fallar en silencio.
+Ahora el hijo pide memoria propia. Creamos un vecmax con new,|niu, pero lo guardamos en un puntero de tipo vecnum. Luego hacemos delete,|dilít, y el destructor del padre no es virtual. ¿Qué crees que pasa?
+Es comportamiento no definido: C|ce más más no promete nada. Lo normal es que solo limpie el padre y lo del hijo se pierda. Con destructor virtual, limpia el hijo y luego el padre. Con resumen igual a cero, vecnum es abstracta: no admite objetos.
+¿Y por qué no es todo virtual siempre? Porque cuesta un poco: cada objeto guarda una señal hacia sus funciones, y en cada llamada hay que consultarla. La regla: si vas a borrar un hijo desde un puntero al padre, destructor virtual.
+Te toca. Completa los cinco huecos sin mirar atrás.

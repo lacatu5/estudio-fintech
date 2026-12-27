@@ -1,0 +1,8 @@
+Nuestro vector no sabe qué son los corchetes. Se lo enseñamos con una función miembro. Escribir a corchete uno es llamarla. Hay dos versiones: una acaba en const,|const, la otra no. ¿Cuál puede usar un vector constante?
+La que promete no cambiar nada devuelve una copia del número. La otra devuelve una referencia, con el signo ampersand.|ampersán. Es la casilla misma. Por eso a corchete uno igual a siete cambia el vector.
+Ahora c|ce igual a a más b.|be. Aquí el más es una función libre, fuera de la clase. Recibe los dos vectores sin copiarlos ni tocarlos. Crea un resultado nuevo, suma casilla a casilla y lo devuelve.
+¿Por qué la suma devuelve un vector entero y no una referencia? Porque r|erre nace dentro de la función y muere al salir. Una referencia señalaría algo que ya no existe. Por eso el resultado se entrega, no se señala.
+Falta sacar un vector por pantalla, con dos signos de menor. A la izquierda está cout,|ceaut, el objeto de la salida, que no es un vector nuestro. ¿Puede ser este operador una función miembro?
+No, porque en un miembro lo de la izquierda es nuestro objeto. Así que va fuera. Recibe la salida y el vector. Escribe número a número usando los corchetes, y devuelve la salida para poder encadenar.
+¿Y por qué devolver la salida? La línea se lee de izquierda a derecha. Primero se hace la salida con el vector. Como eso devuelve la salida, el siguiente trozo vuelve a tener dónde escribir. Si no devolviera nada, la cadena se rompería.
+Te toca. Completa los cinco huecos sin mirar atrás.

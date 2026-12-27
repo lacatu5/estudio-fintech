@@ -1,0 +1,7 @@
+Un hilo es un trabajador más. Aquí v|uve es un vecnum con un cinco y un siete. Creamos un hilo llamado a, que suma el cinco en total y arranca solo. Otro hilo, b,|be, suma el siete. Con join,|yoin, el programa principal los espera.
+Sumar algo en total parece un solo paso, pero son tres: leer lo que hay, sumar y guardar. Y los dos hilos usan la misma caja a la vez. Antes de verlo, piensa. ¿Qué puede quedar en total?
+Mira. El hilo a lee un cero. El hilo b|be también lee un cero. Ahora a guarda cinco. Y b|be guarda siete encima. El cinco se ha perdido. Esto es una carrera de datos: dos hilos, un dato y alguien escribe. El programa está mal.
+La solución es un cerrojo. El hilo a lo coge con un lock_guard.|lokgard. Mientras tanto, b|be espera. Solo a puede sumar. Al cerrarse la llave, el cerrojo se suelta solo. Entonces entra b.|be. De uno en uno, el total es doce.
+Si lo compartido es solo un número, como un contador, hay otra opción: atomic.|atómic. Sumar uno pasa a ser un único paso que nadie puede partir. Sin cerrojo, el primero suma uno y el segundo suma otro.
+¿Y por qué lock_guard,|lokgard, y no cerrar y abrir a mano? Porque si en medio salta una excepción, la línea de abrir no se ejecuta y los demás esperan para siempre. El lock_guard|lokgard abre solo al salir de las llaves, pase lo que pase.
+Te toca. Completa los cinco huecos sin mirar atrás.

@@ -1,0 +1,7 @@
+Este vecnum guarda su bloque en un unique_ptr.|iúnic. Es un puntero que además es el dueño de lo que señala. Fíjate: no hemos escrito destructor. Aquí está a, con tres números. Si a muere ahora, ¿qué pasa?
+El bloque se libera solo, sin que escribas nada. Volvamos atrás, con a viva. Ahora queremos crear b|be copiando a. Pero unique|iúnic solo admite un dueño. ¿Qué crees que hace el compilador con esa copia?
+No compila. Dos dueños liberarían dos veces. Lo que sí se puede es mover, con move.|muv. Entonces b|be se queda con la dirección y no se copia ningún número. Y en a, después de mover, ¿qué queda?
+Queda nulo. El tamaño no cambia solo: el constructor de movimiento lo pone a cero. Otro puntero, shared_ptr,|shérd, admite varios dueños y lleva un contador. Si p crea el vector y q|cu es una copia de p, marca dos. Si muere q,|cu, ¿se libera?
+No se libera. El contador baja a uno, porque p todavía usa el vector. Cuando muere p, el contador llega a cero, y entonces sí se libera. El último dueño que se va es el que limpia.
+¿Y cuál usas? Si el bloque tiene un solo dueño, como en nuestro vector, unique:|iúnic: no cuesta nada más que un puntero. Si de verdad lo necesitan varios y no sabes quién acabará el último, shared,|shérd, que paga por llevar la cuenta.
+Te toca. Completa los cinco huecos sin mirar atrás.

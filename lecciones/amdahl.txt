@@ -1,0 +1,6 @@
+Un programa tarda cien segundos. Ochenta se pueden repartir entre procesadores y veinte no. Cada casilla son veinte segundos. Ahora ponemos cuatro procesadores en la parte que se reparte. Piensa antes de mirar. ¿Cuánto tarda?
+Cada casilla azul baja a cinco segundos, y los veinte no cambian. La fórmula usa F,|efe, lo que mejora, y S',|esprima, cuánto mejora. Abajo sumas cero coma dos más cero coma dos. Uno entre eso da dos coma cinco. Tardas cuarenta segundos, no cien.
+¿Y con infinitos procesadores? Lo azul baja a cero, pero los veinte segundos siguen ahí. La aceleración máxima es uno entre uno menos F.|efe. Aquí, cinco. Ese es el techo, aunque compres más máquinas.
+Gustafson|Gústafson hace otra cuenta: con más procesadores, más trabajo. Alfa es lo que no se reparte. Cuatro tardan cien segundos: veinte sin repartir y ochenta a la vez. Uno solo haría veinte más cuatro veces ochenta. La aceleración es tres coma cuatro.
+¿Por qué son dos fórmulas? Responden a preguntas distintas. Amdahl dice cuánto antes acabas el mismo trabajo, y la parte fija te frena. Gustafson dice cuánto más trabajo haces en el mismo tiempo. Mismo problema, Amdahl. Problema más grande, Gustafson.
+Te toca. Completa los seis huecos sin mirar atrás.

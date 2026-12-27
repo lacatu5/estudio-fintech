@@ -1,0 +1,8 @@
+Construimos vecnum, un vector de números. La palabra class crea un tipo nuevo. Guarda dos datos: un entero con el tamaño y un puntero a los números. Tras public va lo que se usa desde fuera, como el constructor, que los rellena.
+Creamos el objeto v|ve con un tres. Ese tres llega al parámetro n.|ene. Tras los dos puntos está la lista de inicialización, que da valor a cada dato en el momento de nacer, antes de entrar en las llaves. El tamaño recibe el valor de n,|ene, o sea, tres.
+La línea siguiente pide con new|niu un bloque en el montón, la memoria que se reserva a mano. Caben n|ene números con decimales, y las llaves vacías los ponen a cero. El puntero guarda la dirección del bloque. El objeto ya está listo.
+Al llegar a la llave de cierre, v|ve muere y sus datos desaparecen. Solo con eso, el bloque se quedaría sin dueño: una fuga, memoria perdida. Por eso escribimos el destructor, que empieza por una virgulilla. Se ejecuta solo y libera el bloque.
+¿En qué orden se rellenan los datos? No en el que escribas la lista, sino en el orden en que están declarados en la clase. Aquí primero el tamaño y después el puntero. Escribe la lista igual, o el compilador te avisará.
+¿Y por qué las llaves vacías después de new?|niu? Sin ellas, las casillas traen lo que hubiera antes en esa memoria, que es basura. Con ellas empiezan en cero. En la copia no hacen falta, porque enseguida vas a escribir encima de todas.
+Falta la palabra explicit. Un constructor con un solo dato también sirve para convertir un número en vector. Aquí la función usa recibe un vecnum. Sin explicit, pasarle un cinco crearía cinco casillas sin que lo pidas. Con ella, eso no compila.
+Te toca. Completa los cinco huecos sin mirar atrás.

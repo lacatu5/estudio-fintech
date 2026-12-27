@@ -1,0 +1,107 @@
+[
+ {
+  "id": "basico",
+  "orden": 1,
+  "titulo": "Variables, decisiones y bucles",
+  "pasos": 7,
+  "segundos": 105
+ },
+ {
+  "id": "punteros",
+  "orden": 2,
+  "titulo": "Cajas, referencias y punteros",
+  "pasos": 8,
+  "segundos": 109
+ },
+ {
+  "id": "constructores",
+  "orden": 3,
+  "titulo": "Constructor y destructor",
+  "pasos": 8,
+  "segundos": 120
+ },
+ {
+  "id": "copia",
+  "orden": 4,
+  "titulo": "El constructor de copia",
+  "pasos": 7,
+  "segundos": 79
+ },
+ {
+  "id": "asignacion",
+  "orden": 5,
+  "titulo": "El operador de asignación",
+  "pasos": 7,
+  "segundos": 110
+ },
+ {
+  "id": "movimiento",
+  "orden": 6,
+  "titulo": "El movimiento",
+  "pasos": 8,
+  "segundos": 115
+ },
+ {
+  "id": "excepciones",
+  "orden": 7,
+  "titulo": "Excepciones y garantías",
+  "pasos": 7,
+  "segundos": 93
+ },
+ {
+  "id": "operadores",
+  "orden": 8,
+  "titulo": "Los operadores de vecnum",
+  "pasos": 8,
+  "segundos": 106
+ },
+ {
+  "id": "inteligentes",
+  "orden": 9,
+  "titulo": "Punteros inteligentes",
+  "pasos": 7,
+  "segundos": 95
+ },
+ {
+  "id": "herencia",
+  "orden": 10,
+  "titulo": "Herencia y virtual",
+  "pasos": 7,
+  "segundos": 99
+ },
+ {
+  "id": "plantillas",
+  "orden": 11,
+  "titulo": "Plantillas y lambdas",
+  "pasos": 7,
+  "segundos": 95
+ },
+ {
+  "id": "contenedores",
+  "orden": 12,
+  "titulo": "Vector, map e iteradores",
+  "pasos": 7,
+  "segundos": 94
+ },
+ {
+  "id": "hilos",
+  "orden": 13,
+  "titulo": "Hilos y carreras de datos",
+  "pasos": 7,
+  "segundos": 102
+ },
+ {
+  "id": "tbb",
+  "orden": 14,
+  "titulo": "Paralelismo con oneTBB",
+  "pasos": 7,
+  "segundos": 97
+ },
+ {
+  "id": "amdahl",
+  "orden": 15,
+  "titulo": "Amdahl y Gustafson",
+  "pasos": 6,
+  "segundos": 92
+ }
+]

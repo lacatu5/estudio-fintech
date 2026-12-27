@@ -1,0 +1,7 @@
+Un vector es una fila de casillas que crece sola. Un iterador es un dedo que señala una casilla. Con begin|biguín pides el dedo al primer número. Con end pides el otro. ¿Qué crees que señala end?
+Justo después del último. Ahí no hay nada, solo marca dónde parar. Con más más, el dedo avanza. Y sort,|sort, que ordena, recibe principio y final. Mira cómo quedan los números: el dedo sigue en su casilla, ahora con otro valor.
+Cuidado ahora. Imagina el bloque lleno, con tres sitios. Guardamos el dedo al primero y añadimos un nueve. Como no cabe, el vector pide un bloque más grande, copia todo y libera el viejo. ¿Adónde señala tu dedo?
+¿Y por qué el dedo no se entera de la mudanza? Porque guarda una dirección, no la posición. Cuando el vector se muda, los números van con él, pero tu dedo sigue señalando la casa vieja, que ya está vacía.
+A memoria liberada. El iterador ya no vale y hay que pedirlo otra vez. Ahora el map,|map, un diccionario de clave y valor. Contamos las palabras sol, mar y sol. Al recorrerlo, ¿en qué orden salen?
+Primero mar y después sol, porque el map siempre va ordenado por la clave. Cada palabra está una sola vez, con su cuenta. Si la clave no existe, los corchetes la crean con un cero antes de sumar.
+Te toca. Completa los cinco huecos sin mirar atrás.

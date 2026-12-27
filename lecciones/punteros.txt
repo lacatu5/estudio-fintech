@@ -1,0 +1,8 @@
+La memoria son cajas numeradas. Cada caja tiene una dirección, que es su número, y un valor. Aquí x|equis vale cuarenta y dos. La segunda línea crea otra caja, y,|ye, con una copia. Cambiar la copia no toca x.|equis.
+Ahora una referencia. Con el signo &,|ampersand, r|erre no es una caja nueva: es otro nombre para x.|equis. Por eso su flecha va a la misma caja. Si escribo un ocho en r,|erre, el ocho aparece en x.|equis.
+¿Y para qué quieres otro nombre? Para no copiar. Si una función recibe un vector sin ese signo, se copian todos sus números. Con una referencia trabaja sobre el original. Y si no quieres que lo cambie, añades const.|const.
+Un puntero es una caja que guarda la dirección de otra. El asterisco al declarar p|pe dice que es un puntero. Y &x|ampersand-equis significa la dirección de x.|equis. Así que p|pe guarda la dirección 0x10.|cero-equis-diez.
+Con el puntero ya creado, el asterisco significa otra cosa: sigue la flecha. Si leo así, veo el ocho. Si escribo un siete así, cambia la caja x,|equis, aunque no la he nombrado.
+Un puntero sí puede cambiar de caja. Si le doy la dirección de y,|ye, la flecha salta allí. Entonces, asterisco p|pe igual a cinco cambia la caja y.|ye. La primera sigue en siete. Una referencia, en cambio, nunca cambia de caja.
+No confundas dos cosas. Sin asterisco, mueves la flecha: p|pe pasa a mirar a otra caja y ningún número cambia. Con asterisco, sigues la flecha y cambias lo que hay al final. La flecha y la caja son cosas distintas.
+Te toca. Completa los cinco huecos sin mirar atrás.

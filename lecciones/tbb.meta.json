@@ -1,0 +1,1 @@
+{"orden": 14, "titulo": "Paralelismo con oneTBB", "entrada": "Repartir trabajo entre núcleos sin crear hilos: for, reduce e invoke. Al final lo escribes tú.", "tema": "c14"}

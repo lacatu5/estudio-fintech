@@ -1,0 +1,7 @@
+Queremos un vecnum de enteros y otro de decimales. En vez de escribir dos clases, escribimos un molde. T|te es un hueco para un tipo. Si pedimos uno de int|ent y otro de double,|dábol, ¿cuántas clases fabrica el compilador?
+Dos clases distintas. Ahora las lambdas, que son funciones sin nombre. Entre corchetes dices qué se llevan de fuera. La que llamamos copia se guarda el cinco. La que llamamos ref mira a k.|ka. Si k|ka pasa a uno, ¿qué dice copia con un tres?
+Dice falso. Copia guardó un cinco cuando nació, y tres no es mayor que cinco. Ref mira la variable de verdad, que ahora vale uno, así que dice verdadero. Por copia es una foto. Por referencia es una ventana.
+Una lambda se puede pasar a nuestro vecnum. La función cuenta recibe una condición y la prueba con cada número. El tipo de la lambda lo pone otra plantilla. Aquí a guarda uno, dos y tres, y k|ka vale uno. ¿Cuánto cuenta?
+Cuenta dos, porque el dos y el tres son mayores que uno. Un aviso final: si la lambda vive más que la variable que mira por referencia, leerá memoria muerta. En ese caso, captura por copia.
+¿Y por qué una plantilla se escribe entera en la cabecera? Porque el molde todavía no es código. El compilador necesita verlo entero para fabricar la versión de cada tipo. Si lo escondes en otro fichero, el programa no llega a montarse.
+Te toca. Completa los cinco huecos sin mirar atrás.

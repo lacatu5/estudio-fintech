@@ -1,0 +1,645 @@
+[
+{
+"id": "pc-ex-primos",
+"s": "c1",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe las funciones de un programa sobre números primos:<span class=\"mt-3 block text-base font-normal\">1. <code>bool es_primo(int n)</code>: dice si n es primo (0, 1 y los negativos no lo son).</span><span class=\"mt-3 block text-base font-normal\">2. <code>int cuenta_primos(int a, int b)</code>: cuántos primos hay entre a y b, los dos incluidos.</span>",
+"pi": "Para saber si es primo basta probar divisores hasta que d * d pase de n.",
+"sol": "bool es_primo(int n) {\n    if (n < 2) return false;\n    for (int d = 2; d * d <= n; ++d) {\n        if (n % d == 0) return false;\n    }\n    return true;\n}\n\nint cuenta_primos(int a, int b) {\n    int total = 0;\n    for (int n = a; n <= b; ++n) {\n        if (es_primo(n)) ++total;\n    }\n    return total;\n}",
+"cri": [
+"Descarta los menores que 2",
+"Prueba divisores con un bucle y el operador <code>%</code>",
+"Devuelve <code>false</code> en cuanto encuentra un divisor",
+"Cuenta incluyendo los dos extremos"
+],
+"x": "<p>Si un número tiene un divisor, tiene uno menor o igual que su raíz.</p>"
+},
+{
+"id": "pc-ex-notas",
+"s": "c2",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe las funciones para tratar las notas de una clase, guardadas en un <code>std::vector&lt;double&gt;</code>:<span class=\"mt-3 block text-base font-normal\">1. <code>media</code>: devuelve la media, o 0 si no hay notas.</span><span class=\"mt-3 block text-base font-normal\">2. <code>maxima</code>: devuelve la nota más alta; si no hay notas, lanza <code>std::invalid_argument</code>.</span><span class=\"mt-3 block text-base font-normal\">3. <code>aprobados</code>: devuelve un vector nuevo con las notas de 5 o más, sin cambiar el original.</span>",
+"pi": "Recibe el vector por referencia constante: no se copia y no se toca.",
+"sol": "#include <stdexcept>\n#include <vector>\n\ndouble media(const std::vector<double> & v) {\n    if (v.empty()) return 0.0;\n    double suma = 0.0;\n    for (double x : v) suma += x;\n    return suma / v.size();\n}\n\ndouble maxima(const std::vector<double> & v) {\n    if (v.empty()) throw std::invalid_argument(\"sin notas\");\n    double m = v[0];\n    for (double x : v) {\n        if (x > m) m = x;\n    }\n    return m;\n}\n\nstd::vector<double> aprobados(const std::vector<double> & v) {\n    std::vector<double> res;\n    for (double x : v) {\n        if (x >= 5.0) res.push_back(x);\n    }\n    return res;\n}",
+"cri": [
+"Las tres reciben <code>const std::vector&lt;double&gt; &amp;</code>",
+"Trata el vector vacío en <code>media</code> y en <code>maxima</code>",
+"La media divide en coma flotante",
+"<code>aprobados</code> construye otro vector con <code>push_back</code> y lo devuelve"
+],
+"x": "<p>La suma tiene que ser <code>double</code>: con <code>int</code> se perderían los decimales.</p>"
+},
+{
+"id": "pc-ex-intercambia",
+"s": "c3",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe tres funciones con punteros y referencias:<span class=\"mt-3 block text-base font-normal\">1. <code>intercambia_ref</code>: intercambia dos enteros usando referencias.</span><span class=\"mt-3 block text-base font-normal\">2. <code>intercambia_ptr</code>: lo mismo usando punteros; si alguno es nulo, no hace nada.</span><span class=\"mt-3 block text-base font-normal\">3. <code>int * copia(const int * v, int n)</code>: devuelve un array nuevo en el heap con los n elementos. Explica quién lo libera.</span>",
+"pi": "Con punteros se escribe *a para llegar al valor. Lo que se pide con new[] lo libera quien lo recibe, con delete[].",
+"sol": "void intercambia_ref(int & a, int & b) {\n    int t = a;\n    a = b;\n    b = t;\n}\n\nvoid intercambia_ptr(int * a, int * b) {\n    if (a == nullptr || b == nullptr) return;\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\n// quien llama debe liberar el resultado con delete[]\nint * copia(const int * v, int n) {\n    int * res = new int[n];\n    for (int i = 0; i < n; ++i) res[i] = v[i];\n    return res;\n}",
+"cri": [
+"La versión con referencias usa <code>int &amp;</code> y una variable temporal",
+"La de punteros comprueba <code>nullptr</code> y desreferencia con <code>*</code>",
+"<code>copia</code> reserva con <code>new int[n]</code> y copia elemento a elemento",
+"Dice que se libera con <code>delete[]</code>, y que lo hace quien llama"
+],
+"x": "<p>Devolver la dirección de un array local sería un error: deja de existir al salir de la función.</p>"
+},
+{
+"id": "pc-ex-cuenta",
+"s": "c4",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe una clase <code>Cuenta</code> bancaria que cumpla:<span class=\"mt-3 block text-base font-normal\">1. Se crea con el titular y un saldo inicial que, si no se da, es 0.</span><span class=\"mt-3 block text-base font-normal\">2. <code>ingresa(x)</code> suma x; si x no es positivo, lanza <code>std::invalid_argument</code>.</span><span class=\"mt-3 block text-base font-normal\">3. <code>retira(x)</code> resta x y devuelve <code>true</code>; si no hay saldo suficiente, no toca nada y devuelve <code>false</code>.</span><span class=\"mt-3 block text-base font-normal\">4. El saldo y el titular se pueden leer desde fuera, pero no cambiar.</span>",
+"pi": "Los datos van en private. Lo que solo lee se marca const.",
+"sol": "#include <stdexcept>\n#include <string>\n#include <utility>\n\nclass Cuenta {\npublic:\n    explicit Cuenta(std::string titular, double saldo = 0.0)\n        : titular_{std::move(titular)}, saldo_{saldo} {}\n\n    void ingresa(double x) {\n        if (x <= 0) throw std::invalid_argument(\"importe no positivo\");\n        saldo_ += x;\n    }\n\n    bool retira(double x) {\n        if (x <= 0 || x > saldo_) return false;\n        saldo_ -= x;\n        return true;\n    }\n\n    double saldo() const { return saldo_; }\n    const std::string & titular() const { return titular_; }\n\nprivate:\n    std::string titular_;\n    double saldo_;\n};",
+"cri": [
+"Los dos datos son <code>private</code>",
+"El constructor usa lista de inicialización y saldo por defecto",
+"<code>ingresa</code> lanza la excepción pedida",
+"<code>retira</code> comprueba el saldo antes de restar y devuelve <code>bool</code>",
+"Los métodos de lectura son <code>const</code>"
+],
+"x": "<p>Sin métodos que escriban directamente el saldo, nadie puede dejarlo en un valor imposible.</p>"
+},
+{
+"id": "pc-ex-pila",
+"s": "c6",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe una clase <code>Pila</code> de enteros con memoria dinámica (sin usar <code>std::vector</code>):<span class=\"mt-3 block text-base font-normal\">1. El constructor recibe la capacidad máxima.</span><span class=\"mt-3 block text-base font-normal\">2. <code>push(x)</code> apila; si está llena, lanza <code>std::length_error</code>.</span><span class=\"mt-3 block text-base font-normal\">3. <code>pop()</code> saca y devuelve el de arriba; si está vacía, lanza <code>std::out_of_range</code>.</span><span class=\"mt-3 block text-base font-normal\">4. Libera su memoria y se puede copiar sin que las dos pilas compartan datos.</span>",
+"pi": "Si la clase tiene un new, necesita destructor, constructor de copia y asignación de copia: la regla de tres.",
+"sol": "#include <algorithm>\n#include <stdexcept>\n\nclass Pila {\npublic:\n    explicit Pila(int cap) : cap_{cap}, datos_{new int[cap]} {}\n    ~Pila() { delete[] datos_; }\n\n    Pila(const Pila & o) : cap_{o.cap_}, n_{o.n_}, datos_{new int[o.cap_]} {\n        std::copy_n(o.datos_, n_, datos_);\n    }\n\n    Pila & operator=(const Pila & o) {\n        if (this == &o) return *this;\n        int * nuevo = new int[o.cap_];\n        std::copy_n(o.datos_, o.n_, nuevo);\n        delete[] datos_;\n        datos_ = nuevo;\n        cap_ = o.cap_;\n        n_ = o.n_;\n        return *this;\n    }\n\n    void push(int x) {\n        if (n_ == cap_) throw std::length_error(\"pila llena\");\n        datos_[n_++] = x;\n    }\n\n    int pop() {\n        if (n_ == 0) throw std::out_of_range(\"pila vacia\");\n        return datos_[--n_];\n    }\n\nprivate:\n    int cap_;\n    int n_ = 0;\n    int * datos_;\n};",
+"cri": [
+"Reserva con <code>new int[…]</code> y libera con <code>delete[]</code>",
+"Constructor de copia que pide un bloque nuevo",
+"Asignación de copia que no pierde memoria y devuelve <code>*this</code>",
+"<code>push</code> comprueba que no esté llena",
+"<code>pop</code> comprueba que no esté vacía y baja el contador"
+],
+"x": "<p>Sin la copia propia, las dos pilas apuntarían al mismo bloque y se borraría dos veces.</p>"
+},
+{
+"id": "pc-ex-buffer",
+"s": "c7",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe una clase <code>Buffer</code> que sea dueña de un array de <code>char</code> y que se pueda mover pero no copiar:<span class=\"mt-3 block text-base font-normal\">1. Constructor con el tamaño y destructor.</span><span class=\"mt-3 block text-base font-normal\">2. La copia queda prohibida.</span><span class=\"mt-3 block text-base font-normal\">3. Constructor y asignación de movimiento.</span><span class=\"mt-3 block text-base font-normal\">4. <code>size()</code> devuelve el tamaño (0 si se ha movido).</span>",
+"pi": "Para prohibir se usa = delete. Para mover, std::exchange deja al otro vacío en una línea.",
+"sol": "#include <cstddef>\n#include <utility>\n\nclass Buffer {\npublic:\n    explicit Buffer(std::size_t n) : n_{n}, datos_{new char[n]{}} {}\n    ~Buffer() { delete[] datos_; }\n\n    Buffer(const Buffer &) = delete;\n    Buffer & operator=(const Buffer &) = delete;\n\n    Buffer(Buffer && o) noexcept\n        : n_{std::exchange(o.n_, 0)}, datos_{std::exchange(o.datos_, nullptr)} {}\n\n    Buffer & operator=(Buffer && o) noexcept {\n        if (this == &o) return *this;\n        delete[] datos_;\n        n_ = std::exchange(o.n_, 0);\n        datos_ = std::exchange(o.datos_, nullptr);\n        return *this;\n    }\n\n    std::size_t size() const { return n_; }\n\nprivate:\n    std::size_t n_;\n    char * datos_;\n};",
+"cri": [
+"Declara la copia con <code>= delete</code>",
+"Los movimientos reciben <code>Buffer &amp;&amp;</code> y son <code>noexcept</code>",
+"El origen queda con <code>nullptr</code> y tamaño 0",
+"La asignación libera lo que tenía antes de quedarse con lo nuevo"
+],
+"x": "<p>Es el mismo comportamiento que tiene <code>unique_ptr</code>.</p>"
+},
+{
+"id": "pc-ex-dividir",
+"s": "c8",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe un programa que divida con control de errores:<span class=\"mt-3 block text-base font-normal\">1. Una excepción propia <code>DivisionPorCero</code> que herede de <code>std::runtime_error</code>.</span><span class=\"mt-3 block text-base font-normal\">2. <code>double divide(double a, double b)</code> que la lance si b es 0.</span><span class=\"mt-3 block text-base font-normal\">3. <code>int divide_todos(a, b, res)</code>: divide dos vectores elemento a elemento, guarda en <code>res</code> las divisiones posibles y devuelve cuántas fallaron.</span>",
+"pi": "El try va dentro del bucle: así un fallo no corta los demás.",
+"sol": "#include <algorithm>\n#include <stdexcept>\n#include <vector>\n\nclass DivisionPorCero : public std::runtime_error {\npublic:\n    DivisionPorCero() : std::runtime_error{\"division por cero\"} {}\n};\n\ndouble divide(double a, double b) {\n    if (b == 0.0) throw DivisionPorCero{};\n    return a / b;\n}\n\nint divide_todos(const std::vector<double> & a, const std::vector<double> & b,\n                 std::vector<double> & res) {\n    int fallos = 0;\n    for (std::size_t i = 0; i < std::min(a.size(), b.size()); ++i) {\n        try {\n            res.push_back(divide(a[i], b[i]));\n        } catch (const DivisionPorCero &) {\n            ++fallos;\n        }\n    }\n    return fallos;\n}",
+"cri": [
+"La excepción hereda de <code>std::runtime_error</code> y le pasa un mensaje",
+"Se lanza con <code>throw</code>",
+"Se captura por referencia constante",
+"El <code>try</code> está dentro del bucle",
+"No se sale de ningún vector"
+],
+"x": "<p>Capturar por valor copiaría la excepción y podría recortarla.</p>"
+},
+{
+"id": "pc-ex-nodos",
+"s": "c9",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe una lista enlazada de enteros usando <code>std::unique_ptr</code>:<span class=\"mt-3 block text-base font-normal\">1. Cada nodo tiene un valor y es dueño del siguiente.</span><span class=\"mt-3 block text-base font-normal\">2. <code>inserta(x)</code> añade por delante.</span><span class=\"mt-3 block text-base font-normal\">3. <code>suma()</code> recorre la lista y devuelve la suma.</span><span class=\"mt-3 block text-base font-normal\">4. No puede haber ningún <code>new</code> ni <code>delete</code>.</span>",
+"pi": "Para insertar delante, el nodo nuevo se queda con la cabeza actual usando std::move.",
+"sol": "#include <memory>\n#include <utility>\n\nclass Lista {\npublic:\n    void inserta(int x) {\n        auto nodo = std::make_unique<Nodo>();\n        nodo->valor = x;\n        nodo->sig = std::move(cabeza_);\n        cabeza_ = std::move(nodo);\n    }\n\n    int suma() const {\n        int total = 0;\n        for (const Nodo * p = cabeza_.get(); p != nullptr; p = p->sig.get()) {\n            total += p->valor;\n        }\n        return total;\n    }\n\nprivate:\n    struct Nodo {\n        int valor = 0;\n        std::unique_ptr<Nodo> sig;\n    };\n    std::unique_ptr<Nodo> cabeza_;\n};",
+"cri": [
+"El nodo tiene un <code>unique_ptr</code> al siguiente",
+"Crea nodos con <code>std::make_unique</code>",
+"Traspasa la propiedad con <code>std::move</code>",
+"Recorre con punteros crudos obtenidos con <code>get()</code>, sin ser dueño",
+"No escribe <code>delete</code>"
+],
+"x": "<p>Al destruir la lista se libera la cabeza, y cada nodo libera el siguiente.</p>"
+},
+{
+"id": "pc-ex-figuras",
+"s": "c10",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe una jerarquía de figuras:<span class=\"mt-3 block text-base font-normal\">1. Una clase abstracta <code>Figura</code> con <code>area()</code>.</span><span class=\"mt-3 block text-base font-normal\">2. <code>Rectangulo</code> y <code>Circulo</code> que la implementen.</span><span class=\"mt-3 block text-base font-normal\">3. Una función que reciba un <code>std::vector</code> de <code>unique_ptr&lt;Figura&gt;</code> y devuelva el área total.</span>",
+"pi": "Abstracta significa que tiene una función virtual pura (= 0). Si se borra por un puntero a la base, el destructor tiene que ser virtual.",
+"sol": "#include <memory>\n#include <vector>\n\nclass Figura {\npublic:\n    virtual ~Figura() = default;\n    virtual double area() const = 0;\n};\n\nclass Rectangulo : public Figura {\npublic:\n    Rectangulo(double a, double h) : a_{a}, h_{h} {}\n    double area() const override { return a_ * h_; }\nprivate:\n    double a_, h_;\n};\n\nclass Circulo : public Figura {\npublic:\n    explicit Circulo(double r) : r_{r} {}\n    double area() const override { return 3.14159265358979 * r_ * r_; }\nprivate:\n    double r_;\n};\n\ndouble area_total(const std::vector<std::unique_ptr<Figura>> & v) {\n    double total = 0.0;\n    for (const auto & f : v) total += f->area();\n    return total;\n}",
+"cri": [
+"<code>area()</code> es virtual pura y <code>const</code>",
+"El destructor de la base es <code>virtual</code>",
+"Las derivadas heredan con <code>public</code> y usan <code>override</code>",
+"El vector guarda punteros, no objetos",
+"Recorre con <code>const auto &amp;</code> y llama con <code>-&gt;</code>"
+],
+"x": "<p>Un <code>vector&lt;Figura&gt;</code> no es posible: la clase es abstracta.</p>"
+},
+{
+"id": "pc-ex-plantilla",
+"s": "c11",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe código genérico:<span class=\"mt-3 block text-base font-normal\">1. Una plantilla <code>maximo(a, b)</code> que sirva para cualquier tipo comparable.</span><span class=\"mt-3 block text-base font-normal\">2. Una plantilla <code>cuenta_si(v, pred)</code> que cuente los elementos del vector que cumplen el predicado.</span><span class=\"mt-3 block text-base font-normal\">3. Con ella, cuenta cuántos números de un vector son mayores que un límite que está en una variable.</span>",
+"pi": "La lambda necesita capturar la variable del límite: [limite].",
+"sol": "#include <vector>\n\ntemplate <typename T>\nT maximo(const T & a, const T & b) {\n    return (a < b) ? b : a;\n}\n\ntemplate <typename T, typename P>\nint cuenta_si(const std::vector<T> & v, P pred) {\n    int total = 0;\n    for (const T & x : v) {\n        if (pred(x)) ++total;\n    }\n    return total;\n}\n\nint mayores_que(const std::vector<int> & v, int limite) {\n    return cuenta_si(v, [limite](int x) { return x > limite; });\n}",
+"cri": [
+"Usa <code>template &lt;typename T&gt;</code>",
+"<code>maximo</code> solo necesita <code>operator&lt;</code> o <code>&gt;</code>",
+"El predicado es un parámetro de plantilla",
+"La lambda captura el límite",
+"Devuelve el contador"
+],
+"x": "<p>Con <code>[]</code> vacío no compilaría: la lambda no vería <code>limite</code>.</p>"
+},
+{
+"id": "pc-ex-frecuencias",
+"s": "c12",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe las funciones para analizar palabras:<span class=\"mt-3 block text-base font-normal\">1. <code>frecuencias</code>: recibe un <code>std::vector&lt;std::string&gt;</code> y devuelve un <code>std::map</code> con las veces que sale cada una.</span><span class=\"mt-3 block text-base font-normal\">2. <code>mas_repetida</code>: devuelve la palabra que más sale; en empate, la primera por orden alfabético; si no hay palabras, la cadena vacía.</span>",
+"pi": "mapa[p] crea la entrada a 0 si no existe, así que ++mapa[p] basta. El map ya está ordenado por clave.",
+"sol": "#include <map>\n#include <string>\n#include <vector>\n\nstd::map<std::string, int> frecuencias(const std::vector<std::string> & v) {\n    std::map<std::string, int> m;\n    for (const auto & p : v) ++m[p];\n    return m;\n}\n\nstd::string mas_repetida(const std::vector<std::string> & v) {\n    std::string mejor;\n    int veces = 0;\n    for (const auto & [palabra, n] : frecuencias(v)) {\n        if (n > veces) {\n            mejor = palabra;\n            veces = n;\n        }\n    }\n    return mejor;\n}",
+"cri": [
+"Usa <code>std::map&lt;std::string, int&gt;</code>",
+"Cuenta con <code>++m[p]</code> o equivalente",
+"Recorre los pares clave y valor",
+"Resuelve el empate por orden alfabético",
+"Funciona con el vector vacío"
+],
+"x": "<p>Al recorrer el map en orden y cambiar solo con <code>&gt;</code> estricto, el empate lo gana la primera.</p>"
+},
+{
+"id": "pc-ex-limpia",
+"s": "c12",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe una función <code>void limpia(std::vector&lt;int&gt; &amp; v)</code> que, sobre el mismo vector:<span class=\"mt-3 block text-base font-normal\">1. Quite los números negativos.</span><span class=\"mt-3 block text-base font-normal\">2. Lo deje ordenado de menor a mayor.</span><span class=\"mt-3 block text-base font-normal\">3. Quite los repetidos.</span>",
+"pi": "remove_if y unique no achican el vector: hay que llamar después a erase.",
+"sol": "#include <algorithm>\n#include <vector>\n\nvoid limpia(std::vector<int> & v) {\n    v.erase(std::remove_if(v.begin(), v.end(), [](int x) { return x < 0; }), v.end());\n    std::sort(v.begin(), v.end());\n    v.erase(std::unique(v.begin(), v.end()), v.end());\n}",
+"cri": [
+"Recibe el vector por referencia",
+"Quita los negativos con <code>erase</code> y <code>remove_if</code> (o un bucle con iteradores correcto)",
+"Ordena con <code>std::sort</code>",
+"Ordena antes de usar <code>unique</code>",
+"Borra la cola con <code>erase</code>"
+],
+"x": "<p><code>unique</code> solo quita repetidos que estén seguidos, por eso se ordena antes.</p>"
+},
+{
+"id": "pc-ex-contador",
+"s": "c13",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe un programa con hilos:<span class=\"mt-3 block text-base font-normal\">1. Una clase <code>Contador</code> segura para usar desde varios hilos, con <code>suma()</code> y <code>valor()</code>.</span><span class=\"mt-3 block text-base font-normal\">2. Una función <code>cuenta(int hilos, int veces)</code> que lance esos hilos, cada uno sume <code>veces</code> veces, espere a todos y devuelva el total.</span>",
+"pi": "Un mutex protege el dato y lock_guard lo suelta solo. Hay que hacer join de todos.",
+"sol": "#include <mutex>\n#include <thread>\n#include <vector>\n\nclass Contador {\npublic:\n    void suma() {\n        std::lock_guard<std::mutex> g{m_};\n        ++n_;\n    }\n    long valor() const {\n        std::lock_guard<std::mutex> g{m_};\n        return n_;\n    }\nprivate:\n    mutable std::mutex m_;\n    long n_ = 0;\n};\n\nlong cuenta(int hilos, int veces) {\n    Contador c;\n    std::vector<std::thread> v;\n    for (int h = 0; h < hilos; ++h) {\n        v.emplace_back([&c, veces] {\n            for (int i = 0; i < veces; ++i) c.suma();\n        });\n    }\n    for (auto & t : v) t.join();\n    return c.valor();\n}",
+"cri": [
+"El dato está protegido con un <code>mutex</code> (o es <code>atomic</code>)",
+"Usa <code>lock_guard</code> y no <code>lock</code> a mano",
+"Guarda los hilos en un vector",
+"Hace <code>join</code> de todos antes de leer",
+"El contador llega a los hilos por referencia"
+],
+"x": "<p>Sin protección, dos hilos pueden leer el mismo valor y se pierde una suma.</p>"
+},
+{
+"id": "pc-ex-cola",
+"s": "c13",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe una cola para un productor y un consumidor:<span class=\"mt-3 block text-base font-normal\">1. <code>mete(x)</code> añade un número y avisa.</span><span class=\"mt-3 block text-base font-normal\">2. <code>saca()</code> espera, sin gastar CPU, hasta que haya algo, y lo devuelve.</span><span class=\"mt-3 block text-base font-normal\">3. La cola es segura entre hilos.</span>",
+"pi": "Espera sin gastar CPU = std::condition_variable. wait necesita unique_lock y un predicado.",
+"sol": "#include <condition_variable>\n#include <mutex>\n#include <queue>\n\nclass Cola {\npublic:\n    void mete(int x) {\n        {\n            std::lock_guard<std::mutex> g{m_};\n            q_.push(x);\n        }\n        cv_.notify_one();\n    }\n\n    int saca() {\n        std::unique_lock<std::mutex> g{m_};\n        cv_.wait(g, [this] { return !q_.empty(); });\n        int x = q_.front();\n        q_.pop();\n        return x;\n    }\n\nprivate:\n    std::mutex m_;\n    std::condition_variable cv_;\n    std::queue<int> q_;\n};",
+"cri": [
+"Tiene <code>mutex</code> y <code>condition_variable</code>",
+"<code>mete</code> bloquea, añade y llama a <code>notify_one</code>",
+"<code>saca</code> usa <code>unique_lock</code>",
+"<code>wait</code> lleva predicado",
+"Lee con <code>front</code> y quita con <code>pop</code>"
+],
+"x": "<p>El predicado evita seguir adelante con la cola vacía si el hilo se despierta solo.</p>"
+},
+{
+"id": "pc-ex-mitades",
+"s": "c13",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe <code>long suma_paralela(const std::vector&lt;int&gt; &amp; v)</code> que:<span class=\"mt-3 block text-base font-normal\">1. Sume la primera mitad en otro hilo con <code>std::async</code>.</span><span class=\"mt-3 block text-base font-normal\">2. Sume la segunda mitad en el hilo actual.</span><span class=\"mt-3 block text-base font-normal\">3. Devuelva la suma de las dos.</span>",
+"pi": "std::accumulate suma un rango. El resultado del otro hilo se recoge con get().",
+"sol": "#include <future>\n#include <numeric>\n#include <vector>\n\nlong suma_paralela(const std::vector<int> & v) {\n    auto medio = v.begin() + v.size() / 2;\n    auto primera = std::async(std::launch::async, [&v, medio] {\n        return std::accumulate(v.begin(), medio, 0L);\n    });\n    long segunda = std::accumulate(medio, v.end(), 0L);\n    return primera.get() + segunda;\n}",
+"cri": [
+"Parte el rango en dos sin dejar ni repetir elementos",
+"Usa <code>std::async</code> con <code>std::launch::async</code>",
+"La segunda mitad se calcula sin esperar a la primera",
+"Recoge con <code>get()</code>",
+"El acumulador es <code>long</code> (<code>0L</code>)"
+],
+"x": "<p>Si llamas a <code>get()</code> antes de sumar la segunda mitad, no hay paralelismo.</p>"
+},
+{
+"id": "pc-ex-leyes",
+"s": "c5",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe las funciones de las dos leyes de aceleración, con p la fracción paralelizable y n el número de núcleos:<span class=\"mt-3 block text-base font-normal\">1. <code>double amdahl(double p, int n)</code></span><span class=\"mt-3 block text-base font-normal\">2. <code>double gustafson(double p, int n)</code></span><span class=\"mt-3 block text-base font-normal\">3. Las dos lanzan <code>std::invalid_argument</code> si p no está entre 0 y 1 o n es menor que 1.</span>",
+"pi": "Amdahl: 1 / ((1 - p) + p / n). Gustafson: (1 - p) + n * p.",
+"sol": "#include <stdexcept>\n\nvoid comprueba(double p, int n) {\n    if (p < 0.0 || p > 1.0 || n < 1) throw std::invalid_argument(\"datos no validos\");\n}\n\ndouble amdahl(double p, int n) {\n    comprueba(p, n);\n    return 1.0 / ((1.0 - p) + p / n);\n}\n\ndouble gustafson(double p, int n) {\n    comprueba(p, n);\n    return (1.0 - p) + n * p;\n}",
+"cri": [
+"Fórmula de Amdahl correcta",
+"Fórmula de Gustafson correcta",
+"Comprueba los dos datos y lanza la excepción",
+"No hay división entera"
+],
+"x": "<p>Amdahl fija el tamaño del problema; Gustafson fija el tiempo y agranda el problema.</p>"
+},
+{
+"id": "pc-ex-mat-sumas",
+"s": "c2",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Con <code>using Matriz = std::vector&lt;std::vector&lt;int&gt;&gt;;</code> escribe (todas las filas tienen el mismo tamaño):<span class=\"mt-3 block text-base font-normal\">1. <code>sumas_filas</code>: devuelve un vector con la suma de cada fila.</span><span class=\"mt-3 block text-base font-normal\">2. <code>sumas_columnas</code>: lo mismo con cada columna.</span><span class=\"mt-3 block text-base font-normal\">3. Una matriz vacía da un vector vacío.</span>",
+"pi": "m.size() son las filas y m[0].size() las columnas. Comprueba que no esté vacía antes de mirar m[0].",
+"sol": "#include <vector>\n\nusing Matriz = std::vector<std::vector<int>>;\n\nstd::vector<int> sumas_filas(const Matriz & m) {\n    std::vector<int> res;\n    for (const auto & fila : m) {\n        int s = 0;\n        for (int x : fila) s += x;\n        res.push_back(s);\n    }\n    return res;\n}\n\nstd::vector<int> sumas_columnas(const Matriz & m) {\n    if (m.empty()) return {};\n    std::vector<int> res(m[0].size(), 0);\n    for (const auto & fila : m) {\n        for (std::size_t j = 0; j < fila.size(); ++j) res[j] += fila[j];\n    }\n    return res;\n}",
+"cri": [
+"Recibe la matriz por referencia constante",
+"Recorre filas y columnas con dos bucles",
+"El vector de columnas empieza a cero y con el tamaño de una fila",
+"No mira <code>m[0]</code> si la matriz está vacía"
+],
+"x": "<p>La primera posición es la fila y la segunda la columna: m[i][j].</p>"
+},
+{
+"id": "pc-ex-mat-traspuesta",
+"s": "c2",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Con <code>using Matriz = std::vector&lt;std::vector&lt;int&gt;&gt;;</code> escribe:<span class=\"mt-3 block text-base font-normal\">1. <code>Matriz traspuesta(const Matriz &amp; m)</code>: las filas pasan a ser columnas. La matriz puede no ser cuadrada.</span><span class=\"mt-3 block text-base font-normal\">2. <code>bool es_simetrica(const Matriz &amp; m)</code>: cierto si es igual a su traspuesta.</span>",
+"pi": "Si m es de F filas y C columnas, el resultado es de C filas y F columnas.",
+"sol": "#include <vector>\n\nusing Matriz = std::vector<std::vector<int>>;\n\nMatriz traspuesta(const Matriz & m) {\n    if (m.empty()) return {};\n    Matriz t(m[0].size(), std::vector<int>(m.size()));\n    for (std::size_t i = 0; i < m.size(); ++i) {\n        for (std::size_t j = 0; j < m[i].size(); ++j) t[j][i] = m[i][j];\n    }\n    return t;\n}\n\nbool es_simetrica(const Matriz & m) {\n    return m == traspuesta(m);\n}",
+"cri": [
+"Crea el resultado con las dimensiones cambiadas",
+"Copia con <code>t[j][i] = m[i][j]</code>",
+"Trata la matriz vacía",
+"<code>es_simetrica</code> reutiliza <code>traspuesta</code> o compara <code>m[i][j]</code> con <code>m[j][i]</code> solo si es cuadrada"
+],
+"x": "<p>El fallo típico es crear el resultado con las mismas dimensiones que el original.</p>"
+},
+{
+"id": "pc-ex-mat-producto",
+"s": "c2",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Con <code>using Matriz = std::vector&lt;std::vector&lt;int&gt;&gt;;</code> escribe la multiplicación de matrices:<span class=\"mt-3 block text-base font-normal\">1. <code>Matriz multiplica(const Matriz &amp; a, const Matriz &amp; b)</code></span><span class=\"mt-3 block text-base font-normal\">2. Si alguna está vacía o las columnas de a no son las filas de b, lanza <code>std::invalid_argument</code>.</span>",
+"pi": "Tres bucles: fila de a, columna de b y un índice k que recorre las dos a la vez.",
+"sol": "#include <stdexcept>\n#include <vector>\n\nusing Matriz = std::vector<std::vector<int>>;\n\nMatriz multiplica(const Matriz & a, const Matriz & b) {\n    if (a.empty() || b.empty() || a[0].size() != b.size()) {\n        throw std::invalid_argument(\"dimensiones\");\n    }\n    Matriz c(a.size(), std::vector<int>(b[0].size(), 0));\n    for (std::size_t i = 0; i < a.size(); ++i) {\n        for (std::size_t j = 0; j < b[0].size(); ++j) {\n            for (std::size_t k = 0; k < b.size(); ++k) c[i][j] += a[i][k] * b[k][j];\n        }\n    }\n    return c;\n}",
+"cri": [
+"Comprueba las dimensiones y lanza la excepción",
+"El resultado tiene las filas de a y las columnas de b",
+"Empieza a cero",
+"Acumula <code>a[i][k] * b[k][j]</code>"
+],
+"x": "<p>Una matriz de 2×3 por una de 3×4 da una de 2×4.</p>"
+},
+{
+"id": "pc-ex-mat-diagonales",
+"s": "c3",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Con arrays al estilo C, escribe las funciones para una matriz cuadrada de 3×3:<span class=\"mt-3 block text-base font-normal\">1. <code>int diagonal_principal(const int m[3][3])</code>: suma la diagonal de arriba a la izquierda a abajo a la derecha.</span><span class=\"mt-3 block text-base font-normal\">2. <code>int diagonal_secundaria(const int m[3][3])</code>: suma la otra diagonal.</span><span class=\"mt-3 block text-base font-normal\">3. <code>void traspone(int m[3][3])</code>: traspone la matriz sin usar otra.</span>",
+"pi": "En la secundaria la columna es 2 - i. Al trasponer, recorre solo por encima de la diagonal o lo desharás.",
+"sol": "int diagonal_principal(const int m[3][3]) {\n    int s = 0;\n    for (int i = 0; i < 3; ++i) s += m[i][i];\n    return s;\n}\n\nint diagonal_secundaria(const int m[3][3]) {\n    int s = 0;\n    for (int i = 0; i < 3; ++i) s += m[i][2 - i];\n    return s;\n}\n\nvoid traspone(int m[3][3]) {\n    for (int i = 0; i < 3; ++i) {\n        for (int j = i + 1; j < 3; ++j) {\n            int t = m[i][j];\n            m[i][j] = m[j][i];\n            m[j][i] = t;\n        }\n    }\n}",
+"cri": [
+"Las diagonales usan un solo bucle",
+"La secundaria usa <code>m[i][2 - i]</code>",
+"El bucle interior de <code>traspone</code> empieza en <code>i + 1</code>",
+"Intercambia con una variable temporal"
+],
+"x": "<p>Si el bucle interior empieza en 0, cada pareja se intercambia dos veces y la matriz queda igual.</p>"
+},
+{
+"id": "pc-ex-mat-dinamica",
+"s": "c6",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Gestiona a mano una matriz de enteros en memoria dinámica:<span class=\"mt-3 block text-base font-normal\">1. <code>int ** crea(int filas, int columnas)</code>: reserva la matriz y la deja a cero.</span><span class=\"mt-3 block text-base font-normal\">2. <code>void libera(int ** m, int filas)</code>: libera toda la memoria.</span><span class=\"mt-3 block text-base font-normal\">3. <code>void rellena_tabla(int ** m, int filas, int columnas)</code>: pone en cada casilla (i+1)*(j+1).</span>",
+"pi": "Primero un array de punteros y luego un array por fila. Se libera al revés: primero las filas.",
+"sol": "int ** crea(int filas, int columnas) {\n    int ** m = new int *[filas];\n    for (int i = 0; i < filas; ++i) {\n        m[i] = new int[columnas]{};\n    }\n    return m;\n}\n\nvoid libera(int ** m, int filas) {\n    for (int i = 0; i < filas; ++i) delete[] m[i];\n    delete[] m;\n}\n\nvoid rellena_tabla(int ** m, int filas, int columnas) {\n    for (int i = 0; i < filas; ++i) {\n        for (int j = 0; j < columnas; ++j) m[i][j] = (i + 1) * (j + 1);\n    }\n}",
+"cri": [
+"Reserva el array de punteros y después cada fila",
+"Inicializa a cero (<code>{}</code> o un bucle)",
+"Libera cada fila antes que el array de punteros",
+"Usa <code>delete[]</code>, no <code>delete</code>"
+],
+"x": "<p>Hay un <code>delete[]</code> por cada <code>new[]</code>.</p>"
+},
+{
+"id": "pc-ex-mat-clase",
+"s": "c10",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Escribe una clase <code>Matriz</code> de <code>double</code> que guarde todos los elementos en un solo <code>std::vector&lt;double&gt;</code>:<span class=\"mt-3 block text-base font-normal\">1. Constructor con filas y columnas; empieza a cero.</span><span class=\"mt-3 block text-base font-normal\">2. <code>operator()(f, c)</code> para leer y escribir, también sobre una matriz constante.</span><span class=\"mt-3 block text-base font-normal\">3. <code>operator+</code>, que lanza <code>std::invalid_argument</code> si las dimensiones no coinciden.</span>",
+"pi": "El elemento (f, c) está en la posición f * columnas + c.",
+"sol": "#include <stdexcept>\n#include <vector>\n\nclass Matriz {\npublic:\n    Matriz(int f, int c) : filas_(f), columnas_(c), datos_(f * c, 0.0) {}\n\n    double & operator()(int f, int c) { return datos_[f * columnas_ + c]; }\n    double operator()(int f, int c) const { return datos_[f * columnas_ + c]; }\n\n    Matriz operator+(const Matriz & otra) const {\n        if (filas_ != otra.filas_ || columnas_ != otra.columnas_) {\n            throw std::invalid_argument(\"dimensiones\");\n        }\n        Matriz res(filas_, columnas_);\n        for (std::size_t i = 0; i < datos_.size(); ++i) res.datos_[i] = datos_[i] + otra.datos_[i];\n        return res;\n    }\n\nprivate:\n    int filas_;\n    int columnas_;\n    std::vector<double> datos_;\n};",
+"cri": [
+"Miembros privados y lista de inicialización",
+"La posición es <code>f * columnas + c</code>",
+"Dos versiones de <code>operator()</code>: referencia y <code>const</code>",
+"<code>operator+</code> es <code>const</code>, comprueba dimensiones y devuelve una matriz nueva"
+],
+"x": "<p>Con un <code>vector</code> dentro no hace falta escribir destructor ni copia.</p>"
+},
+{
+"id": "pc-ex-mat-hilos",
+"s": "c13",
+"k": "papel",
+"g": "extra",
+"f": "Escribe",
+"d": "Ejercicio nuevo tipo examen",
+"q": "Con <code>using Matriz = std::vector&lt;std::vector&lt;int&gt;&gt;;</code> suma todos los elementos usando un hilo por fila:<span class=\"mt-3 block text-base font-normal\">1. <code>long suma_total(const Matriz &amp; m)</code></span><span class=\"mt-3 block text-base font-normal\">2. Cada hilo suma su fila y escribe en su propia posición de un vector de resultados.</span><span class=\"mt-3 block text-base font-normal\">3. No hace falta <code>mutex</code>: explica por qué.</span>",
+"pi": "Crea el vector de resultados con su tamaño antes de lanzar los hilos, y haz join a todos antes de sumar.",
+"sol": "#include <thread>\n#include <vector>\n\nusing Matriz = std::vector<std::vector<int>>;\n\nlong suma_total(const Matriz & m) {\n    std::vector<long> parcial(m.size(), 0);\n    std::vector<std::thread> hilos;\n    for (std::size_t i = 0; i < m.size(); ++i) {\n        hilos.emplace_back([&m, &parcial, i] {\n            for (int x : m[i]) parcial[i] += x;\n        });\n    }\n    for (auto & h : hilos) h.join();\n\n    long total = 0;\n    for (long p : parcial) total += p;\n    return total;\n}\n// Sin mutex: cada hilo escribe en una posicion distinta y solo se lee tras join.",
+"cri": [
+"El vector de resultados tiene su tamaño antes de crear los hilos",
+"La lambda captura <code>i</code> por valor",
+"<code>join</code> a todos antes de leer",
+"Explica que ningún dato se escribe desde dos hilos"
+],
+"x": "<p>Capturar <code>i</code> por referencia es el error típico: cambia mientras el hilo corre.</p>"
+},
+{
+"id": "pc-lab-vec-basico",
+"s": "c6",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Ejemplo vecnum",
+"q": "Escribe desde cero la clase <code>vecnum</code>, un vector de números con memoria dinámica:<span class=\"mt-3 block text-base font-normal\">1. Constructor <code>explicit vecnum(std::size_t n)</code> que deja los n valores a cero.</span><span class=\"mt-3 block text-base font-normal\">2. Destructor.</span><span class=\"mt-3 block text-base font-normal\">3. <code>tamanyo()</code>.</span><span class=\"mt-3 block text-base font-normal\">4. <code>operator[]</code> en dos versiones: una para leer en un vector constante y otra para escribir.</span>",
+"pi": "new double[n]{} reserva y pone a cero. A un new[] le corresponde un delete[].",
+"sol": "#include <cstddef>\n\nclass vecnum {\npublic:\n    explicit vecnum(std::size_t n) : tamanyo_{n}, buffer_{new double[n]{}} {}\n    ~vecnum() { delete[] buffer_; }\n\n    std::size_t tamanyo() const { return tamanyo_; }\n    double operator[](std::size_t i) const { return buffer_[i]; }\n    double & operator[](std::size_t i) { return buffer_[i]; }\n\nprivate:\n    std::size_t tamanyo_;\n    double * buffer_;\n};",
+"cri": [
+"Miembros privados y lista de inicialización",
+"Reserva con <code>new double[n]{}</code>",
+"El destructor usa <code>delete[]</code>",
+"<code>operator[]</code> constante y no constante (este devuelve referencia)"
+],
+"x": "<p>Sin destructor hay una fuga de memoria cada vez que un <code>vecnum</code> desaparece.</p>"
+},
+{
+"id": "pc-lab-vec-lista",
+"s": "c6",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Ejemplo vecnum",
+"q": "La clase <code>vecnum</code> tiene dos miembros: <code>std::size_t tamanyo_</code> y <code>double * buffer_</code>. Añádele:<span class=\"mt-3 block text-base font-normal\">1. Un constructor que permita escribir <code>vecnum v{1.0, 2.0, 3.0};</code>.</span><span class=\"mt-3 block text-base font-normal\">2. <code>operator&lt;&lt;</code> que escriba <code>1, 2, 3</code> (sin coma al final; nada si está vacío).</span>",
+"pi": "El constructor recibe std::initializer_list<double>. operator<< es una función de fuera que devuelve el flujo.",
+"sol": "#include <algorithm>\n#include <initializer_list>\n#include <iostream>\n#include <sstream>\n\nclass vecnum {\npublic:\n    vecnum() = default;\n    explicit vecnum(std::size_t n) : tamanyo_{n}, buffer_{new double[n]{}} {}\n    ~vecnum() { delete[] buffer_; }\n    vecnum(std::initializer_list<double> l) : tamanyo_{l.size()}, buffer_{new double[l.size()]} {\n        std::copy(l.begin(), l.end(), buffer_);\n    }\n\n    std::size_t tamanyo() const { return tamanyo_; }\n    double operator[](std::size_t i) const { return buffer_[i]; }\n    double & operator[](std::size_t i) { return buffer_[i]; }\n\nprivate:\n    std::size_t tamanyo_ = 0;\n    double * buffer_ = nullptr;\n};\n\nstd::ostream & operator<<(std::ostream & os, const vecnum & v) {\n    for (std::size_t i = 0; i < v.tamanyo(); ++i) {\n        if (i > 0) os << \", \";\n        os << v[i];\n    }\n    return os;\n}",
+"cri": [
+"Usa <code>std::initializer_list&lt;double&gt;</code>",
+"Reserva <code>l.size()</code> y copia los valores",
+"<code>operator&lt;&lt;</code> recibe el vector por referencia constante y devuelve <code>os</code>",
+"La coma va solo entre elementos"
+],
+"x": "<p>Devolver el flujo es lo que permite encadenar <code>&lt;&lt;</code>.</p>"
+},
+{
+"id": "pc-lab-vec-copia",
+"s": "c6",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Ejemplo vecnum",
+"q": "La clase <code>vecnum</code> tiene dos miembros: <code>std::size_t tamanyo_</code> y <code>double * buffer_</code>. Escribe la copia:<span class=\"mt-3 block text-base font-normal\">1. Constructor de copia.</span><span class=\"mt-3 block text-base font-normal\">2. Asignación de copia, que aguante <code>v = v;</code> y tamaños distintos.</span>",
+"pi": "Copiar el puntero no vale: cada objeto necesita su propio bloque.",
+"sol": "#include <algorithm>\n#include <cstddef>\n\nclass vecnum {\npublic:\n    vecnum() = default;\n    explicit vecnum(std::size_t n) : tamanyo_{n}, buffer_{new double[n]{}} {}\n    ~vecnum() { delete[] buffer_; }\n\n    vecnum(const vecnum & v) : tamanyo_{v.tamanyo_}, buffer_{new double[v.tamanyo_]} {\n        std::copy_n(v.buffer_, tamanyo_, buffer_);\n    }\n\n    vecnum & operator=(const vecnum & v) {\n        if (this == &v) return *this;\n        double * nuevo = new double[v.tamanyo_];\n        std::copy_n(v.buffer_, v.tamanyo_, nuevo);\n        delete[] buffer_;\n        buffer_ = nuevo;\n        tamanyo_ = v.tamanyo_;\n        return *this;\n    }\n\n    std::size_t tamanyo() const { return tamanyo_; }\n    double operator[](std::size_t i) const { return buffer_[i]; }\n    double & operator[](std::size_t i) { return buffer_[i]; }\n\nprivate:\n    std::size_t tamanyo_ = 0;\n    double * buffer_ = nullptr;\n};",
+"cri": [
+"El constructor reserva un bloque nuevo y copia los valores",
+"La asignación comprueba <code>this == &amp;v</code>",
+"Libera la memoria vieja",
+"Devuelve <code>*this</code> como <code>vecnum &amp;</code>"
+],
+"x": "<p>Si solo se copia el puntero, los dos destructores liberan el mismo bloque.</p>"
+},
+{
+"id": "pc-lab-vec-mover",
+"s": "c7",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Ejemplo vecnum",
+"q": "La clase <code>vecnum</code> tiene dos miembros: <code>std::size_t tamanyo_</code> y <code>double * buffer_</code>. Escribe el movimiento:<span class=\"mt-3 block text-base font-normal\">1. Constructor de movimiento.</span><span class=\"mt-3 block text-base font-normal\">2. Asignación de movimiento.</span><span class=\"mt-3 block text-base font-normal\">3. El objeto de origen queda vacío y se puede destruir sin problemas. Ninguna de las dos lanza excepciones.</span>",
+"pi": "Te quedas con su puntero y le dejas nullptr y tamaño 0.",
+"sol": "#include <cstddef>\n#include <utility>\n\nclass vecnum {\npublic:\n    vecnum() = default;\n    explicit vecnum(std::size_t n) : tamanyo_{n}, buffer_{new double[n]{}} {}\n    ~vecnum() { delete[] buffer_; }\n\n    vecnum(vecnum && v) noexcept : tamanyo_{v.tamanyo_}, buffer_{v.buffer_} {\n        v.tamanyo_ = 0;\n        v.buffer_ = nullptr;\n    }\n\n    vecnum & operator=(vecnum && v) noexcept {\n        if (this == &v) return *this;\n        delete[] buffer_;\n        tamanyo_ = v.tamanyo_;\n        buffer_ = v.buffer_;\n        v.tamanyo_ = 0;\n        v.buffer_ = nullptr;\n        return *this;\n    }\n\n    std::size_t tamanyo() const { return tamanyo_; }\n    double operator[](std::size_t i) const { return buffer_[i]; }\n    double & operator[](std::size_t i) { return buffer_[i]; }\n\nprivate:\n    std::size_t tamanyo_ = 0;\n    double * buffer_ = nullptr;\n};",
+"cri": [
+"Firmas con <code>vecnum &amp;&amp;</code> y <code>noexcept</code>",
+"No reserva memoria ni copia elementos",
+"Deja el origen con <code>nullptr</code> y tamaño 0",
+"La asignación libera antes su propio bloque"
+],
+"x": "<p>Mover es cambiar de dueño el bloque, por eso cuesta lo mismo con 3 elementos que con un millón.</p>"
+},
+{
+"id": "pc-lab-vec-smart",
+"s": "c7",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Ejemplo vecnum",
+"q": "Escribe <code>vecnum</code> guardando los datos en un <code>std::unique_ptr&lt;double[]&gt;</code>:<span class=\"mt-3 block text-base font-normal\">1. Constructor con tamaño, con todo a cero.</span><span class=\"mt-3 block text-base font-normal\">2. Constructor y asignación de copia.</span><span class=\"mt-3 block text-base font-normal\">3. Constructor y asignación de movimiento, dejando el origen con tamaño 0.</span><span class=\"mt-3 block text-base font-normal\">4. Explica por qué no hace falta destructor.</span>",
+"pi": "unique_ptr no se puede copiar: para copiar hay que reservar otro y copiar los elementos.",
+"sol": "#include <algorithm>\n#include <memory>\n#include <utility>\n\nclass vecnum {\npublic:\n    vecnum() = default;\n    explicit vecnum(std::size_t n) : tamanyo_{n}, buffer_{std::make_unique<double[]>(n)} {}\n\n    vecnum(const vecnum & v) : vecnum(v.tamanyo_) {\n        std::copy_n(v.buffer_.get(), tamanyo_, buffer_.get());\n    }\n\n    vecnum & operator=(const vecnum & v) {\n        if (this == &v) return *this;\n        buffer_ = std::make_unique<double[]>(v.tamanyo_);\n        std::copy_n(v.buffer_.get(), v.tamanyo_, buffer_.get());\n        tamanyo_ = v.tamanyo_;\n        return *this;\n    }\n\n    vecnum(vecnum && v) noexcept\n        : tamanyo_{std::exchange(v.tamanyo_, 0)}, buffer_{std::move(v.buffer_)} {}\n\n    vecnum & operator=(vecnum && v) noexcept {\n        if (this == &v) return *this;\n        buffer_ = std::move(v.buffer_);\n        tamanyo_ = std::exchange(v.tamanyo_, 0);\n        return *this;\n    }\n\n    // Sin destructor: unique_ptr llama a delete[] solo.\n\n    std::size_t tamanyo() const { return tamanyo_; }\n    double & operator[](std::size_t i) { return buffer_[i]; }\n\nprivate:\n    std::size_t tamanyo_ = 0;\n    std::unique_ptr<double[]> buffer_{};\n};",
+"cri": [
+"La copia reserva con <code>make_unique</code> y copia con <code>get()</code>",
+"El movimiento usa <code>std::move</code> sobre el <code>unique_ptr</code>",
+"Pone a 0 el tamaño del origen a mano",
+"Explica que el <code>unique_ptr</code> libera la memoria"
+],
+"x": "<p><code>unique_ptr</code> se mueve solo, pero el tamaño es un número normal y no se pone a cero él.</p>"
+},
+{
+"id": "pc-lab-vec-dinamico",
+"s": "cf1",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Ejemplo vecnum",
+"q": "Una <code>vecnum</code> dinámica tiene <code>tamanyo_</code>, <code>capacidad_</code> y <code>std::unique_ptr&lt;double[]&gt; buffer_</code>. Escribe:<span class=\"mt-3 block text-base font-normal\">1. <code>void reserva(std::size_t n)</code>: asegura sitio para n sin cambiar el tamaño.</span><span class=\"mt-3 block text-base font-normal\">2. <code>void redimensiona(std::size_t n)</code>: cambia el tamaño; los elementos nuevos valen 0.</span><span class=\"mt-3 block text-base font-normal\">3. <code>void agrega_final(double x)</code>: añade uno al final, doblando la capacidad si está llena.</span>",
+"pi": "reserva solo hace algo si n > capacidad_. Ojo al doblar una capacidad que vale 0.",
+"sol": "#include <algorithm>\n#include <memory>\n\nclass vecnum {\npublic:\n    void reserva(std::size_t n) {\n        if (n <= capacidad_) return;\n        auto nuevo = std::make_unique<double[]>(n);\n        std::copy_n(buffer_.get(), tamanyo_, nuevo.get());\n        buffer_ = std::move(nuevo);\n        capacidad_ = n;\n    }\n\n    void redimensiona(std::size_t n) {\n        reserva(n);\n        if (n > tamanyo_) std::fill(buffer_.get() + tamanyo_, buffer_.get() + n, 0.0);\n        tamanyo_ = n;\n    }\n\n    void agrega_final(double x) {\n        if (tamanyo_ == capacidad_) reserva(capacidad_ == 0 ? 1 : 2 * capacidad_);\n        buffer_[tamanyo_] = x;\n        ++tamanyo_;\n    }\n\n    std::size_t tamanyo() const { return tamanyo_; }\n    double operator[](std::size_t i) const { return buffer_[i]; }\n\nprivate:\n    std::size_t tamanyo_ = 0;\n    std::size_t capacidad_ = 0;\n    std::unique_ptr<double[]> buffer_{};\n};",
+"cri": [
+"<code>reserva</code> no hace nada si ya hay sitio",
+"Copia solo los <code>tamanyo_</code> elementos antes de cambiar el puntero",
+"<code>redimensiona</code> pone a cero solo cuando crece",
+"<code>agrega_final</code> funciona con capacidad 0"
+],
+"x": "<p>Al encoger no se toca la memoria; por eso al volver a crecer hay que poner ceros otra vez.</p>"
+},
+{
+"id": "pc-lab-mat-por",
+"s": "cf1",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Lab 1",
+"q": "La clase <code>matrix</code> de la práctica tiene <code>filas_</code>, <code>columnas_</code> y un bloque de filas × columnas. Escribe la multiplicación:<span class=\"mt-3 block text-base font-normal\">1. <code>matrix operator*(const matrix &amp; m) const</code>, como función miembro.</span><span class=\"mt-3 block text-base font-normal\">2. Si las dimensiones no encajan, lanza <code>std::invalid_argument</code>.</span>",
+"pi": "Columnas de la primera = filas de la segunda. El resultado tiene filas_ × m.columnas_.",
+"sol": "#include <memory>\n#include <stdexcept>\n\nclass matrix {\npublic:\n    matrix(std::size_t f, std::size_t c)\n        : filas_{f}, columnas_{c}, buffer_{std::make_unique<double[]>(f * c)} {}\n\n    double & operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }\n\n    matrix operator*(const matrix & m) const {\n        if (columnas_ != m.filas_) throw std::invalid_argument(\"dimensiones\");\n        matrix r{filas_, m.columnas_};\n        for (std::size_t i = 0; i < filas_; ++i) {\n            for (std::size_t j = 0; j < m.columnas_; ++j) {\n                for (std::size_t k = 0; k < columnas_; ++k) r(i, j) += (*this)(i, k) * m(k, j);\n            }\n        }\n        return r;\n    }\n\nprivate:\n    std::size_t filas_ = 0;\n    std::size_t columnas_ = 0;\n    std::unique_ptr<double[]> buffer_{};\n};",
+"cri": [
+"Comprueba <code>columnas_ != m.filas_</code>",
+"El resultado tiene <code>filas_</code> × <code>m.columnas_</code> y empieza a cero",
+"Tres bucles con <code>(*this)(i,k) * m(k,j)</code>",
+"Devuelve por valor y la función es <code>const</code>"
+],
+"x": "<p>Es la tarea 5 del laboratorio 1.</p>"
+},
+{
+"id": "pc-lab-mat-smart",
+"s": "c7",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Lab 1",
+"q": "La versión con punteros inteligentes de <code>matrix</code> guarda <code>std::unique_ptr&lt;double[]&gt; buffer_</code>. Escribe:<span class=\"mt-3 block text-base font-normal\">1. Constructor de copia y asignación de copia.</span><span class=\"mt-3 block text-base font-normal\">2. Constructor y asignación de movimiento; la matriz de origen queda de 0 × 0.</span>",
+"pi": "Para copiar, reserva otro bloque. Para mover, std::move del unique_ptr y ceros en el origen.",
+"sol": "#include <algorithm>\n#include <memory>\n#include <utility>\n\nclass matrix {\npublic:\n    matrix(std::size_t f, std::size_t c)\n        : filas_{f}, columnas_{c}, buffer_{std::make_unique<double[]>(f * c)} {}\n\n    double & operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }\n\n    matrix(const matrix & m) : matrix(m.filas_, m.columnas_) {\n        std::copy_n(m.buffer_.get(), filas_ * columnas_, buffer_.get());\n    }\n\n    matrix & operator=(const matrix & m) {\n        if (this != &m) *this = matrix{m};\n        return *this;\n    }\n\n    matrix(matrix && m) noexcept\n        : filas_{std::exchange(m.filas_, 0)},\n          columnas_{std::exchange(m.columnas_, 0)},\n          buffer_{std::move(m.buffer_)} {}\n\n    matrix & operator=(matrix && m) noexcept {\n        if (this == &m) return *this;\n        filas_ = std::exchange(m.filas_, 0);\n        columnas_ = std::exchange(m.columnas_, 0);\n        buffer_ = std::move(m.buffer_);\n        return *this;\n    }\n\n    std::size_t filas() const { return filas_; }\n\nprivate:\n    std::size_t filas_ = 0;\n    std::size_t columnas_ = 0;\n    std::unique_ptr<double[]> buffer_{};\n};",
+"cri": [
+"La copia reserva otro bloque y copia los elementos",
+"La asignación de copia protege <code>m = m</code>",
+"El movimiento usa <code>std::move(m.buffer_)</code> y es <code>noexcept</code>",
+"Las dimensiones del origen quedan a 0"
+],
+"x": "<p>La asignación de copia puede reutilizar el constructor de copia y la asignación por movimiento.</p>"
+},
+{
+"id": "pc-lab-mat-salida",
+"s": "c11",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Lab 3",
+"q": "Ya tienes la plantilla <code>matrix&lt;T&gt;</code> con <code>filas()</code>, <code>columnas()</code> y <code>operator()(i, j)</code>. Escribe fuera de la clase:<span class=\"mt-3 block text-base font-normal\">1. <code>operator&lt;&lt;</code> genérico.</span><span class=\"mt-3 block text-base font-normal\">2. Cada fila en una línea, con los valores separados por comas y sin coma al final.</span>",
+"pi": "Es una plantilla de función: template <typename T> delante y const matrix<T> & como parámetro.",
+"sol": "#include <iostream>\n#include <memory>\n#include <sstream>\n\ntemplate <typename T>\nclass matrix {\npublic:\n    matrix(std::size_t f, std::size_t c)\n        : filas_{f}, columnas_{c}, buffer_{std::make_unique<T[]>(f * c)} {}\n\n    std::size_t filas() const { return filas_; }\n    std::size_t columnas() const { return columnas_; }\n    T & operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }\n\nprivate:\n    std::size_t filas_;\n    std::size_t columnas_;\n    std::unique_ptr<T[]> buffer_;\n};\n\ntemplate <typename T>\nstd::ostream & operator<<(std::ostream & os, const matrix<T> & m) {\n    for (std::size_t i = 0; i < m.filas(); ++i) {\n        for (std::size_t j = 0; j < m.columnas(); ++j) {\n            if (j > 0) os << \",\";\n            os << m(i, j);\n        }\n        os << \"\\n\";\n    }\n    return os;\n}",
+"cri": [
+"Es plantilla: <code>template &lt;typename T&gt;</code>",
+"Recibe <code>std::ostream &amp;</code> y <code>const matrix&lt;T&gt; &amp;</code>",
+"Devuelve el flujo",
+"La coma solo entre columnas y salto de línea por fila"
+],
+"x": "<p>El formato es el de la salida que pide el laboratorio 3.</p>"
+},
+{
+"id": "pc-lab-mat-map",
+"s": "c11",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Lab 3",
+"q": "En la plantilla <code>matrix&lt;T&gt;</code> escribe la función miembro <code>map</code>:<span class=\"mt-3 block text-base font-normal\">1. Recibe cualquier función o lambda que convierta un <code>T</code> en otro <code>T</code>.</span><span class=\"mt-3 block text-base font-normal\">2. Devuelve una matriz nueva del mismo tamaño; la original no cambia.</span><span class=\"mt-3 block text-base font-normal\">3. Escribe una llamada que duplique todos los valores.</span>",
+"pi": "template <typename F> matrix map(F func) const.",
+"sol": "#include <memory>\n\ntemplate <typename T>\nclass matrix {\npublic:\n    matrix(std::size_t f, std::size_t c)\n        : filas_{f}, columnas_{c}, buffer_{std::make_unique<T[]>(f * c)} {}\n\n    std::size_t filas() const { return filas_; }\n    std::size_t columnas() const { return columnas_; }\n    T & operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }\n\n    template <typename F>\n    matrix map(F func) const {\n        matrix r{filas_, columnas_};\n        for (std::size_t i = 0; i < filas_; ++i) {\n            for (std::size_t j = 0; j < columnas_; ++j) r(i, j) = func((*this)(i, j));\n        }\n        return r;\n    }\n\nprivate:\n    std::size_t filas_;\n    std::size_t columnas_;\n    std::unique_ptr<T[]> buffer_;\n};\n\n// auto doble = m.map([](int x) { return 2 * x; });",
+"cri": [
+"La función es plantilla sobre <code>F</code>",
+"Es <code>const</code> y devuelve una matriz nueva",
+"Aplica <code>func</code> a cada elemento",
+"La llamada usa una lambda o una función"
+],
+"x": "<p>Con <code>F</code> como parámetro de plantilla valen funciones y lambdas sin escribir su tipo.</p>"
+},
+{
+"id": "pc-lab-mat-parmap",
+"s": "c13",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Lab 4",
+"q": "En <code>matrix&lt;T&gt;</code> escribe <code>par_map</code>, paralelizando por filas:<span class=\"mt-3 block text-base font-normal\">1. <code>template &lt;typename F&gt; matrix par_map(F func, int num_cores) const</code></span><span class=\"mt-3 block text-base font-normal\">2. Lanza <code>num_cores - 1</code> tareas, cada una con un bloque de filas; el hilo actual hace las filas que sobren.</span><span class=\"mt-3 block text-base font-normal\">3. Funciona también con <code>num_cores</code> igual a 1 y con menos filas que hilos.</span>",
+"pi": "Con num_cores = 1 el enunciado divide entre cero: trátalo antes.",
+"sol": "#include <future>\n#include <memory>\n#include <vector>\n\ntemplate <typename T>\nclass matrix {\npublic:\n    matrix(std::size_t f, std::size_t c)\n        : filas_{f}, columnas_{c}, buffer_{std::make_unique<T[]>(f * c)} {}\n\n    std::size_t filas() const { return filas_; }\n    std::size_t columnas() const { return columnas_; }\n    T & operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }\n\n    template <typename F>\n    matrix par_map(F func, int num_cores) const {\n        matrix r{filas_, columnas_};\n        auto trozo = [&](std::size_t desde, std::size_t hasta) {\n            for (std::size_t i = desde; i < hasta; ++i) {\n                for (std::size_t j = 0; j < columnas_; ++j) r(i, j) = func((*this)(i, j));\n            }\n        };\n\n        std::size_t tareas = num_cores > 1 ? num_cores - 1 : 0;\n        std::size_t por_tarea = tareas > 0 ? filas_ / tareas : 0;\n\n        std::vector<std::future<void>> f;\n        for (std::size_t c = 0; c < tareas; ++c) {\n            f.push_back(std::async(std::launch::async, trozo, c * por_tarea, (c + 1) * por_tarea));\n        }\n        trozo(tareas * por_tarea, filas_);\n        for (auto & x : f) x.get();\n        return r;\n    }\n\nprivate:\n    std::size_t filas_;\n    std::size_t columnas_;\n    std::unique_ptr<T[]> buffer_;\n};\n// Sin mutex: cada tarea escribe en filas distintas.",
+"cri": [
+"Lanza las tareas con <code>std::launch::async</code> y guarda los futuros",
+"Cada tarea tiene un rango de filas propio",
+"El hilo actual procesa el resto",
+"Espera con <code>get()</code> antes de devolver",
+"No divide entre cero con <code>num_cores == 1</code>"
+],
+"x": "<p>Si no guardas el futuro que devuelve <code>async</code>, su destructor espera y todo se ejecuta en serie.</p>"
+},
+{
+"id": "pc-lab-mat-parreduce",
+"s": "c13",
+"k": "papel",
+"g": "escribir",
+"f": "Escribe",
+"d": "Lab 4",
+"q": "En <code>matrix&lt;T&gt;</code> escribe <code>par_reduce</code>:<span class=\"mt-3 block text-base font-normal\">1. <code>template &lt;typename F&gt; T par_reduce(F func, T valor_inicial, int num_cores) const</code></span><span class=\"mt-3 block text-base font-normal\">2. Cada tarea reduce su bloque de filas y devuelve un parcial; al final se combinan.</span><span class=\"mt-3 block text-base font-normal\">3. <code>valor_inicial</code> se usa una sola vez. Ninguna variable se modifica desde dos hilos.</span>",
+"pi": "No compartas un acumulado entre hilos. Cada tarea empieza en el primer elemento de su bloque.",
+"sol": "#include <algorithm>\n#include <future>\n#include <memory>\n#include <vector>\n\ntemplate <typename T>\nclass matrix {\npublic:\n    matrix(std::size_t f, std::size_t c)\n        : filas_{f}, columnas_{c}, buffer_{std::make_unique<T[]>(f * c)} {}\n\n    std::size_t filas() const { return filas_; }\n    std::size_t columnas() const { return columnas_; }\n    T & operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }\n\n    template <typename F>\n    T par_reduce(F func, T valor_inicial, int num_cores) const {\n        std::size_t n = filas_ * columnas_;\n        if (n == 0) return valor_inicial;\n\n        std::size_t partes = std::min<std::size_t>(num_cores > 1 ? num_cores : 1, filas_);\n        auto trozo = [&](std::size_t p) {\n            std::size_t desde = (p * filas_ / partes) * columnas_;\n            std::size_t hasta = ((p + 1) * filas_ / partes) * columnas_;\n            T acc = buffer_[desde];\n            for (std::size_t k = desde + 1; k < hasta; ++k) acc = func(acc, buffer_[k]);\n            return acc;\n        };\n\n        std::vector<std::future<T>> f;\n        for (std::size_t p = 0; p < partes; ++p) {\n            f.push_back(std::async(std::launch::async, trozo, p));\n        }\n        T total = valor_inicial;\n        for (auto & x : f) total = func(total, x.get());\n        return total;\n    }\n\nprivate:\n    std::size_t filas_;\n    std::size_t columnas_;\n    std::unique_ptr<T[]> buffer_;\n};",
+"cri": [
+"Cada tarea devuelve su parcial por un <code>future</code>",
+"No hay ningún acumulado compartido",
+"<code>valor_inicial</code> entra una sola vez",
+"Los parciales se combinan con <code>func</code>",
+"Funciona con pocas filas o un solo núcleo"
+],
+"x": "<p>Esto solo da el mismo resultado que en serie si <code>func</code> es asociativa, como la suma o el producto.</p>"
+}
+]

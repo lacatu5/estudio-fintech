@@ -1,0 +1,7 @@
+Una variable es una caja con nombre y con un valor dentro. Aquí creamos nota, un número entero, con un cuatro. La línea siguiente le suma dos y guarda el resultado en la misma caja. El signo igual significa guardar.
+Con if el programa decide. Si se cumple la condición del paréntesis, entra en las primeras llaves. Si no, en las de else. Nota vale seis, mayor o igual que cinco, así que std::cout|ceaut escribe aprobado en pantalla.
+Un vector guarda varios valores seguidos. Este se llama v|ve y tiene un cuatro, un siete y un uno. Se cuenta desde cero: v[0]|ve-corchete-cero es el cuatro, la casilla uno el siete y la dos el uno. Su tamaño, v.size(),|ve-punto-sais, es tres.
+El bucle for repite. El contador i, de tipo size_t,|sais-te, empieza en cero y sigue mientras sea menor que el tamaño. Con +=|más-igual cada casilla se añade al total: cuatro, once y doce. Y ++i|más-más-i suma uno a i. Cuando llega a tres, para.
+Una función es un trozo de código con nombre. Esta recibe el vector, suma sus casillas y devuelve el total con return. El signo &|ampersand evita hacer una copia del vector, y const promete no cambiarlo. Al llamarla, guardamos el doce en r.|erre.
+Una duda típica: ¿por qué menor, y no menor o igual? Las casillas van del cero al dos, y el tamaño es tres. Con menor o igual darías una vuelta de más y leerías la casilla tres, que no existe.
+Te toca. Completa los cuatro huecos sin mirar atrás.

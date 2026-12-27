@@ -1,0 +1,7 @@
+Aquí está a. Su puntero guarda la dirección de un bloque con tres números. Ahora creamos b|be a partir de a, sin haber escrito ningún constructor de copia. Antes de verlo, piensa. ¿Qué se copia?
+Se copia el puntero, no los números. Así que a y b|be miran al mismo bloque. Y si ahora cambio el primer número a través de b,|be, ¿qué ve a?
+Ve un nueve, porque es el mismo bloque. Ahora se cierra la llave. Primero muere b,|be, y su destructor libera la memoria. Después muere a. ¿Qué crees que pasa?
+Libera otra vez algo que ya estaba liberado. Es una doble liberación, y el programa revienta. La solución es escribir el constructor de copia. Lo primero que hace es pedir un bloque propio, del mismo tamaño.
+Después copia los números, uno a uno. Ahora cada objeto tiene su bloque. Cambiar uno no toca el otro, y cada destructor libera lo suyo.
+¿Por qué el parámetro es una referencia constante? Referencia, porque si llegara por valor habría que copiarlo, y para copiarlo se llamaría a este mismo constructor, sin fin. Y const,|const, porque del original solo se lee.
+Te toca. Completa los tres huecos sin mirar atrás.

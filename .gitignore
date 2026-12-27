@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+# Tu progreso
+app/data/
+# Grabación local: modelos, muestra de voz y audio sin publicar
+voz-abierta/
+lecciones/audio/
+lecciones/*.wav
+__pycache__/

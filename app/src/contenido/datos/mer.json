@@ -1,0 +1,630 @@
+[
+ {
+  "id": "m1-0f32f6",
+  "s": "m1",
+  "k": "abre",
+  "q": "Una empresa paga sobornos. ¿Qué letra falla?",
+  "x": "<p>La G, gobernanza.</p>"
+ },
+ {
+  "id": "m1-b36999",
+  "s": "m1",
+  "k": "vf",
+  "q": "Todas las gestoras aplican el mismo método para integrar criterios ASG.",
+  "a": false,
+  "x": "<p>No existe una metodología estándar.</p>"
+ },
+ {
+  "id": "m1-b97f77",
+  "s": "m1",
+  "k": "vf",
+  "q": "La ISR empezó teniendo solo un foco ambiental y luego se amplió.",
+  "a": true,
+  "x": "<p>Según tu documento: después incorporó lo social y la gobernanza.</p>"
+ },
+ {
+  "id": "m2-9e8dfc",
+  "s": "m2",
+  "k": "abre",
+  "q": "Un fondo no compra tabaqueras. ¿Estrategia?",
+  "x": "<p>Exclusión.</p>"
+ },
+ {
+  "id": "m2-ef9f3b",
+  "s": "m2",
+  "k": "abre",
+  "q": "Un fondo compra la petrolera con mejor nota ASG de su sector. ¿Estrategia?",
+  "x": "<p>Best-in-class.</p>"
+ },
+ {
+  "id": "m2-97c6d1",
+  "s": "m2",
+  "k": "abre",
+  "q": "Donar a una ONG, ¿es inversión de impacto?",
+  "x": "<p>No: falta la búsqueda de rentabilidad.</p>"
+ },
+ {
+  "id": "m2-eb5342",
+  "s": "m2",
+  "k": "abre",
+  "q": "Un accionista presiona a la empresa para que reduzca emisiones y vota en la junta. ¿Cómo se llama?",
+  "x": "<p>Engagement y voto: activismo accionarial o participación activa.</p>"
+ },
+ {
+  "id": "m3-ffe789",
+  "s": "m3",
+  "k": "abre",
+  "q": "Clasifica: (a) ola de calor que para una obra; (b) tasa a los vuelos cortos; (c) una batería barata deja obsoletas las centrales de gas; (d) subida lenta del mar.",
+  "x": "<p>(a) Físico agudo. (b) Transición, regulatorio. (c) Transición, tecnológico. (d) Físico crónico.</p>"
+ },
+ {
+  "id": "m3-1ece68",
+  "s": "m3",
+  "k": "abre",
+  "q": "¿Actuar muy rápido contra el clima reduce todos los riesgos?",
+  "x": "<p>Reduce el físico a largo plazo, pero un cambio brusco aumenta el de transición. Por eso se busca una transición ordenada.</p>"
+ },
+ {
+  "id": "m8-367151",
+  "s": "m8",
+  "k": "abre",
+  "q": "Spot a 1 año 3 % y a 3 años 4,5 %. Forward del año 1 al 3.",
+  "x": "<p>(1,045³/1,03)^(1/2) − 1 = <strong>5,26 %</strong>.</p>"
+ },
+ {
+  "id": "m8-d4f198",
+  "s": "m8",
+  "k": "abre",
+  "q": "¿Qué bono sufre más si suben los tipos: cupón cero a 10 años o cupón del 8 % a 10 años?",
+  "x": "<p>El cupón cero: su duración es 10; la del otro es menor.</p>"
+ },
+ {
+  "id": "m9-98fcf1",
+  "s": "m9",
+  "k": "abre",
+  "q": "Libre de riesgo 2 %. S&amp;P: 18 % y volatilidad 20 %. Nasdaq: 26 % y 29 %. ¿Cuál?",
+  "x": "<p>S&amp;P: 0,16/0,20 = 0,80. Nasdaq: 0,24/0,29 = <strong>0,828</strong>. Nasdaq, para todos los inversores.</p>"
+ },
+ {
+  "id": "m9-13b436",
+  "s": "m9",
+  "k": "abre",
+  "q": "200 activos con volatilidad media 23 % y correlación media 0,2. ¿Volatilidad?",
+  "x": "<p>Varianza ≈ 0,2 × 0,23² = 0,01058. Volatilidad = <strong>10,29 %</strong>.</p>"
+ },
+ {
+  "id": "mt-4fc0bb",
+  "s": "mt",
+  "k": "test",
+  "q": "¿Qué estrategia fue la primera en usarse?",
+  "o": [
+   "Impacto",
+   "Exclusión",
+   "Best-in-class"
+  ],
+  "a": 1,
+  "x": ""
+ },
+ {
+  "id": "mt-9b212e",
+  "s": "mt",
+  "k": "vf",
+  "q": "Un bono verde tiene siempre menos riesgo de impago que uno normal del mismo emisor.",
+  "a": false,
+  "x": "<p>Responde el mismo emisor.</p>"
+ },
+ {
+  "id": "mt-aa743e",
+  "s": "mt",
+  "k": "test",
+  "q": "Un nuevo impuesto al carbono es riesgo…",
+  "o": [
+   "físico",
+   "de transición",
+   "de liquidez"
+  ],
+  "a": 1,
+  "x": ""
+ },
+ {
+  "id": "mt-837d36",
+  "s": "mt",
+  "k": "vf",
+  "q": "Best-in-class prohíbe invertir en petroleras.",
+  "a": false,
+  "x": "<p>Elige las mejores de cada sector.</p>"
+ },
+ {
+  "id": "mt-81b803",
+  "s": "mt",
+  "k": "abre",
+  "q": "La inversión de impacto se diferencia de la filantropía en que… ",
+  "x": "<p>busca también rentabilidad financiera.</p>"
+ },
+ {
+  "id": "mt-f73811",
+  "s": "mt",
+  "k": "vf",
+  "q": "Los factores ASG materiales son los mismos en todos los sectores.",
+  "a": false,
+  "x": ""
+ },
+ {
+  "id": "mf-0693c3",
+  "s": "mf",
+  "k": "vf",
+  "q": "La depositaria decide en qué invierte el fondo.",
+  "a": false,
+  "x": "<p>Decide la gestora; la depositaria custodia.</p>"
+ },
+ {
+  "id": "mf-362261",
+  "s": "mf",
+  "k": "abre",
+  "q": "¿Cuándo tributas si traspasas de un fondo a otro?",
+  "x": "<p>No en el traspaso, sino al reembolsar.</p>"
+ },
+ {
+  "id": "mf-c5f626",
+  "s": "mf",
+  "k": "abre",
+  "q": "El índice cae un 12 % y tu fondo un 9 %. ¿Buen gestor?",
+  "x": "<p>En términos relativos, sí: le gana en 3 puntos.</p>"
+ },
+ {
+  "id": "mf-eee5b6",
+  "s": "mf",
+  "k": "abre",
+  "q": "Un fondo con un 25 % en acciones y el resto en bonos es…",
+  "x": "<p>Renta fija mixta (menos del 30 % en renta variable).</p>"
+ },
+ {
+  "id": "mf-d26cce",
+  "s": "mf",
+  "k": "abre",
+  "q": "Hedge fund con marca de agua en 1,2 millones. Este año pasa de 0,9 a 1,1 millones. ¿Comisión de resultados?",
+  "x": "<p>Cero: no supera 1,2.</p>"
+ },
+ {
+  "id": "mf-fd62e5",
+  "s": "mf",
+  "k": "abre",
+  "q": "Una sequía arruina al proveedor de una empresa. ¿Riesgo?",
+  "x": "<p>Físico.</p>"
+ },
+ {
+  "id": "mf-265e24",
+  "s": "mf",
+  "k": "abre",
+  "q": "¿Qué diferencia el best-in-class del best-efforts?",
+  "x": "<p>El primero elige a los mejores hoy; el segundo, a los que más mejoran.</p>"
+ },
+ {
+  "id": "mf-f6b130",
+  "s": "mf",
+  "k": "abre",
+  "q": "¿Quién fija el precio de una SICAV?",
+  "x": "<p>La oferta y la demanda.</p>"
+ },
+ {
+  "id": "mf-ab1ef4",
+  "s": "mf",
+  "k": "abre",
+  "q": "¿Los Green Bond Principles son obligatorios?",
+  "x": "<p>No, voluntarios.</p>"
+ },
+ {
+  "id": "mf-a84ba7",
+  "s": "mf",
+  "k": "vf",
+  "q": "Si una empresa tiene buena gobernanza, tendrá buena nota ambiental.",
+  "a": false,
+  "x": "<p>No hay garantía.</p>"
+ },
+ {
+  "id": "m1-52b9ae",
+  "s": "m1",
+  "k": "test",
+  "q": "Un gestor mira datos ASG solo para controlar riesgos. ¿Está haciendo ISR?",
+  "o": [
+   "No: usa la herramienta, pero sin objetivo de sostenibilidad",
+   "Sí: usar datos ASG ya es ISR",
+   "Sí, siempre que mire las tres letras",
+   "No, porque los datos ASG no sirven para medir riesgos"
+  ],
+  "a": 0,
+  "x": "<p>ASG es el termómetro. ISR es el estilo de inversión con objetivos de sostenibilidad.</p>"
+ },
+ {
+  "id": "m1-43bfcc",
+  "s": "m1",
+  "k": "test",
+  "q": "¿Qué significa que un factor ASG sea «material»?",
+  "o": [
+   "Que puede afectar de verdad al negocio de esa empresa",
+   "Que se puede tocar o contar en unidades físicas",
+   "Que es obligatorio publicarlo por ley",
+   "Que pesa igual en todos los sectores"
+  ],
+  "a": 0,
+  "x": "<p>El agua es material para una fábrica de refrescos y casi da igual en un banco.</p>"
+ },
+ {
+  "id": "m1-c5acd0",
+  "s": "m1",
+  "k": "test",
+  "q": "Dos agencias puntúan distinto a la misma empresa. ¿Por qué puede pasar?",
+  "o": [
+   "No hay una metodología única",
+   "Una de las dos ha hecho trampas",
+   "Las notas ASG las fija la CNMV",
+   "Las agencias solo miran la gobernanza"
+  ],
+  "a": 0,
+  "x": "<p>No existe un método estándar, y además falta información de muchas empresas.</p>"
+ },
+ {
+  "id": "m1-1291a7",
+  "s": "m1",
+  "k": "test",
+  "q": "¿Qué idea resume «la tragedia del horizonte» de Mark Carney?",
+  "o": [
+   "Los daños del clima llegan más tarde que los plazos con los que se decide",
+   "Las energías limpias tardan demasiado en ser rentables",
+   "Los bancos no pueden invertir a más de diez años",
+   "Los acuerdos climáticos vencen antes de cumplirse"
+  ],
+  "a": 0,
+  "x": "<p>Políticos y banqueros deciden a corto plazo, y el daño grande viene después.</p>"
+ },
+ {
+  "id": "m2-7ee441",
+  "s": "m2",
+  "k": "test",
+  "q": "Un fondo elige las empresas que más han mejorado su nota ASG, aunque no sean las mejores. ¿Estrategia?",
+  "o": [
+   "Best-efforts",
+   "Best-in-class",
+   "Best-prospects",
+   "Exclusión"
+  ],
+  "a": 0,
+  "x": "<p>Best-in-class son las mejores hoy. Best-prospects, las de mayor potencial.</p>"
+ },
+ {
+  "id": "m2-454ea8",
+  "s": "m2",
+  "k": "test",
+  "q": "¿Qué estrategia es discriminación negativa?",
+  "o": [
+   "Exclusión",
+   "Best-in-class",
+   "Integración ASG",
+   "Inversión de impacto"
+  ],
+  "a": 0,
+  "x": "<p>Dejas fuera sectores o empresas. Best-in-class es discriminación positiva.</p>"
+ },
+ {
+  "id": "m2-4e5937",
+  "s": "m2",
+  "k": "test",
+  "q": "Un fondo best-in-class, ¿puede tener una petrolera?",
+  "o": [
+   "Sí, si es de las mejores de su sector",
+   "No, los combustibles fósiles están vetados",
+   "Solo si es una empresa pequeña",
+   "Solo si además dona dinero"
+  ],
+  "a": 0,
+  "x": "<p>Compara dentro de cada sector. No excluye sectores.</p>"
+ },
+ {
+  "id": "m2-3d1f38",
+  "s": "m2",
+  "k": "test",
+  "q": "Un parque eólico financiado con un bono verde sale mal. ¿Quién responde normalmente?",
+  "o": [
+   "La empresa emisora",
+   "El propio parque, y nadie más",
+   "El Banco Europeo de Inversiones",
+   "Quien puso la etiqueta verde"
+  ],
+  "a": 0,
+  "x": "<p>El riesgo de crédito suele ser el del emisor, igual que en un bono normal.</p>"
+ },
+ {
+  "id": "m2-772da6",
+  "s": "m2",
+  "k": "test",
+  "q": "¿Cuál NO es un requisito de la inversión de impacto?",
+  "o": [
+   "Renunciar a la rentabilidad",
+   "Buscar el efecto antes de invertir",
+   "Que la inversión provoque el efecto",
+   "Que el efecto se pueda medir"
+  ],
+  "a": 0,
+  "x": "<p>Si renuncias a ganar dinero es una donación.</p>"
+ },
+ {
+  "id": "m3-b81ff3",
+  "s": "m3",
+  "k": "test",
+  "q": "La ley prohíbe quemar la reserva de carbón que tiene una empresa. ¿Qué es?",
+  "o": [
+   "Un activo varado, por riesgo de transición",
+   "Un activo varado, por riesgo físico",
+   "Un riesgo físico crónico",
+   "Un riesgo de responsabilidad"
+  ],
+  "a": 0,
+  "x": "<p>Pierde valor por un cambio de reglas, no por un golpe del clima.</p>"
+ },
+ {
+  "id": "m3-1f5b4f",
+  "s": "m3",
+  "k": "test",
+  "q": "Un hotel pierde playa año a año porque sube el mar. ¿Riesgo?",
+  "o": [
+   "Físico crónico",
+   "Físico agudo",
+   "De transición, de mercado",
+   "De transición, reputacional"
+  ],
+  "a": 0,
+  "x": "<p>Es un cambio lento de la naturaleza. Agudo sería una tormenta concreta.</p>"
+ },
+ {
+  "id": "m3-5d5484",
+  "s": "m3",
+  "k": "test",
+  "q": "Los clientes dejan una marca porque contamina. ¿Riesgo?",
+  "o": [
+   "De transición",
+   "Físico agudo",
+   "Físico crónico",
+   "De responsabilidad"
+  ],
+  "a": 0,
+  "x": "<p>Cambian los gustos: viene de la sociedad, no de la naturaleza.</p>"
+ },
+ {
+  "id": "m3-ed19c3",
+  "s": "m3",
+  "k": "test",
+  "q": "Unos afectados por el clima demandan a una empresa. ¿Cómo lo llama Carney?",
+  "o": [
+   "Riesgo de responsabilidad",
+   "Riesgo de liquidez",
+   "Riesgo físico agudo",
+   "Riesgo de base"
+  ],
+  "a": 0,
+  "x": "<p>Es el tercer riesgo que añade a los de tipo físico y de transición.</p>"
+ },
+ {
+  "id": "m7-cbb474",
+  "s": "m7",
+  "k": "test",
+  "q": "¿Quién guarda los activos de un fondo?",
+  "o": [
+   "La depositaria",
+   "La gestora",
+   "La CNMV",
+   "Los partícipes"
+  ],
+  "a": 0,
+  "x": "<p>La gestora decide, la depositaria custodia y la CNMV vigila.</p>"
+ },
+ {
+  "id": "m7-ab04f9",
+  "s": "m7",
+  "k": "test",
+  "q": "Inviertes en una SICAV. ¿Qué eres?",
+  "o": [
+   "Accionista",
+   "Partícipe",
+   "Acreedor",
+   "Depositario"
+  ],
+  "a": 0,
+  "x": "<p>La SICAV es una sociedad anónima. Partícipe eres en un fondo.</p>"
+ },
+ {
+  "id": "m7-78db89",
+  "s": "m7",
+  "k": "test",
+  "q": "El fondo pasa de 1.000.000 a 800.000 y después a 1.100.000. Con high watermark y un 20 % de resultados, ¿cuánto se cobra al final?",
+  "o": [
+   "20.000",
+   "60.000",
+   "0",
+   "220.000"
+  ],
+  "a": 0,
+  "x": "<p>Solo cuenta lo que pasa del máximo anterior: 20 % × (1.100.000 − 1.000.000).</p>"
+ },
+ {
+  "id": "m7-2195cf",
+  "s": "m7",
+  "k": "test",
+  "q": "¿Qué busca un hedge fund?",
+  "o": [
+   "Retorno absoluto: ganar suba o baje el mercado",
+   "Copiar un índice con pocas comisiones",
+   "Batir a un índice, aunque los dos caigan",
+   "Mantener bonos hasta que vencen"
+  ],
+  "a": 0,
+  "x": "<p>Batir a un índice es retorno relativo. Copiarlo es gestión pasiva.</p>"
+ },
+ {
+  "id": "m7-e6762b",
+  "s": "m7",
+  "k": "test",
+  "q": "Un fondo con un 50 % en acciones es…",
+  "o": [
+   "Renta variable mixta",
+   "Renta fija mixta",
+   "Renta variable",
+   "Monetario"
+  ],
+  "a": 0,
+  "x": "<p>Entre 30 % y 70 % es renta variable mixta. Más del 75 %, renta variable.</p>"
+ },
+ {
+  "id": "m7-ff318b",
+  "s": "m7",
+  "k": "test",
+  "q": "¿Dónde se ve la comisión de gestión que pagas?",
+  "o": [
+   "Ya viene descontada del valor liquidativo",
+   "En una factura que llega cada año",
+   "Solo se paga al reembolsar",
+   "La paga la CNMV"
+  ],
+  "a": 0,
+  "x": "<p>No llega ninguna factura, y por eso conviene mirarla antes.</p>"
+ },
+ {
+  "id": "m7-f18c05",
+  "s": "m7",
+  "k": "test",
+  "q": "¿Cuándo tributas si pasas dinero de un fondo a otro?",
+  "o": [
+   "Cuando reembolses, no en el traspaso",
+   "En el momento del traspaso",
+   "Cada año, aunque no vendas",
+   "Nunca"
+  ],
+  "a": 0,
+  "x": "<p>Poder traspasar sin pagar en ese momento es la ventaja fiscal.</p>"
+ },
+ {
+  "id": "m8-02bfbb",
+  "s": "m8",
+  "k": "test",
+  "q": "Suben los tipos de interés. ¿Qué bono cae más?",
+  "o": [
+   "El de mayor duración",
+   "El de mayor cupón, a igual plazo",
+   "El que vence antes",
+   "Todos caen lo mismo"
+  ],
+  "a": 0,
+  "x": "<p>La duración mide esa sensibilidad. Un cupón cero a 10 años tiene duración 10.</p>"
+ },
+ {
+  "id": "m8-a1ea26",
+  "s": "m8",
+  "k": "test",
+  "q": "Una renta perpetua paga por primera vez en el año 3. Al dividir pago entre tipo, ¿en qué año queda el valor?",
+  "o": [
+   "En el año 2",
+   "En el año 3",
+   "En el año 0",
+   "En el año 1"
+  ],
+  "a": 0,
+  "x": "<p>La fórmula da el valor un periodo antes del primer pago. Luego lo traes a hoy.</p>"
+ },
+ {
+  "id": "m8-3e8968",
+  "s": "m8",
+  "k": "test",
+  "q": "Pagos mensuales y un tipo anual compuesto del 6 %. ¿Qué tipo mensual usas?",
+  "o": [
+   "1,06 elevado a 1/12, menos 1",
+   "6 % entre 12",
+   "6 %, sin cambiar",
+   "1,06 elevado a 12, menos 1"
+  ],
+  "a": 0,
+  "x": "<p>Dividir entre 12 es la trampa: da un número muy parecido, pero incorrecto.</p>"
+ },
+ {
+  "id": "m8-a9e04d",
+  "s": "m8",
+  "k": "test",
+  "q": "Vas a PAGAR un coche y tienes tres formas de pago. ¿Cuál eliges?",
+  "o": [
+   "La de menor valor actual",
+   "La de mayor valor actual",
+   "La de menos cuotas",
+   "La de menor suma de pagos, sin descontar"
+  ],
+  "a": 0,
+  "x": "<p>Lleva todo a hoy y compara. Como pagas, quieres el menor.</p>"
+ },
+ {
+  "id": "m9-b21d27",
+  "s": "m9",
+  "k": "test",
+  "q": "¿Qué orden crea liquidez?",
+  "o": [
+   "La orden límite",
+   "La orden a mercado",
+   "Las dos por igual",
+   "Ninguna"
+  ],
+  "a": 0,
+  "x": "<p>La límite espera en el libro y otros pueden cruzar con ella. La de mercado la consume.</p>"
+ },
+ {
+  "id": "m9-5db746",
+  "s": "m9",
+  "k": "test",
+  "q": "Con un activo libre de riesgo, ¿qué cartera de riesgo quieren todos los inversores?",
+  "o": [
+   "La de máximo ratio de Sharpe",
+   "La de máxima rentabilidad",
+   "La de mínima volatilidad",
+   "Depende de su aversión al riesgo"
+  ],
+  "a": 0,
+  "x": "<p>La aversión solo decide cuánto pones en ella y cuánto en el activo sin riesgo.</p>"
+ },
+ {
+  "id": "m9-a0feaa",
+  "s": "m9",
+  "k": "test",
+  "q": "¿Qué riesgo NO desaparece al diversificar?",
+  "o": [
+   "El sistemático",
+   "El específico",
+   "El de una empresa concreta",
+   "El de un sector pequeño"
+  ],
+  "a": 0,
+  "x": "<p>El sistemático afecta a todo el mercado.</p>"
+ },
+ {
+  "id": "m9-b68ee4",
+  "s": "m9",
+  "k": "test",
+  "q": "Crees que una acción va a bajar. ¿Qué haces para ganar con ello?",
+  "o": [
+   "Venderla en corto",
+   "Comprarla a crédito",
+   "Poner una orden límite de compra",
+   "Comprar una call"
+  ],
+  "a": 0,
+  "x": "<p>Vendes prestado y recompras más barato. Si sube, pierdes.</p>"
+ },
+ {
+  "id": "m9-d02adc",
+  "s": "m9",
+  "k": "test",
+  "q": "El peso en la cartera arriesgada te sale 122 %. ¿Qué significa?",
+  "o": [
+   "Pides prestado para invertir más",
+   "Has hecho mal la cuenta",
+   "Vendes la cartera en corto",
+   "Dejas un 22 % sin invertir"
+  ],
+  "a": 0,
+  "x": "<p>Te endeudas al tipo libre de riesgo por el 22 % que falta.</p>"
+ }
+]
