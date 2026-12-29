@@ -25,7 +25,7 @@
 "f": "Escribe",
 "d": "Ejercicio nuevo tipo examen",
 "q": "Escribe las funciones para tratar las notas de una clase, guardadas en un <code>std::vector&lt;double&gt;</code>:<span class=\"mt-3 block text-base font-normal\">1. <code>media</code>: devuelve la media, o 0 si no hay notas.</span><span class=\"mt-3 block text-base font-normal\">2. <code>maxima</code>: devuelve la nota más alta; si no hay notas, lanza <code>std::invalid_argument</code>.</span><span class=\"mt-3 block text-base font-normal\">3. <code>aprobados</code>: devuelve un vector nuevo con las notas de 5 o más, sin cambiar el original.</span>",
-"pi": "Recibe el vector por referencia constante: no se copia y no se toca.",
+"pi": "Recibe el vector por referencia constante: no se copia y no se toca. Para avisar del error: throw std::invalid_argument(\"texto\");",
 "sol": "#include <stdexcept>\n#include <vector>\n\ndouble media(const std::vector<double> & v) {\n    if (v.empty()) return 0.0;\n    double suma = 0.0;\n    for (double x : v) suma += x;\n    return suma / v.size();\n}\n\ndouble maxima(const std::vector<double> & v) {\n    if (v.empty()) throw std::invalid_argument(\"sin notas\");\n    double m = v[0];\n    for (double x : v) {\n        if (x > m) m = x;\n    }\n    return m;\n}\n\nstd::vector<double> aprobados(const std::vector<double> & v) {\n    std::vector<double> res;\n    for (double x : v) {\n        if (x >= 5.0) res.push_back(x);\n    }\n    return res;\n}",
 "cri": [
 "Las tres reciben <code>const std::vector&lt;double&gt; &amp;</code>",
@@ -42,7 +42,7 @@
 "g": "extra",
 "f": "Escribe",
 "d": "Ejercicio nuevo tipo examen",
-"q": "Escribe tres funciones con punteros y referencias:<span class=\"mt-3 block text-base font-normal\">1. <code>intercambia_ref</code>: intercambia dos enteros usando referencias.</span><span class=\"mt-3 block text-base font-normal\">2. <code>intercambia_ptr</code>: lo mismo usando punteros; si alguno es nulo, no hace nada.</span><span class=\"mt-3 block text-base font-normal\">3. <code>int * copia(const int * v, int n)</code>: devuelve un array nuevo en el heap con los n elementos. Explica quién lo libera.</span>",
+"q": "Escribe tres funciones con punteros y referencias:<span class=\"mt-3 block text-base font-normal\">1. <code>intercambia_ref</code>: intercambia dos enteros usando referencias.</span><span class=\"mt-3 block text-base font-normal\">2. <code>intercambia_ptr</code>: lo mismo usando punteros; si alguno es nulo, no hace nada.</span><span class=\"mt-3 block text-base font-normal\">3. <code>int * copia(const int * v, int n)</code>: devuelve un array nuevo en el montón con los n elementos. Explica quién lo libera.</span>",
 "pi": "Con punteros se escribe *a para llegar al valor. Lo que se pide con new[] lo libera quien lo recibe, con delete[].",
 "sol": "void intercambia_ref(int & a, int & b) {\n    int t = a;\n    a = b;\n    b = t;\n}\n\nvoid intercambia_ptr(int * a, int * b) {\n    if (a == nullptr || b == nullptr) return;\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\n// quien llama debe liberar el resultado con delete[]\nint * copia(const int * v, int n) {\n    int * res = new int[n];\n    for (int i = 0; i < n; ++i) res[i] = v[i];\n    return res;\n}",
 "cri": [
@@ -61,7 +61,7 @@
 "f": "Escribe",
 "d": "Ejercicio nuevo tipo examen",
 "q": "Escribe una clase <code>Cuenta</code> bancaria que cumpla:<span class=\"mt-3 block text-base font-normal\">1. Se crea con el titular y un saldo inicial que, si no se da, es 0.</span><span class=\"mt-3 block text-base font-normal\">2. <code>ingresa(x)</code> suma x; si x no es positivo, lanza <code>std::invalid_argument</code>.</span><span class=\"mt-3 block text-base font-normal\">3. <code>retira(x)</code> resta x y devuelve <code>true</code>; si no hay saldo suficiente, no toca nada y devuelve <code>false</code>.</span><span class=\"mt-3 block text-base font-normal\">4. El saldo y el titular se pueden leer desde fuera, pero no cambiar.</span>",
-"pi": "Los datos van en private. Lo que solo lee se marca const.",
+"pi": "Los datos van en private. Lo que solo lee se marca const. Para avisar del error: throw std::invalid_argument(\"texto\");",
 "sol": "#include <stdexcept>\n#include <string>\n#include <utility>\n\nclass Cuenta {\npublic:\n    explicit Cuenta(std::string titular, double saldo = 0.0)\n        : titular_{std::move(titular)}, saldo_{saldo} {}\n\n    void ingresa(double x) {\n        if (x <= 0) throw std::invalid_argument(\"importe no positivo\");\n        saldo_ += x;\n    }\n\n    bool retira(double x) {\n        if (x <= 0 || x > saldo_) return false;\n        saldo_ -= x;\n        return true;\n    }\n\n    double saldo() const { return saldo_; }\n    const std::string & titular() const { return titular_; }\n\nprivate:\n    std::string titular_;\n    double saldo_;\n};",
 "cri": [
 "Los dos datos son <code>private</code>",
@@ -80,7 +80,7 @@
 "f": "Escribe",
 "d": "Ejercicio nuevo tipo examen",
 "q": "Escribe una clase <code>Pila</code> de enteros con memoria dinámica (sin usar <code>std::vector</code>):<span class=\"mt-3 block text-base font-normal\">1. El constructor recibe la capacidad máxima.</span><span class=\"mt-3 block text-base font-normal\">2. <code>push(x)</code> apila; si está llena, lanza <code>std::length_error</code>.</span><span class=\"mt-3 block text-base font-normal\">3. <code>pop()</code> saca y devuelve el de arriba; si está vacía, lanza <code>std::out_of_range</code>.</span><span class=\"mt-3 block text-base font-normal\">4. Libera su memoria y se puede copiar sin que las dos pilas compartan datos.</span>",
-"pi": "Si la clase tiene un new, necesita destructor, constructor de copia y asignación de copia: la regla de tres.",
+"pi": "Si la clase tiene un new, necesita destructor, constructor de copia y asignación de copia: la regla de tres. Para avisar del error: throw std::invalid_argument(\"texto\");",
 "sol": "#include <algorithm>\n#include <stdexcept>\n\nclass Pila {\npublic:\n    explicit Pila(int cap) : cap_{cap}, datos_{new int[cap]} {}\n    ~Pila() { delete[] datos_; }\n\n    Pila(const Pila & o) : cap_{o.cap_}, n_{o.n_}, datos_{new int[o.cap_]} {\n        std::copy_n(o.datos_, n_, datos_);\n    }\n\n    Pila & operator=(const Pila & o) {\n        if (this == &o) return *this;\n        int * nuevo = new int[o.cap_];\n        std::copy_n(o.datos_, o.n_, nuevo);\n        delete[] datos_;\n        datos_ = nuevo;\n        cap_ = o.cap_;\n        n_ = o.n_;\n        return *this;\n    }\n\n    void push(int x) {\n        if (n_ == cap_) throw std::length_error(\"pila llena\");\n        datos_[n_++] = x;\n    }\n\n    int pop() {\n        if (n_ == 0) throw std::out_of_range(\"pila vacia\");\n        return datos_[--n_];\n    }\n\nprivate:\n    int cap_;\n    int n_ = 0;\n    int * datos_;\n};",
 "cri": [
 "Reserva con <code>new int[…]</code> y libera con <code>delete[]</code>",
@@ -288,7 +288,7 @@
 "f": "Escribe",
 "d": "Ejercicio nuevo tipo examen",
 "q": "Escribe las funciones de las dos leyes de aceleración, con p la fracción paralelizable y n el número de núcleos:<span class=\"mt-3 block text-base font-normal\">1. <code>double amdahl(double p, int n)</code></span><span class=\"mt-3 block text-base font-normal\">2. <code>double gustafson(double p, int n)</code></span><span class=\"mt-3 block text-base font-normal\">3. Las dos lanzan <code>std::invalid_argument</code> si p no está entre 0 y 1 o n es menor que 1.</span>",
-"pi": "Amdahl: 1 / ((1 - p) + p / n). Gustafson: (1 - p) + n * p.",
+"pi": "Amdahl: 1 / ((1 - p) + p / n). Gustafson: (1 - p) + n * p. Para avisar del error: throw std::invalid_argument(\"texto\");",
 "sol": "#include <stdexcept>\n\nvoid comprueba(double p, int n) {\n    if (p < 0.0 || p > 1.0 || n < 1) throw std::invalid_argument(\"datos no validos\");\n}\n\ndouble amdahl(double p, int n) {\n    comprueba(p, n);\n    return 1.0 / ((1.0 - p) + p / n);\n}\n\ndouble gustafson(double p, int n) {\n    comprueba(p, n);\n    return (1.0 - p) + n * p;\n}",
 "cri": [
 "Fórmula de Amdahl correcta",
@@ -342,7 +342,7 @@
 "f": "Escribe",
 "d": "Ejercicio nuevo tipo examen",
 "q": "Con <code>using Matriz = std::vector&lt;std::vector&lt;int&gt;&gt;;</code> escribe la multiplicación de matrices:<span class=\"mt-3 block text-base font-normal\">1. <code>Matriz multiplica(const Matriz &amp; a, const Matriz &amp; b)</code></span><span class=\"mt-3 block text-base font-normal\">2. Si alguna está vacía o las columnas de a no son las filas de b, lanza <code>std::invalid_argument</code>.</span>",
-"pi": "Tres bucles: fila de a, columna de b y un índice k que recorre las dos a la vez.",
+"pi": "Tres bucles: fila de a, columna de b y un índice k que recorre las dos a la vez. Para avisar del error: throw std::invalid_argument(\"texto\");",
 "sol": "#include <stdexcept>\n#include <vector>\n\nusing Matriz = std::vector<std::vector<int>>;\n\nMatriz multiplica(const Matriz & a, const Matriz & b) {\n    if (a.empty() || b.empty() || a[0].size() != b.size()) {\n        throw std::invalid_argument(\"dimensiones\");\n    }\n    Matriz c(a.size(), std::vector<int>(b[0].size(), 0));\n    for (std::size_t i = 0; i < a.size(); ++i) {\n        for (std::size_t j = 0; j < b[0].size(); ++j) {\n            for (std::size_t k = 0; k < b.size(); ++k) c[i][j] += a[i][k] * b[k][j];\n        }\n    }\n    return c;\n}",
 "cri": [
 "Comprueba las dimensiones y lanza la excepción",
@@ -390,7 +390,7 @@
 },
 {
 "id": "pc-ex-mat-clase",
-"s": "c10",
+"s": "c4",
 "k": "papel",
 "g": "extra",
 "f": "Escribe",
@@ -422,7 +422,7 @@
 "<code>join</code> a todos antes de leer",
 "Explica que ningún dato se escribe desde dos hilos"
 ],
-"x": "<p>Capturar <code>i</code> por referencia es el error típico: cambia mientras el hilo corre.</p>"
+"x": "<p>Capturar <code>i</code> por referencia es el error típico: cambia mientras el hilo se ejecuta.</p>"
 },
 {
 "id": "pc-lab-vec-basico",

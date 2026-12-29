@@ -65,8 +65,10 @@ export function progreso() {
 /** En los retos con la matriz se sigue con la clase del tema anterior: la tuya si la pasaste, o si no su solución */
 function heredado(x: Leccion, inicio: string) {
   const i = INDICE_LECCIONES.findIndex((l) => `matriz-${l.id}` === x.id);
-  if (i < 1) return;
-  const de = x.desde ?? `matriz-${INDICE_LECCIONES[i - 1].id}`;
+  // No todas las lecciones tienen reto: se sigue con la última que lo tenga
+  const previa = INDICE_LECCIONES.slice(0, Math.max(0, i)).findLast((l) => leccion(`matriz-${l.id}`));
+  if (!previa) return;
+  const de = x.desde ?? `matriz-${previa.id}`;
   const antes = leccion(de), reto = antes?.c.find((c) => c.k === "reto");
   if (!antes || !reto) return;
   const g = db().prepare("select codigo, hecha from celda where leccion = ? and celda = ?").get(antes.id, reto.id) as { codigo: string; hecha: string | null } | undefined;

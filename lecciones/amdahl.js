@@ -14,14 +14,18 @@ const L={lugar:'Rendimiento: Amdahl y Gustafson',zonas:['Datos','Tiempo'],
 const DOS={a:1,b:1,A:1,da:'0,8',db:'0,2',pa:'A',pb:'A'};
 const DES={...DOS,D:1,pa:'D',pb:'D'};
 const S=[
-{k:[[0,{a:1,b:1,A:1,hi:[1]}],['Ochenta',{hi:[2],da:'0,8',pa:'A'}],['veinte',{hi:[4],db:'0,2',pb:'A'}],['cuatro',{hi:[3],D:1}]],
+{k:[[0,{A:1,hi:[]}],['repartir',{a:1,da:'pintar',pa:'A'}],['seque',{b:1,db:'secar',pb:'A'}]]},
+{k:[[0,{a:1,b:1,A:1,da:'?',db:'?',hi:[1]}],['Las',{pa:'A'}],['coma',{hi:[2],da:'0,8'}],['naranja',{pb:'A'}],['coma/2',{hi:[4],db:'0,2'}]]},
+{k:[[0,{...DOS,hi:[]}],['cuatro/3',{hi:[3]}],['mirar',{D:1,xD:['?','?','?','?','?']}]],
  q:{p:'Con 4 procesadores, ¿cuánto tarda?',o:['25 s','40 s','20 s'],ok:1,w:'Los 80 s repartidos entre 4 son 20 s, y los otros 20 s no cambian.'}},
-{k:[[0,{...DES,code:C2,xD:['?','?','?','?','?']}],['cinco',{xD:['5 s','5 s','5 s','5 s','?']}],['veinte',{xD:['5 s','5 s','5 s','5 s','20 s']}],['fórmula',{hi:[1]}],['dos',{hi:[2]}],['más',{hi:[3]}],['entre',{hi:[4],x:1}],['cinco/2',{dx:'2,5'}],['cuarenta',{hi:[5]}]],
+{k:[[0,{...DES,code:C2,xD:['?','?','?','?','?'],hi:[]}],['cinco',{xD:['5 s','5 s','5 s','5 s','?']}],['naranja',{xD:['5 s','5 s','5 s','5 s','20 s']}],['cuarenta',{hi:[5]}],['coma',{x:1,dx:'2,5'}]]},
+{k:[[0,{...DES,code:C2,xD:['5 s','5 s','5 s','5 s','20 s'],hi:[1]}],['mejora',{hi:[2]}],['también',{hi:[3]}],['uno',{hi:[4]}],['cinco',{x:1,dx:'2,5'}]],
  q:{p:"F = 0,5 y S' = 2. ¿Cuánto es S?",o:['2','1,33','1,5'],ok:1,w:'1 / (0,5 + 0,25) = 1 / 0,75 = 1,33.'}},
-{k:[[0,{...DOS,code:C3,I:1,pa:'I',pb:'I',xI:['5 s','5 s','5 s','5 s','20 s'],hi:[1]}],['cero',{xI:['0 s','0 s','0 s','0 s','20 s']}],['máxima',{hi:[2]}],['cinco',{hi:[3],x:1,dx:'5'}],['techo',{hi:[4]}]],
+{k:[[0,{...DOS,code:C3,I:1,pa:'I',pb:'I',xI:['5 s','5 s','5 s','5 s','20 s'],hi:[]}],['cero',{hi:[1],xI:['0 s','0 s','0 s','0 s','20 s']}],['cien',{hi:[4]}],['cinco',{x:1,dx:'5'}],['techo',{hi:[2,3]}]],
  q:{p:'Si F = 0,9, ¿cuál es el techo?',o:['9','10','90'],ok:1,w:'1 / (1 - 0,9) = 1 / 0,1 = 10.'}},
-{k:[[0,{code:C4,na:'p',nb:'α',da:'4',db:'?',a:1,b:1,G:1,xG:['20 s','80 s'],hi:[]}],['Alfa',{hi:[1],db:'0,2',pb:'G'}],['Cuatro',{hi:[2],pa:'G'}],['Uno',{hi:[5],U:1,xU:['20 s','80 s','80 s','80 s','80 s']}],['aceleración',{hi:[3]}],['tres',{hi:[4],x:1,dx:'3,4'}]],
+{k:[[0,{code:C4,na:'p',nb:'α',da:'4',db:'0,2',hi:[]}],['fijo',{G:1,xG:['20 s','80 s']}],['Veinte',{b:1,pb:'G',hi:[1]}],['cuatro',{a:1,pa:'G',hi:[2]}]]},
+{k:[[0,{code:C4,na:'p',nb:'α',da:'4',db:'0,2',a:1,b:1,pa:'G',pb:'G',G:1,xG:['20 s','80 s'],hi:[]}],['veinte',{U:1,xU:['20 s','?','?','?','?']}],['ochenta',{xU:['20 s','80 s','80 s','80 s','80 s']}],['Entre',{hi:[5]}],['tres',{x:1,dx:'3,4',hi:[3,4]}],['alfa',{hi:[1]}]],
  q:{p:'«El 80 % es paralelizable». ¿Cuánto es α?',o:['0,8','0,2','4'],ok:1,w:'En Gustafson α es la parte que NO se reparte. En Amdahl, F es la que sí.'}},
-{k:[[0,{code:C4,na:'p',nb:'α',da:'4',db:'0,2',a:1,b:1,pa:'G',pb:'G',G:1,xG:['20 s','80 s'],U:1,xU:['20 s','80 s','80 s','80 s','80 s'],x:1,dx:'3,4',hi:[]}],['Amdahl',{code:C2,hi:[1]}],['fija',{hi:[2]}],['Gustafson',{code:C4,hi:[3]}],['grande',{hi:[4]}]]},
+{k:[[0,{code:C4,na:'p',nb:'α',da:'4',db:'0,2',a:1,b:1,pa:'G',pb:'G',G:1,xG:['20 s','80 s'],U:1,xU:['20 s','80 s','80 s','80 s','80 s'],x:1,dx:'3,4',hi:[]}],['trabajo',{code:C2,G:0,U:0,...DES,na:'F',nb:'1-F',da:'0,8',db:'0,2',dx:'2,5',xD:['5 s','5 s','5 s','5 s','20 s'],hi:[1]}],['tiempo',{code:C4,A:0,D:0,G:1,U:1,na:'p',nb:'α',da:'4',pa:'G',pb:'G',dx:'3,4',hi:[3]}],['próxima',{hi:[]}]]},
 {k:[[0,{code:null}]],q:'huecos'}
 ];

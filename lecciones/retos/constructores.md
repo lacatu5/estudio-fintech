@@ -1,4 +1,4 @@
-# matriz-constructores | cpp | c6 | Con matrix: constructor y destructor | matriz
+# matriz-constructores | cpp | c4 | Con matrix: constructor y destructor | matriz
 Dos constructores, un destructor y un explicit para tu matriz.
 
 @reto cpp

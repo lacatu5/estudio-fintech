@@ -1,0 +1,1 @@
+{"orden": 13, "titulo": "shared_ptr y weak_ptr", "tema": "c9", "entrada": "Varios dueños con un contador, el círculo que nunca se libera y el puntero que solo mira."}

@@ -9,6 +9,7 @@ import { BANCO, TAREA, asignaturaDe, deTema, hoy, marcas, pendientes, repasos, t
 import { db } from "./db";
 import { guardaPosicion } from "./diapositivas";
 import * as lab from "./laboratorio";
+import { INDICE_LECCIONES } from "./lecciones";
 import * as ses from "./sesiones";
 
 const refresca = () => revalidatePath("/", "layout");
@@ -26,7 +27,7 @@ export async function ajustarBloques(n: number) {
 }
 
 export async function guardarLeccion(id: string, paso: number, terminada: boolean) {
-  if (!/^[a-z]{1,30}$/.test(id) || !Number.isInteger(paso) || paso < 0 || paso > 20) throw new Error("Lección desconocida.");
+  if (!INDICE_LECCIONES.some((x) => x.id === id) || !Number.isInteger(paso) || paso < 0 || paso > 20) throw new Error("Lección desconocida.");
   db().prepare("insert into leccion (id, paso, terminada) values (?, ?, ?) on conflict (id) do update set paso = excluded.paso, terminada = coalesce(leccion.terminada, excluded.terminada)").run(id, paso, terminada ? hoy() : null);
   refresca();
 }

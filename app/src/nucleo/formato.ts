@@ -10,3 +10,5 @@ export const duracion = (b: number) => {
 export const cuantos = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 export const decimal = (x: number) => x.toLocaleString("es-ES", { maximumFractionDigits: 2 }).replace("-", "−");
 export const diasHasta = (hoy: string, k: string) => Math.round((D(k).getTime() - D(hoy).getTime()) / 864e5);
+/** Segundos como 1:37 */
+export const minutos = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;

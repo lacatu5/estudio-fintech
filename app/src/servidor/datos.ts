@@ -45,7 +45,7 @@ export function marcas(): Record<string, Marcas> {
   return Object.fromEntries(filas.map(({ id, leida, practicada, hecha }) => [id, { leida, practicada, hecha }]));
 }
 export const marcasDe = (m: Record<string, Marcas>, id: string) => m[id] ?? NADA;
-export const completa = (t: Tarea, m: Marcas) => (esUnica(t) ? !!m.hecha : !!(m.leida && m.practicada));
+export const completa = (t: Tarea, m: Marcas) => (esUnica(t) ? !!m.hecha : !!(m.leida && (m.practicada || !deTema(t.id).length)));
 
 export function repasos(): Record<string, Repaso> {
   const filas = db().prepare("select id, datos from repaso").all() as { id: string; datos: string }[];

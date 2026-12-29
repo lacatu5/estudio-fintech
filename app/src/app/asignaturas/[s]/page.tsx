@@ -3,26 +3,27 @@ import { notFound } from "next/navigation";
 import { ArrowCounterClockwiseIcon, CheckCircleIcon, PencilSimpleLineIcon, PlayIcon } from "@phosphor-icons/react/ssr";
 import { Titulo } from "@/componentes/html";
 import { Materia } from "@/componentes/iconos";
-import { Casilla, Lanza } from "@/componentes/piezas";
+import { Pasos } from "@/componentes/pasos";
+import { Lanza } from "@/componentes/piezas";
 import { cn } from "@/lib/utils";
 import Estudio from "@/nucleo/estudio.js";
 import { cuantos, decimal, duracion, fecha, mayus } from "@/nucleo/formato";
 import { S } from "@/nucleo/plan.js";
 import { SIMULACROS } from "@/nucleo/simulacros";
 import type { Sid } from "@/nucleo/tipos";
-import { empezarSimulacro, practicarFallos, practicarMezclado, practicarPapel, practicarTema } from "@/servidor/acciones";
+import { empezarSimulacro, practicarFallos, practicarMezclado, practicarPapel } from "@/servidor/acciones";
 import { BANCO, PREGUNTA, TAREA, asignaturaDe, repasos, resumen, type ResumenTema } from "@/servidor/datos";
 import { db } from "@/servidor/db";
 import { progreso } from "@/servidor/laboratorio";
-import { INDICE_LECCIONES, avanceLecciones } from "@/servidor/lecciones";
+import { avanceLecciones } from "@/servidor/lecciones";
 import { notas } from "@/servidor/sesiones";
 
 type P = { params: Promise<{ s: string }>; searchParams: Promise<{ ver?: string }> };
 export async function generateMetadata({ params }: P) { return { title: S[(await params).s as Sid]?.n ?? "No existe" }; }
 
-type Vista = "temas" | "lecciones" | "codigo" | "practicar";
-const NOMBRE: Record<Vista, string> = { temas: "Temas", lecciones: "Lecciones con voz", codigo: "Código", practicar: "Practicar" };
-const VISTAS = (s: Sid): Vista[] => (s === "cpp" ? ["temas", "lecciones", "codigo", "practicar"] : s === "big" ? ["temas", "codigo", "practicar"] : ["temas", "practicar"]);
+type Vista = "temas" | "codigo" | "practicar";
+const NOMBRE: Record<Vista, string> = { temas: "Temas", codigo: "Código", practicar: "Practicar" };
+const VISTAS = (s: Sid): Vista[] => (s === "cpp" || s === "big" ? ["temas", "codigo", "practicar"] : ["temas", "practicar"]);
 
 export default async function Asignatura({ params, searchParams }: P) {
   const s = (await params).s as Sid;
@@ -42,70 +43,42 @@ export default async function Asignatura({ params, searchParams }: P) {
         </nav>
         <p className="pb-3 text-sm text-muted-foreground tabular-nums">{hechos} de {l.length} temas, {dom} de {total} preguntas dominadas</p>
       </div>
-      {ver === "temas" ? <Temas l={l} /> : ver === "lecciones" ? <Lecciones /> : ver === "codigo" ? <Codigo s={s} /> : <Practicar s={s} R={R} />}
+      {ver === "temas" ? <Temas l={l} /> : ver === "codigo" ? <Codigo s={s} /> : <Practicar s={s} R={R} />}
     </div>
   );
 }
 
 function Temas({ l }: { l: ResumenTema[] }) {
+  const A = avanceLecciones();
   return (
     <ul className="divide-y border-b">
-      {l.map(({ t, m, unica, hecho, total, dominadas }) => (
-        <li key={t.id} className="grid items-center gap-x-6 gap-y-1 py-3 xl:grid-cols-[minmax(0,1fr)_14rem_6rem_auto]">
-          <div className="min-w-0">
+      {l.map(({ t, m, hecho, total, dominadas }) => (
+        <li key={t.id} id={t.id} className="flex scroll-mt-24 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
+          <div className="min-w-0 flex-1 basis-72">
             <Link href={`/tema/${t.id}`} className={cn("font-medium underline-offset-4 hover:underline", hecho && "text-muted-foreground")}>{t.t}</Link>
-            <p className="text-sm text-muted-foreground">{duracion(t.b)}</p>
+            <p className="text-sm text-muted-foreground tabular-nums">{duracion(t.b)}{total > 0 && `, ${dominadas} de ${total} dominadas`}</p>
           </div>
-          <div className="flex gap-5">
-            {unica ? <Casilla id={t.id} que="hecha" si={!!m.hecha} texto="Hecha" nombre={t.t} /> : <>
-              <Casilla id={t.id} que="leida" si={!!m.leida} texto="Leída" nombre={t.t} />
-              <Casilla id={t.id} que="practicada" si={!!m.practicada} texto="Practicada" nombre={t.t} />
-            </>}
-          </div>
-          <div className="flex items-center gap-4 xl:contents">
-            <div className="w-24 text-sm text-muted-foreground tabular-nums">
-              <p>{dominadas} de {total}<span className="sr-only"> dominadas</span></p>
-              <div aria-hidden className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-tinta" style={{ width: `${total ? (dominadas / total) * 100 : 0}%` }} /></div>
-            </div>
-            {total > 0 && <Lanza variant="outline" className="h-11 max-xl:ml-auto" aria-label={`Practicar: ${t.t}`} accion={practicarTema.bind(null, t.id)}><PencilSimpleLineIcon aria-hidden />Practicar</Lanza>}
-          </div>
+          <Pasos t={t} m={m} avance={A} total={total} />
         </li>
       ))}
     </ul>
   );
 }
 
-const minutos = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-function Lecciones() {
-  const P = progreso(), A = avanceLecciones();
-  return (
-    <ol className="divide-y border-b">
-      {INDICE_LECCIONES.map((x, i) => {
-        const r = P.find((y) => y.id === `matriz-${x.id}`), hecho = !!r && r.hechos === r.retos, a = A[x.id];
-        return (
-          <li key={x.id} className="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 py-3 sm:grid-cols-[2rem_minmax(0,1fr)_auto]">
-            <span className="text-muted-foreground tabular-nums">{i + 1}</span>
-            <Link href={`/lecciones/${x.id}`} className="group flex min-h-11 items-center gap-3">
-              <PlayIcon aria-hidden weight="fill" className="size-4 shrink-0 text-tinta" />
-              <span><span className="block font-medium underline-offset-4 group-hover:underline">{x.titulo}</span><span className="block text-sm text-muted-foreground">{minutos(x.segundos)}{a?.terminada ? ", terminada" : a?.paso ? `, vas por el paso ${a.paso + 1} de ${x.pasos}` : ""}</span></span>
-            </Link>
-            {r && <Link href={`/laboratorio/${r.id}`} className="col-start-2 flex min-h-11 items-center gap-2 text-sm font-medium text-tinta underline-offset-4 hover:underline sm:col-start-3">{hecho && <CheckCircleIcon aria-hidden weight="fill" className="size-4 text-bien" />}Hazlo con la matriz<span className="sr-only">: {x.titulo}{hecho ? ", hecho" : ""}</span></Link>}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 function Codigo({ s }: { s: Sid }) {
-  const P = progreso().filter((x) => x.s === s && !x.id.startsWith("matriz-"));
+  const P = progreso().filter((x) => x.s === s), deMatriz = (x: { id: string }) => x.id.startsWith("matriz-");
+  const partes: [string, typeof P][] = [
+    ["Aprender paso a paso", P.filter((x) => !x.practica && !deMatriz(x))],
+    ["Tu clase matrix, tema a tema", P.filter(deMatriz)],
+    ["Escribirlo tú, desde cero", P.filter((x) => x.practica && !deMatriz(x))],
+  ];
   return (
     <div className="space-y-10">
-      {[false, true].map((practica) => (
-        <section key={String(practica)}>
-          <h2 className="mb-2 text-lg font-semibold tracking-tight">{practica ? "Escribirlo tú, desde cero" : "Aprender paso a paso"}</h2>
+      {partes.filter(([, l]) => l.length).map(([titulo, l]) => (
+        <section key={titulo}>
+          <h2 className="mb-2 text-lg font-semibold tracking-tight">{titulo}</h2>
           <ol className="divide-y border-y">
-            {P.filter((x) => x.practica === practica).map((x) => (
+            {l.map((x) => (
               <li key={x.id}>
                 <Link href={`/laboratorio/${x.id}`} className="group flex items-center gap-4 py-3">
                   <span className="min-w-0 flex-1"><span className="block font-medium underline-offset-4 group-hover:underline">{x.t}</span><span className="block text-sm text-muted-foreground">{x.q}</span></span>

@@ -1,11 +1,10 @@
 "use client";
 import { useOptimistic, useTransition } from "react";
 import { useFormStatus } from "react-dom";
+import { CheckCircleIcon, CheckIcon } from "@phosphor-icons/react/ssr";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { cn } from "@/lib/utils";
 import { duracion } from "@/nucleo/formato";
 import { ajustarBloques, marcar } from "@/servidor/acciones";
 
@@ -18,18 +17,16 @@ function Envia(p: React.ComponentProps<typeof Button>) {
   return <Button type="submit" {...p} disabled={pending || p.disabled} aria-busy={pending} />;
 }
 
-export function Casilla({ id, que, si, texto, nombre, className }: { id: string; que: "leida" | "practicada" | "hecha"; si: boolean; texto: string; nombre: string; className?: string }) {
+/** Lo único que la app no puede saber sola: si ya has leído la guía o hecho la tarea */
+export function Marca({ id, que, si, texto, dicho }: { id: string; que: "leida" | "hecha"; si: boolean; texto: string; dicho: string }) {
   const [, empieza] = useTransition(), [ve, setVe] = useOptimistic(si);
-  return (
-    <label className={cn("flex min-h-11 cursor-pointer items-center gap-2 text-sm", ve ? "text-foreground" : "text-muted-foreground", className)}>
-      <Checkbox className="size-5 border-foreground/50 dark:border-foreground/50" checked={ve} aria-label={`${texto}: ${nombre}`}
-        onCheckedChange={(v) => empieza(async () => {
-          setVe(v === true);
-          try { await marcar(id, que, v === true); } catch { toast.error("No se ha guardado. Vuelve a marcarlo."); }
-        })} />
-      {texto}
-    </label>
-  );
+  const pon = (v: boolean) => empieza(async () => {
+    setVe(v);
+    try { await marcar(id, que, v); } catch { toast.error("No se ha guardado. Vuelve a intentarlo."); }
+  });
+  return ve
+    ? <p className="flex min-h-11 items-center gap-2 font-medium"><CheckCircleIcon aria-hidden weight="fill" className="size-5 text-bien" />{dicho}<Button variant="ghost" className="h-10 font-normal text-muted-foreground" onClick={() => pon(false)}>Deshacer</Button></p>
+    : <Button size="lg" variant="outline" className="bg-background" onClick={() => pon(true)}><CheckIcon aria-hidden />{texto}</Button>;
 }
 
 export function Horas({ n }: { n: number }) {

@@ -1,7 +1,7 @@
 import "server-only";
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { connect } from "node:net";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
@@ -133,13 +133,14 @@ async function arrancaMongo() {
   if (await escucha()) return;
   const bin = busca("mongod");
   if (!bin) throw new Error("No encuentro mongod. Instala MongoDB como explica el README y vuelve a arrancar.");
-  const datos = path.join(tmpdir(), "enero-mongo");
-  await mkdir(datos, { recursive: true });
+  // Carpeta nueva en cada arranque: macOS borra a trozos los temporales viejos y MongoDB no abre una base incompleta
+  const datos = await mkdtemp(path.join(tmpdir(), "enero-mongo-"));
   const p = spawn(bin, ["--dbpath", datos, "--port", String(PUERTO), "--bind_ip", "127.0.0.1", "--logpath", path.join(datos, "mongod.log")], { stdio: "ignore" });
   p.on("error", () => {});
   if (!g.__mongod) process.on("exit", () => g.__mongod?.kill());
   g.__mongod = p;
   for (let i = 0; i < 100; i++) { if (await escucha()) return; if (p.exitCode !== null) break; await new Promise((r) => setTimeout(r, 150)); }
+  if (await escucha()) return;
   throw new Error("MongoDB no ha arrancado.");
 }
 

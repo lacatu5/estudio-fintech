@@ -16,7 +16,6 @@ Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_
 El tiempo del producto es el número de multiplicaciones por `t_mul`. **F** es ese tiempo dividido entre el tiempo total, que incluye `t_sec`. Y `S = 1 / ((1 - F) + F / p)`.
 @sol
 #include <cstddef>
-#include <oneapi/tbb.h>
 
 class matrix {
 public:
@@ -28,30 +27,12 @@ public:
 
     ~matrix() { delete[] buffer_; }
 
-    matrix(const matrix &) = delete;
-    matrix & operator=(const matrix &) = delete;
-
     std::size_t filas() const { return filas_; }
     std::size_t columnas() const { return columnas_; }
     double & operator()(std::size_t i, std::size_t j) { return buffer_[i * columnas_ + j]; }
     double operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }
 
     double * casilla(std::size_t i, std::size_t j) { return &buffer_[i * columnas_ + j]; }
-
-    void escala(double k) {
-        oneapi::tbb::parallel_for(std::size_t{0}, filas_ * columnas_, [&](std::size_t i) { buffer_[i] *= k; });
-    }
-
-    double suma() const {
-        return oneapi::tbb::parallel_reduce(
-            oneapi::tbb::blocked_range<std::size_t>{0, filas_ * columnas_},
-            0.0,
-            [&](const auto & r, double acc) {
-                for (std::size_t i = r.begin(); i < r.end(); ++i) { acc += buffer_[i]; }
-                return acc;
-            },
-            [](double x, double y) { return x + y; });
-    }
 
     void producto(const matrix & a, const matrix & b) {
         for (std::size_t i = 0; i < filas_; ++i) {
@@ -124,7 +105,6 @@ double aceleracion(double F, double p) {
     for (int i = 0; i < 2; ++i) { for (int j = 0; j < 3; ++j) { e(i, j) = i * 3 + j + 1; f(j, i) = 1; } }
     g.producto(e, f);
     COMPRUEBA("2x3 por 3x2: las filas suman 6 y 15", g(0, 0) == 6 && g(0, 1) == 6 && g(1, 0) == 15 && g(1, 1) == 15);
-    COMPRUEBA("la copia y la asignación están borradas", !std::is_copy_constructible_v<matrix> && !std::is_copy_assignable_v<matrix>);
     matrix c(2, 3), d(3, 4);
     COMPRUEBA("2x3 por 3x4 son 24 multiplicaciones", std::abs(fraccion(c, d, 1.0, 8.0) - 0.75) < 1e-9);
 }

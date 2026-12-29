@@ -2,11 +2,12 @@
 Tu matriz sin destructor: la memoria la libera un puntero inteligente.
 
 @reto cpp
-Partes de tu `matrix` con movimiento. Ahora la memoria la libera sola un puntero inteligente, así que **sobra código**.
+Partes de tu `matrix` con movimiento. Ahora la memoria la libera sola un puntero inteligente, así que sobra el destructor. Lo demás se queda, como en tu práctica 1.
 
 - **Cambia** `buffer_` a `std::unique_ptr<double[]>`, creado con `std::make_unique`.
-- **Borra** el destructor, el constructor de copia, las dos asignaciones y `casilla`. La matriz **no** se debe poder copiar.
-- **Deja** el constructor de movimiento, ahora con `std::move` del puntero.
+- **Borra** el destructor y `casilla`.
+- **Reescribe** el constructor de copia y la asignación por copia: cada matriz con su propio bloque, pedido con `std::make_unique`.
+- **Reescribe** el constructor y la asignación de movimiento, los dos `noexcept`, con `std::move` del puntero. La otra queda en 0 × 0 y sin bloque.
 - **Añade** `bool vacia() const`: verdadero si no hay bloque.
 - **Añade** `const std::unique_ptr<double[]> & bloque() const`: devuelve `buffer_` sin copiarlo, para poder mirarlo.
 - **Añade**, fuera de la clase, `std::shared_ptr<matrix> crea_compartida(std::size_t filas, std::size_t columnas)`.
@@ -14,12 +15,14 @@ Partes de tu `matrix` con movimiento. Ahora la memoria la libera sola un puntero
 Si empiezas de cero, la clase necesita también `filas_`, `columnas_`, un constructor `(filas, columnas)`, `filas()`, `columnas()` y los dos `operator()`.
 @inicio
 // Escribe aquí tu clase matrix
+#include <algorithm>
 #include <cstddef>
 #include <memory>
 #include <utility>
 @pista
-`std::make_unique<double[]>(n)` ya da ceros. En el constructor de movimiento usa `std::move(m.buffer_)` y pon a cero los números de `m`. La función es una línea con `std::make_shared<matrix>`.
+`std::make_unique<double[]>(n)` ya da ceros. Un `unique_ptr` no se copia: pide otro bloque y copia los números con `std::copy_n(m.buffer_.get(), cuantos, buffer_.get())`. Al mover usa `std::move(m.buffer_)` y pon a cero las filas y columnas de `m`. La función es una línea con `std::make_shared<matrix>`.
 @sol
+#include <algorithm>
 #include <cstddef>
 #include <memory>
 #include <utility>
@@ -30,10 +33,36 @@ public:
         : filas_{filas}, columnas_{columnas},
           buffer_{std::make_unique<double[]>(filas * columnas)} {}
 
+    matrix(const matrix & m)
+        : filas_{m.filas_}, columnas_{m.columnas_},
+          buffer_{std::make_unique<double[]>(m.filas_ * m.columnas_)} {
+        std::copy_n(m.buffer_.get(), filas_ * columnas_, buffer_.get());
+    }
+
+    matrix & operator=(const matrix & m) {
+        if (this == &m) { return *this; }
+        auto aux = std::make_unique<double[]>(m.filas_ * m.columnas_);
+        std::copy_n(m.buffer_.get(), m.filas_ * m.columnas_, aux.get());
+        buffer_ = std::move(aux);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        return *this;
+    }
+
     matrix(matrix && m) noexcept
         : filas_{m.filas_}, columnas_{m.columnas_}, buffer_{std::move(m.buffer_)} {
         m.filas_ = 0;
         m.columnas_ = 0;
+    }
+
+    matrix & operator=(matrix && m) noexcept {
+        if (this == &m) { return *this; }
+        buffer_ = std::move(m.buffer_);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        m.filas_ = 0;
+        m.columnas_ = 0;
+        return *this;
     }
 
     std::size_t filas() const { return filas_; }
@@ -68,8 +97,26 @@ std::shared_ptr<matrix> crea_compartida(std::size_t filas, std::size_t columnas)
     COMPRUEBA("mover traspasa el mismo bloque, sin copiar", b.bloque().get() == antes && !b.vacia());
     COMPRUEBA("a queda vacía", a.vacia() && a.filas() == 0 && a.columnas() == 0);
     COMPRUEBA("solo hay un bloque", bloques_vivos == 1);
-    COMPRUEBA("no se puede copiar", !std::is_copy_constructible_v<matrix>);
-    COMPRUEBA("el movimiento es noexcept", std::is_nothrow_move_constructible_v<matrix>);
+    COMPRUEBA("los dos movimientos son noexcept", std::is_nothrow_move_constructible_v<matrix> && std::is_nothrow_move_assignable_v<matrix>);
+    {
+        const matrix & original = b;
+        matrix c{original};
+        COMPRUEBA("la copia tiene el mismo tamaño y datos", c.filas() == 2 && c.columnas() == 3 && c(0, 2) == 2 && c(1, 2) == 12);
+        COMPRUEBA("la copia tiene su propio bloque", c.bloque().get() != b.bloque().get() && bloques_vivos == 2);
+        c(1, 2) = 99;
+        COMPRUEBA("cambiar la copia no toca el original", b(1, 2) == 12);
+        matrix d{1, 1};
+        d = original;
+        COMPRUEBA("d = b cambia el tamaño y copia", d.filas() == 2 && d.columnas() == 3 && d(1, 0) == 10 && d(1, 2) == 12);
+        COMPRUEBA("tras d = b cada una tiene su bloque", d.bloque().get() != b.bloque().get() && bloques_vivos == 3);
+        const matrix & misma = d;
+        d = misma;
+        COMPRUEBA("asignarse a sí misma no rompe nada", d.filas() == 2 && d(1, 2) == 12);
+        const double * suyo = c.bloque().get();
+        d = std::move(c);
+        COMPRUEBA("d = std::move(c) se queda con el bloque de c", d.bloque().get() == suyo && d(1, 2) == 99 && c.vacia() && c.filas() == 0 && c.columnas() == 0);
+        COMPRUEBA("el bloque viejo de d se libera", bloques_vivos == 2);
+    }
     auto p = crea_compartida(2, 3);
     COMPRUEBA("la compartida tiene el tamaño pedido", p->filas() == 2 && p->columnas() == 3);
     {
@@ -81,4 +128,4 @@ std::shared_ptr<matrix> crea_compartida(std::size_t filas, std::size_t columnas)
 }
 COMPRUEBA("al final no queda ningún bloque", bloques_vivos == 0);
 @explica
-El `unique_ptr` libera el bloque solo, así que no hay destructor que olvidar. Mover traspasa la dirección, pero los números normales hay que ponerlos a cero a mano.
+El `unique_ptr` libera el bloque solo, así que no hay destructor que olvidar. Pero no se copia: la copia la escribes tú, con otro bloque. Mover traspasa la dirección, pero los números normales hay que ponerlos a cero a mano.

@@ -1,7 +1,9 @@
-Aquí está a. Su puntero guarda la dirección de un bloque con tres números. Ahora creamos b|be a partir de a, sin haber escrito ningún constructor de copia. Antes de verlo, piensa. ¿Qué se copia?
-Se copia el puntero, no los números. Así que a y b|be miran al mismo bloque. Y si ahora cambio el primer número a través de b,|be, ¿qué ve a?
-Ve un nueve, porque es el mismo bloque. Ahora se cierra la llave. Primero muere b,|be, y su destructor libera la memoria. Después muere a. ¿Qué crees que pasa?
-Libera otra vez algo que ya estaba liberado. Es una doble liberación, y el programa revienta. La solución es escribir el constructor de copia. Lo primero que hace es pedir un bloque propio, del mismo tamaño.
-Después copia los números, uno a uno. Ahora cada objeto tiene su bloque. Cambiar uno no toca el otro, y cada destructor libera lo suyo.
-¿Por qué el parámetro es una referencia constante? Referencia, porque si llegara por valor habría que copiarlo, y para copiarlo se llamaría a este mismo constructor, sin fin. Y const,|const, porque del original solo se lee.
+Volvemos a vecnum. Recuerda: es un papel con la dirección de su trastero. Aquí está el vector a, con tres casillas, y dentro hemos guardado un uno, un dos y un tres. Ahora creamos b,|be, una copia suya. No le hemos explicado a C++|ce-más-más cómo se copia. ¿Qué crees que copia?
+Copia lo que hay en el objeto: el tamaño y el papel. Es como hacer una fotocopia del papel. Ahora hay dos papeles, pero un solo trastero, y los dos punteros miran al mismo bloque. Con b|be cambio el primer número y pongo un nueve. ¿Qué ve el vector a?
+Ve el nueve, porque es el mismo trastero. Querías dos vectores y tienes dos papeles para uno. Y ahora viene lo peor. Se cierra la llave y b|be muere. Su destructor hace su trabajo: devuelve el trastero. Después muere el vector a. ¿Qué pasa?
+Su papel tiene la misma dirección, así que devuelve otra vez un trastero que ya no es suyo. Se llama doble liberación, y el programa revienta. El destructor está bien. El fallo es haber copiado el papel y no lo de dentro.
+Lo arreglamos escribiendo el constructor de copia. Hace dos cosas. Primera: alquilar un trastero propio, del mismo tamaño que el del original. En el código, el original se llama o,|oh, y el nuevo es este objeto.
+Segunda: copiar los números de un trastero al otro, uno a uno. Ahora cada objeto tiene el suyo. Si cambias algo en el nuevo, el original no se entera. Y al morir, cada uno devuelve su trastero. Problema resuelto.
+¿Por qué el original entra con el signo &?|ampersand? Porque sin él entraría una copia, y para hacer esa copia habría que llamar a esta misma función, que pediría otra copia, y así sin fin. Y lleva const|const porque al original solo lo miramos.
+Resumen. Copiar un vecnum es alquilar otro trastero y copiar los números, nunca copiar solo el papel. Esto vale cuando el objeto nuevo acaba de nacer. ¿Y si ya existía y tenía su propio trastero? Eso lo vemos en la próxima lección.
 Te toca. Completa los tres huecos sin mirar atrás.

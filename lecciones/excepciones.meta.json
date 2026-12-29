@@ -1,1 +1,1 @@
-{"orden": 7, "titulo": "Excepciones y garantías", "entrada": "Cómo se lanza y se recoge un error, y en qué orden escribir para que el objeto no quede roto.", "tema": "c8"}
+{"orden": 11, "titulo": "Excepciones y garantías", "entrada": "Qué hacer cuando algo falla: lanzar, recoger y dejar todo en orden. Y las tres garantías.", "tema": "c8"}

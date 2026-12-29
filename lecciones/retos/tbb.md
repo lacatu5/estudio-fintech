@@ -7,7 +7,7 @@ Ahora reparte el trabajo oneTBB en vez de tus hilos. Aquí es una imitación que
 - **Cambia** `suma()`: borra los dos hilos y el cerrojo, y usa `oneapi::tbb::parallel_reduce` sobre un `oneapi::tbb::blocked_range<std::size_t>`.
 - **Añade** `void escala(double k)`: multiplica cada casilla por `k` con `oneapi::tbb::parallel_for`.
 
-Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_`, un constructor `(filas, columnas)` con todo a cero, destructor, `filas()`, `columnas()` y los dos `operator()`.
+Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_`, un constructor `(filas, columnas)` con todo a cero, destructor, `filas()`, `columnas()` y los dos `operator()`. La copia y la asignación van con `= delete`.
 @inicio
 // Escribe aquí tu clase matrix
 #include <oneapi/tbb.h>

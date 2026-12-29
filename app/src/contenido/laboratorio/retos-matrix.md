@@ -2,7 +2,7 @@
 Una matriz guardada en un std::vector, y dos funciones que la recorren.
 
 @reto cpp
-Escribe la clase `matrix`, una tabla de números `double`. Es la que irás completando tema a tema, así que escríbela con calma.
+Escribe la clase `matrix`, una tabla de números `double`. Es la que irás completando tema a tema, así que escríbela con calma. Las clases se explican en la lección 3: si aún no las has visto, abre la pista, que trae la forma.
 
 - Datos privados: `filas_` y `columnas_` (de tipo `std::size_t`) y `buffer_` (`std::vector<double>`) con `filas * columnas` casillas. La casilla `(i, j)` es `i * columnas_ + j`.
 - Constructor `matrix(std::size_t filas, std::size_t columnas)`: todo a cero.
@@ -164,7 +164,7 @@ COMPRUEBA("el destructor libera la memoria", bloques_vivos == antes);
 @explica
 `casilla` da la dirección y por eso hay que poner `*` para llegar al número. La referencia ya es la propia casilla con otro nombre: se usa sin símbolos.
 
-# matriz-constructores | cpp | c6 | Con matrix: constructor y destructor | matriz
+# matriz-constructores | cpp | c4 | Con matrix: constructor y destructor | matriz
 Dos constructores, un destructor y un explicit para tu matriz.
 
 @reto cpp
@@ -769,7 +769,7 @@ Paréntesis, suma y salida por pantalla para tu matriz.
 - `matrix operator+(const matrix & a, const matrix & b)`: las dos son del mismo tamaño. Devuelve una matriz nueva.
 - `std::ostream & operator<<(std::ostream & os, const matrix & m)`: cada fila en una línea, números separados por comas, sin coma al final y con salto de línea tras cada fila.
 
-Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_`, un constructor `(filas, columnas)` con todo a cero, destructor, `filas()`, `columnas()` los dos `operator()` y el constructor de copia.
+Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_`, un constructor `(filas, columnas)` con todo a cero, destructor, `filas()`, `columnas()` y los dos `operator()`.
 @inicio
 // Escribe aquí tu clase matrix
 #include <cstddef>
@@ -777,11 +777,8 @@ Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_
 @pista
 `operator+` y `operator<<` van fuera de la clase y usan solo `filas()`, `columnas()` y los paréntesis. En `operator<<`, escribe la coma antes de cada número menos del primero.
 @sol
-#include <algorithm>
 #include <cstddef>
 #include <iostream>
-#include <stdexcept>
-#include <vector>
 
 class matrix {
 public:
@@ -793,62 +790,12 @@ public:
 
     ~matrix() { delete[] buffer_; }
 
-    matrix(const matrix & o)
-        : filas_{o.filas_}, columnas_{o.columnas_}, buffer_{new double[o.filas_ * o.columnas_]} {
-        std::copy_n(o.buffer_, filas_ * columnas_, buffer_);
-    }
-
-    matrix & operator=(const matrix & v) {
-        if (this == &v) { return *this; }
-        double * aux = new double[v.filas_ * v.columnas_];
-        std::copy_n(v.buffer_, v.filas_ * v.columnas_, aux);
-        delete[] buffer_;
-        buffer_ = aux;
-        filas_ = v.filas_;
-        columnas_ = v.columnas_;
-        return *this;
-    }
-
-    matrix(matrix && m) noexcept
-        : filas_{m.filas_}, columnas_{m.columnas_}, buffer_{m.buffer_} {
-        m.filas_ = 0;
-        m.columnas_ = 0;
-        m.buffer_ = nullptr;
-    }
-
-    matrix & operator=(matrix && m) noexcept {
-        if (this == &m) { return *this; }
-        delete[] buffer_;
-        filas_ = m.filas_;
-        columnas_ = m.columnas_;
-        buffer_ = m.buffer_;
-        m.filas_ = 0;
-        m.columnas_ = 0;
-        m.buffer_ = nullptr;
-        return *this;
-    }
-
-    std::size_t filas() const noexcept { return filas_; }
-    std::size_t columnas() const noexcept { return columnas_; }
+    std::size_t filas() const { return filas_; }
+    std::size_t columnas() const { return columnas_; }
     double & operator()(std::size_t i, std::size_t j) { return buffer_[i * columnas_ + j]; }
     double operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }
 
     double * casilla(std::size_t i, std::size_t j) { return &buffer_[i * columnas_ + j]; }
-
-    double & posicion(std::size_t i, std::size_t j) const {
-        if (i >= filas_ || j >= columnas_) { throw std::out_of_range{"fuera"}; }
-        return buffer_[i * columnas_ + j];
-    }
-
-    void carga(std::size_t filas, std::size_t columnas, const std::vector<double> & datos) {
-        if (datos.size() != filas * columnas) { throw std::invalid_argument{"tamanyo"}; }
-        double * aux = new double[filas * columnas];
-        std::copy_n(datos.data(), datos.size(), aux);
-        delete[] buffer_;
-        buffer_ = aux;
-        filas_ = filas;
-        columnas_ = columnas;
-    }
 
 private:
     std::size_t filas_;
@@ -914,8 +861,6 @@ long antes = bloques_vivos;
     COMPRUEBA("cada (i, j) es una casilla distinta", u(0, 2) == 2 && u(1, 0) == 10 && u(1, 2) == 12);
     matrix w = u + v;
     COMPRUEBA("suma dos matrices distintas, no cuadradas", w.filas() == 2 && w.columnas() == 3 && w(0, 0) == 100 && w(0, 2) == 102 && w(1, 0) == 110 && w(1, 2) == 112);
-    matrix copia{u};
-    COMPRUEBA("la copia tiene el mismo tamaño y datos", copia.filas() == 2 && copia.columnas() == 3 && copia(0, 2) == 2 && copia(1, 2) == 12);
     std::ostringstream ancha; ancha << u;
     COMPRUEBA("una matriz no cuadrada se escribe bien", ancha.str() == "0,1,2\n10,11,12\n");
     matrix a{2, 2}; a(0, 0) = 1; a(0, 1) = 2; a(1, 0) = 3; a(1, 1) = 4;
@@ -925,9 +870,6 @@ long antes = bloques_vivos;
     matrix s = c + c;
     COMPRUEBA("la suma es casilla a casilla", s(0, 0) == 2 && s(1, 1) == 8);
     COMPRUEBA("sumar no cambia las originales", a(0, 0) == 1 && a(1, 1) == 4);
-    matrix d{a};
-    d(0, 0) = 9;
-    COMPRUEBA("la copia es independiente", a(0, 0) == 1);
     std::ostringstream o; o << c << s;
     COMPRUEBA("se escribe por filas y se encadena", o.str() == "1,2\n3,4\n2,4\n6,8\n");
 }
@@ -939,11 +881,12 @@ El paréntesis es miembro porque actúa sobre tu matriz. `operator+` y `operator
 Tu matriz sin destructor: la memoria la libera un puntero inteligente.
 
 @reto cpp
-Partes de tu `matrix` con movimiento. Ahora la memoria la libera sola un puntero inteligente, así que **sobra código**.
+Partes de tu `matrix` con movimiento. Ahora la memoria la libera sola un puntero inteligente, así que sobra el destructor. Lo demás se queda, como en tu práctica 1.
 
 - **Cambia** `buffer_` a `std::unique_ptr<double[]>`, creado con `std::make_unique`.
-- **Borra** el destructor, el constructor de copia, las dos asignaciones y `casilla`. La matriz **no** se debe poder copiar.
-- **Deja** el constructor de movimiento, ahora con `std::move` del puntero.
+- **Borra** el destructor y `casilla`.
+- **Reescribe** el constructor de copia y la asignación por copia: cada matriz con su propio bloque, pedido con `std::make_unique`.
+- **Reescribe** el constructor y la asignación de movimiento, los dos `noexcept`, con `std::move` del puntero. La otra queda en 0 × 0 y sin bloque.
 - **Añade** `bool vacia() const`: verdadero si no hay bloque.
 - **Añade** `const std::unique_ptr<double[]> & bloque() const`: devuelve `buffer_` sin copiarlo, para poder mirarlo.
 - **Añade**, fuera de la clase, `std::shared_ptr<matrix> crea_compartida(std::size_t filas, std::size_t columnas)`.
@@ -951,12 +894,14 @@ Partes de tu `matrix` con movimiento. Ahora la memoria la libera sola un puntero
 Si empiezas de cero, la clase necesita también `filas_`, `columnas_`, un constructor `(filas, columnas)`, `filas()`, `columnas()` y los dos `operator()`.
 @inicio
 // Escribe aquí tu clase matrix
+#include <algorithm>
 #include <cstddef>
 #include <memory>
 #include <utility>
 @pista
-`std::make_unique<double[]>(n)` ya da ceros. En el constructor de movimiento usa `std::move(m.buffer_)` y pon a cero los números de `m`. La función es una línea con `std::make_shared<matrix>`.
+`std::make_unique<double[]>(n)` ya da ceros. Un `unique_ptr` no se copia: pide otro bloque y copia los números con `std::copy_n(m.buffer_.get(), cuantos, buffer_.get())`. Al mover usa `std::move(m.buffer_)` y pon a cero las filas y columnas de `m`. La función es una línea con `std::make_shared<matrix>`.
 @sol
+#include <algorithm>
 #include <cstddef>
 #include <memory>
 #include <utility>
@@ -967,10 +912,36 @@ public:
         : filas_{filas}, columnas_{columnas},
           buffer_{std::make_unique<double[]>(filas * columnas)} {}
 
+    matrix(const matrix & m)
+        : filas_{m.filas_}, columnas_{m.columnas_},
+          buffer_{std::make_unique<double[]>(m.filas_ * m.columnas_)} {
+        std::copy_n(m.buffer_.get(), filas_ * columnas_, buffer_.get());
+    }
+
+    matrix & operator=(const matrix & m) {
+        if (this == &m) { return *this; }
+        auto aux = std::make_unique<double[]>(m.filas_ * m.columnas_);
+        std::copy_n(m.buffer_.get(), m.filas_ * m.columnas_, aux.get());
+        buffer_ = std::move(aux);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        return *this;
+    }
+
     matrix(matrix && m) noexcept
         : filas_{m.filas_}, columnas_{m.columnas_}, buffer_{std::move(m.buffer_)} {
         m.filas_ = 0;
         m.columnas_ = 0;
+    }
+
+    matrix & operator=(matrix && m) noexcept {
+        if (this == &m) { return *this; }
+        buffer_ = std::move(m.buffer_);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        m.filas_ = 0;
+        m.columnas_ = 0;
+        return *this;
     }
 
     std::size_t filas() const { return filas_; }
@@ -1005,8 +976,26 @@ std::shared_ptr<matrix> crea_compartida(std::size_t filas, std::size_t columnas)
     COMPRUEBA("mover traspasa el mismo bloque, sin copiar", b.bloque().get() == antes && !b.vacia());
     COMPRUEBA("a queda vacía", a.vacia() && a.filas() == 0 && a.columnas() == 0);
     COMPRUEBA("solo hay un bloque", bloques_vivos == 1);
-    COMPRUEBA("no se puede copiar", !std::is_copy_constructible_v<matrix>);
-    COMPRUEBA("el movimiento es noexcept", std::is_nothrow_move_constructible_v<matrix>);
+    COMPRUEBA("los dos movimientos son noexcept", std::is_nothrow_move_constructible_v<matrix> && std::is_nothrow_move_assignable_v<matrix>);
+    {
+        const matrix & original = b;
+        matrix c{original};
+        COMPRUEBA("la copia tiene el mismo tamaño y datos", c.filas() == 2 && c.columnas() == 3 && c(0, 2) == 2 && c(1, 2) == 12);
+        COMPRUEBA("la copia tiene su propio bloque", c.bloque().get() != b.bloque().get() && bloques_vivos == 2);
+        c(1, 2) = 99;
+        COMPRUEBA("cambiar la copia no toca el original", b(1, 2) == 12);
+        matrix d{1, 1};
+        d = original;
+        COMPRUEBA("d = b cambia el tamaño y copia", d.filas() == 2 && d.columnas() == 3 && d(1, 0) == 10 && d(1, 2) == 12);
+        COMPRUEBA("tras d = b cada una tiene su bloque", d.bloque().get() != b.bloque().get() && bloques_vivos == 3);
+        const matrix & misma = d;
+        d = misma;
+        COMPRUEBA("asignarse a sí misma no rompe nada", d.filas() == 2 && d(1, 2) == 12);
+        const double * suyo = c.bloque().get();
+        d = std::move(c);
+        COMPRUEBA("d = std::move(c) se queda con el bloque de c", d.bloque().get() == suyo && d(1, 2) == 99 && c.vacia() && c.filas() == 0 && c.columnas() == 0);
+        COMPRUEBA("el bloque viejo de d se libera", bloques_vivos == 2);
+    }
     auto p = crea_compartida(2, 3);
     COMPRUEBA("la compartida tiene el tamaño pedido", p->filas() == 2 && p->columnas() == 3);
     {
@@ -1018,7 +1007,7 @@ std::shared_ptr<matrix> crea_compartida(std::size_t filas, std::size_t columnas)
 }
 COMPRUEBA("al final no queda ningún bloque", bloques_vivos == 0);
 @explica
-El `unique_ptr` libera el bloque solo, así que no hay destructor que olvidar. Mover traspasa la dirección, pero los números normales hay que ponerlos a cero a mano.
+El `unique_ptr` libera el bloque solo, así que no hay destructor que olvidar. Pero no se copia: la copia la escribes tú, con otro bloque. Mover traspasa la dirección, pero los números normales hay que ponerlos a cero a mano.
 
 # matriz-herencia | cpp | c10 | Con matrix: herencia y virtual | matriz | matriz-constructores
 Una matriz abstracta y dos hijas que la resumen de forma distinta.
@@ -1332,7 +1321,7 @@ Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_
 #include <mutex>
 #include <thread>
 @pista
-Dentro de `suma`: `double total = 0;`, `std::mutex m;` y `int mitad = filas_ * columnas_ / 2;`. Cada hilo recibe una lambda `[&] { ... }` (una función sin nombre; `[&]` le deja usar las variables de fuera) con un `for`: `std::thread a{[&] { ... }};`. Dentro va el `for`, y dentro del `for`, el `std::lock_guard<std::mutex> l{m};` antes de sumar.
+Dentro de `suma`: `double total = 0;`, `std::mutex m;` y `std::size_t mitad = filas_ * columnas_ / 2;`. Cada hilo recibe una lambda `[&] { ... }` (una función sin nombre; `[&]` le deja usar las variables de fuera) con un `for`: `std::thread a{[&] { ... }};`. Dentro va el `for`, y dentro del `for`, el `std::lock_guard<std::mutex> l{m};` antes de sumar.
 @sol
 #include <cstddef>
 #include <mutex>
@@ -1460,7 +1449,7 @@ Ahora reparte el trabajo oneTBB en vez de tus hilos. Aquí es una imitación que
 - **Cambia** `suma()`: borra los dos hilos y el cerrojo, y usa `oneapi::tbb::parallel_reduce` sobre un `oneapi::tbb::blocked_range<std::size_t>`.
 - **Añade** `void escala(double k)`: multiplica cada casilla por `k` con `oneapi::tbb::parallel_for`.
 
-Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_`, un constructor `(filas, columnas)` con todo a cero, destructor, `filas()`, `columnas()` y los dos `operator()`.
+Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_`, un constructor `(filas, columnas)` con todo a cero, destructor, `filas()`, `columnas()` y los dos `operator()`. La copia y la asignación van con `= delete`.
 @inicio
 // Escribe aquí tu clase matrix
 #include <oneapi/tbb.h>
@@ -1580,7 +1569,6 @@ Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_
 El tiempo del producto es el número de multiplicaciones por `t_mul`. **F** es ese tiempo dividido entre el tiempo total, que incluye `t_sec`. Y `S = 1 / ((1 - F) + F / p)`.
 @sol
 #include <cstddef>
-#include <oneapi/tbb.h>
 
 class matrix {
 public:
@@ -1592,30 +1580,12 @@ public:
 
     ~matrix() { delete[] buffer_; }
 
-    matrix(const matrix &) = delete;
-    matrix & operator=(const matrix &) = delete;
-
     std::size_t filas() const { return filas_; }
     std::size_t columnas() const { return columnas_; }
     double & operator()(std::size_t i, std::size_t j) { return buffer_[i * columnas_ + j]; }
     double operator()(std::size_t i, std::size_t j) const { return buffer_[i * columnas_ + j]; }
 
     double * casilla(std::size_t i, std::size_t j) { return &buffer_[i * columnas_ + j]; }
-
-    void escala(double k) {
-        oneapi::tbb::parallel_for(std::size_t{0}, filas_ * columnas_, [&](std::size_t i) { buffer_[i] *= k; });
-    }
-
-    double suma() const {
-        return oneapi::tbb::parallel_reduce(
-            oneapi::tbb::blocked_range<std::size_t>{0, filas_ * columnas_},
-            0.0,
-            [&](const auto & r, double acc) {
-                for (std::size_t i = r.begin(); i < r.end(); ++i) { acc += buffer_[i]; }
-                return acc;
-            },
-            [](double x, double y) { return x + y; });
-    }
 
     void producto(const matrix & a, const matrix & b) {
         for (std::size_t i = 0; i < filas_; ++i) {
@@ -1688,7 +1658,6 @@ double aceleracion(double F, double p) {
     for (int i = 0; i < 2; ++i) { for (int j = 0; j < 3; ++j) { e(i, j) = i * 3 + j + 1; f(j, i) = 1; } }
     g.producto(e, f);
     COMPRUEBA("2x3 por 3x2: las filas suman 6 y 15", g(0, 0) == 6 && g(0, 1) == 6 && g(1, 0) == 15 && g(1, 1) == 15);
-    COMPRUEBA("la copia y la asignación están borradas", !std::is_copy_constructible_v<matrix> && !std::is_copy_assignable_v<matrix>);
     matrix c(2, 3), d(3, 4);
     COMPRUEBA("2x3 por 3x4 son 24 multiplicaciones", std::abs(fraccion(c, d, 1.0, 8.0) - 0.75) < 1e-9);
 }

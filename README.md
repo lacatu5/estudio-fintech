@@ -10,13 +10,13 @@ App para preparar los cinco exámenes de enero del máster: Mercados, Big Data, 
 | **Temas** | Los apuntes de las cinco asignaturas, en palabras sencillas, con ejemplos y cuentas hechas. |
 | **Practicar** | Unas 600 preguntas por tema o mezcladas, problemas con números nuevos cada vez y ejercicios de papel de Big Data y C++. Lo que fallas vuelve otro día. |
 | **Código** | Ejercicios que se ejecutan de verdad: C++, MongoDB, Hive y Pig. |
-| **Lecciones con voz** | Los 15 temas de C++ con voz y un dibujo de la memoria que avanza con la explicación, y un reto con una clase `matrix` al final de cada uno. |
+| **Lecciones con voz** | 58 lecciones con voz y un dibujo que avanza con la explicación: 24 de C++, muchas con un reto de una clase `matrix` al final, 13 de Mercados, 11 de Big Data y 10 de Tecnologías. |
 | **Diapositivas** | 14 presentaciones de C++ con código por partes, dibujos y preguntas. |
 | **Preguntar** | Un chat, abajo a la derecha, que ve la página y el código que tienes delante. Usa el Claude Code o el Codex que ya tengas instalado. |
 
 ## Qué no hay
 
-No están los exámenes, los tests, los enunciados ni las diapositivas de los profesores: eso, en Aula Global. Los apuntes y las preguntas son propios. Están hechos con ayuda de IA y pueden tener errores: si algo no cuadra con lo visto en clase, manda la clase.
+No están las lecciones con voz de Sistemas ni las que resolvían prácticas de clase. Tampoco los exámenes, los tests, los enunciados ni las diapositivas de los profesores: eso, en Aula Global. Los apuntes y las preguntas son propios. Están hechos con ayuda de IA y pueden tener errores: si algo no cuadra con lo visto en clase, manda la clase.
 
 ## Cómo arrancarlo
 
@@ -90,11 +90,10 @@ node comprueba.mjs copia   # revisa la forma y compila el reto
 node publica.mjs           # pasa las lecciones a la app
 ```
 
-Si cambias lo que se **dice**, hay que grabar la voz otra vez con `python3 graba.py <tema>`. Necesita, en tu máquina y fuera del repositorio:
+Si cambias lo que se **dice**, hay que grabar la voz otra vez con `iker.py <tema>`, que solo graba los pasos cambiados y deja el resultado en `lecciones/iker/`. Pasa después `iker/audio` a `audio` y `iker/palabras` a `palabras`. Necesita, en tu máquina y fuera del repositorio, en `voz-abierta/`:
 
-- `mlx-audio` con el modelo Qwen3-TTS Base en `voz-abierta/modelo-base/` (Mac con Apple Silicon).
-- `whisper-cli` con un modelo en `voz-abierta/whisper/`, para sacar el tiempo de cada palabra.
-- Una muestra de voz en `lecciones/voz-referencia.wav`, con su texto en la constante `REF` de `graba.py`. Usa una voz que tengas derecho a clonar.
+- `phonon/`: el modelo [Phonon](https://huggingface.co/gradium/phonon-40m-es) de Gradium en español y su entorno de Python con `ptts`.
+- `whisper/`: un modelo para `whisper-cli`, que saca el tiempo de cada palabra y avisa si la voz se come alguna.
 
 Si cambias un reto en `lecciones/retos/`, vuelve a juntar el archivo que lee la app:
 
@@ -108,7 +107,7 @@ done > ../app/src/contenido/laboratorio/retos-matrix.md
 
 ## Límites conocidos
 
-- La voz es sintética, generada en local. Alguna palabra en inglés puede sonar rara.
+- La voz es sintética, generada en local con [Phonon](https://huggingface.co/gradium/phonon-40m-es), de Gradium (voz «Iker»), con licencia [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es): los audios no se pueden usar con fines comerciales. Alguna palabra en inglés puede sonar rara.
 - Hive se imita con PostgreSQL y Pig con un programa propio. Cassandra se estudia, pero no se ejecuta.
 - oneTBB no se usa de verdad: `app/pruebas/stubs` la imita ejecutando las tareas una detrás de otra.
 - El reto de hilos comprueba que creas dos hilos, no que trabajen a la vez.

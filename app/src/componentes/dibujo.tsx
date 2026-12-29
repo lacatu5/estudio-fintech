@@ -47,10 +47,11 @@ function Memoria({ d, antes, todos }: { d: Pieza[]; antes?: Pieza[]; todos: Piez
   const cambia = (p: Pieza, i: number) => { if (!antes) return false; const o = antes.find((q) => q.n === p.n && q.zona === p.zona); return !o || firma(o)[i] !== firma(p)[i] || o.estado !== p.estado; };
   const cuenta = (p: Pieza) => `${p.n}${p.estado ? ` (${p.estado})` : ""}: ${p.cajas.map((c) => `${p.objeto ? `${c.n} ` : ""}${c.a ? `apunta a ${c.a}${c.pos ? `, posición ${c.pos}` : ""}` : c.v}`).join(", ")}`;
   return (
-    <svg viewBox={`-2 0 ${W} ${H}`} role="img" aria-label={d.map(cuenta).join(". ")} className="h-auto max-h-[46dvh] w-full font-mono text-[14px]" style={{ maxWidth: W * 1.25 }}>
+    <div className="dib" style={{ "--alto": `${Math.min(H, 300)}px` } as React.CSSProperties}><svg viewBox={`-12 -8 ${W + 14} ${H + 8}`} role="img" aria-label={d.map(cuenta).join(". ")} className="font-mono text-[14px]" style={{ maxWidth: W * 1.6 }}>
       <defs>
-        {(["tinta", "destructive"] as const).map((c) => <marker key={c} id={`punta-${c}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill={`var(--${c})`} /></marker>)}
+        {(["tinta", "destructive"] as const).map((c) => <marker key={c} id={`punta-${c}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill={`var(--${c})`} /></marker>)}
       </defs>
+      {hayMonton && <rect x={x - 16} y={-6} width={W - x + 16} height={H + 4} rx={14} fill="var(--monton)" />}
       {hayPila && <text x={0} y={14} className="fill-muted-foreground font-sans text-[13px]">Pila</text>}
       {hayMonton && <text x={x} y={14} className="fill-muted-foreground font-sans text-[13px]">Montón</text>}
       {todas.map((q) => {
@@ -59,14 +60,14 @@ function Memoria({ d, antes, todos }: { d: Pieza[]; antes?: Pieza[]; todos: Piez
           <g key={`${p.zona}${p.n}`}>
             {p.marco && <text x={0} y={q.y0 + 15} className="fill-muted-foreground font-sans text-[13px]">{p.marco}</text>}
             {p.zona === "monton" && (p.nota || p.estado) && <text x={m.x} y={m.y - 7} className={cn("font-sans text-[13px]", lib || mal ? "fill-destructive" : "fill-muted-foreground")}>{p.nota ?? (lib ? "Liberado" : "Nadie puede liberarlo")}</text>}
-            {p.objeto && <rect x={m.x} y={m.y} width={m.w} height={m.h} rx={8} className="fill-none stroke-border" strokeDasharray={lib ? "4 4" : undefined} />}
+            {p.objeto && <rect x={m.x} y={m.y} width={m.w} height={m.h} rx={8} className="fill-tinta/12" strokeDasharray={lib ? "4 4" : undefined} />}
             {m.t && <text x={m.x + 10} y={m.y + 19} className="fill-foreground font-medium">{m.t}</text>}
             {q.cajas.map((c, i) => {
               const nuevo = cambia(p, i);
               return (
                 <g key={i} opacity={lib ? 0.55 : 1}>
                   {c.c.n && <text x={c.x - 9} y={c.y + 22} textAnchor="end" className="fill-foreground">{c.c.n}</text>}
-                  <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={p.objeto || p.zona === "pila" || q.cajas.length === 1 ? 5 : 0} className={cn(nuevo ? "fill-tinta-suave stroke-tinta" : "fill-background stroke-foreground/35")} strokeWidth={nuevo ? 2 : 1} strokeDasharray={lib ? "4 4" : undefined} />
+                  <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={p.objeto || p.zona === "pila" || q.cajas.length === 1 ? 8 : 4} className={cn(nuevo ? "fill-tinta-suave stroke-tinta" : "fill-(--ficha) stroke-foreground/20")} strokeWidth={nuevo ? 2.5 : 1} strokeDasharray={lib ? "4 4" : undefined} />
                   {c.c.a ? <circle cx={c.x + c.w - 14} cy={c.y + c.h / 2} r={4} className={de(c.c.a)?.p.estado === "liberado" ? "fill-destructive" : "fill-tinta"} />
                     : <text x={c.x + c.w / 2} y={c.y + 22} textAnchor="middle" className={c.c.v === "?" || c.c.v === "nullptr" ? "fill-muted-foreground" : "fill-foreground"} textDecoration={lib ? "line-through" : undefined}>{c.c.v}</text>}
                   {p.zona === "monton" && !p.objeto && q.cajas.length > 1 && <text x={c.x + c.w / 2} y={c.y + c.h + 15} textAnchor="middle" className="fill-muted-foreground text-[11px]">{i}</text>}
@@ -86,9 +87,9 @@ function Memoria({ d, antes, todos }: { d: Pieza[]; antes?: Pieza[]; todos: Piez
           ruta = `M${x1} ${y1} C${x1 + 60} ${y1} ${x2} ${y2 - 50} ${x2} ${y2}`;
         } else if (t.p.zona !== q.p.zona) ruta = `M${x1} ${y1} C${x1 + 60} ${y1} ${m.x - 60} ${m.y + Math.min(m.h / 2, 24)} ${m.x - 3} ${m.y + Math.min(m.h / 2, 24)}`;
         else { const x2 = m.x + m.w + 3, y2 = m.y + Math.min(m.h / 2, 24), b = Math.max(x1, x2) + 20 + Math.abs(y2 - y1) * 0.4; ruta = `M${x1} ${y1} C${b} ${y1} ${b} ${y2} ${x2} ${y2}`; }
-        return <path key={`${q.p.zona}${q.p.n}${c.c.n}${i}`} d={ruta} fill="none" stroke={`var(--${col})`} strokeWidth={2} strokeDasharray={mal ? "5 4" : c.c.n.startsWith("ant_") ? "2 4" : undefined} markerEnd={`url(#punta-${col})`} />;
+        return <path key={`${q.p.zona}${q.p.n}${c.c.n}${i}`} d={ruta} fill="none" stroke={`var(--${col})`} strokeWidth={3} strokeLinecap="round" strokeDasharray={mal ? "5 4" : c.c.n.startsWith("ant_") ? "2 4" : undefined} markerEnd={`url(#punta-${col})`} />;
       }))}
-    </svg>
+    </svg></div>
   );
 }
 
@@ -99,27 +100,27 @@ function Clases({ d, antes }: { d: Extract<Dibujo, { k: "clases" }>["l"]; antes?
   const pon = (l: typeof base, y: number) => { let x = (W - total(l)) / 2; return l.map((c) => { const r = { ...c, x, y }; x += c.w + 24; return r; }); };
   const arriba = pon(base, 0), abajo = pon(hijas, hb + 56);
   return (
-    <svg viewBox={`-2 -2 ${W + 4} ${H + 4}`} role="img" aria-label={d.map((c) => `${c.n}${c.de ? `, deriva de ${c.de}` : ""}: ${c.m.join(", ")}`).join(". ")} className="h-auto max-h-[46dvh] w-full font-mono text-[14px]" style={{ maxWidth: W * 1.35 }}>
+    <div className="dib" style={{ "--alto": `${Math.min(H, 300)}px` } as React.CSSProperties}><svg viewBox={`-2 -2 ${W + 4} ${H + 4}`} role="img" aria-label={d.map((c) => `${c.n}${c.de ? `, deriva de ${c.de}` : ""}: ${c.m.join(", ")}`).join(". ")} className="font-mono text-[14px]" style={{ maxWidth: W * 1.6 }}>
       <defs><marker id="hereda" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 9 5 1 9z" className="fill-background stroke-foreground" /></marker></defs>
       {abajo.map((c) => { const p = arriba.find((y) => y.c.n === c.c.de); return p && <path key={c.c.n} d={`M${c.x + c.w / 2} ${c.y} V${hb + 28} H${p.x + p.w / 2} V${p.h + 1}`} fill="none" className="stroke-foreground/60" markerEnd="url(#hereda)" />; })}
       {[...arriba, ...abajo].map(({ c, x, y, w, h }) => {
         const o = antes?.find((z) => z.n === c.n), nueva = !!antes && !o;
         return (
           <g key={c.n}>
-            <rect x={x} y={y} width={w} height={h} rx={8} className={nueva ? "fill-tinta-suave stroke-tinta" : "fill-background stroke-foreground/35"} strokeWidth={nueva ? 2 : 1} />
+            <rect x={x} y={y} width={w} height={h} rx={8} className={nueva ? "fill-tinta-suave stroke-tinta" : "fill-(--ficha) stroke-foreground/20"} strokeWidth={nueva ? 2 : 1} />
             <text x={x + w / 2} y={y + 23} textAnchor="middle" className="fill-foreground font-semibold">{c.n}</text>
             {c.m.length > 0 && <line x1={x} x2={x + w} y1={y + 35} y2={y + 35} className="stroke-border" />}
             {c.m.map((m, i) => <text key={m} x={x + 13} y={y + 55 + i * 24} className={antes && !o?.m.includes(m) ? "fill-tinta font-medium" : "fill-foreground"}>{m}</text>)}
           </g>
         );
       })}
-    </svg>
+    </svg></div>
   );
 }
 
 function Hilos({ d, total }: { d: Extract<Dibujo, { k: "hilos" }>["l"]; total: number }) {
   return (
-    <div className="w-full">
+    <div className="my-auto w-full py-3">
       <ul className="space-y-3">
         {d.map((h) => (
           <li key={h.n} className="grid grid-cols-[minmax(5rem,8rem)_minmax(0,1fr)] items-center gap-3">
@@ -143,7 +144,7 @@ export function Dibuja({ d, antes, todos }: { d: Dibujo; antes?: Dibujo; todos: 
   if (d.k === "clases") return <Clases d={d.l} antes={antes?.k === "clases" ? antes.l : undefined} />;
   if (d.k === "hilos") return <Hilos d={d.l} total={Math.max(...todos.flatMap((x) => (x.k === "hilos" ? x.l.map((h) => h.t.reduce((a, t) => a + t.n, 0)) : [])))} />;
   return (
-    <ul className="w-full space-y-3 text-base">
+    <ul className="my-auto w-full space-y-4 text-lg">
       {d.l.map((b) => <li key={b.n} className="grid grid-cols-[minmax(6rem,11rem)_minmax(0,1fr)_4rem] items-center gap-3"><span>{b.n}</span><span className="h-7 rounded-sm bg-tinta" style={{ width: `${Math.max(b.p, 1)}%` }} /><span className="font-medium tabular-nums">{b.v}</span></li>)}
     </ul>
   );

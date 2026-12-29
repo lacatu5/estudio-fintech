@@ -13,16 +13,19 @@ import type { Sid } from "@/nucleo/tipos";
 const DE: Record<string, Sid> = { m: "mer", b: "big", t: "tec", c: "cpp", s: "sis" };
 const materiaDe = (ruta: string, retos: Record<string, Sid>): string | undefined => {
   const [, que, id = ""] = ruta.split("/");
-  return que === "asignaturas" ? id : que === "tema" ? DE[id[0]] : que === "lecciones" || que === "diapositivas" ? "cpp" : que === "laboratorio" ? retos[id] : undefined;
+  return que === "asignaturas" ? id : que === "tema" ? DE[id[0]] : que === "lecciones" ? DE[id[0]] && id[3] === "-" ? (id.slice(0, 3) as Sid) : "cpp" : que === "diapositivas" ? "cpp" : que === "laboratorio" ? retos[id] : undefined;
 };
 export function Menu({ repaso, retos, asignaturas }: { repaso: number; /** De qué asignatura es cada reto de código */ retos: Record<string, Sid>; asignaturas: { s: Sid; n: string; dias: number }[] }) {
   const ruta = usePathname(), { open, setOpen, setOpenMobile } = useSidebar(), recogido = useRef(false), { resolvedTheme, setTheme } = useTheme();
-  // Con el chat abierto no cabe todo: el menú se recoge y vuelve al cerrarlo
-  const alChat = useEffectEvent((abierto: boolean) => {
-    if (abierto && open && innerWidth < 1600) { recogido.current = true; setOpen(false); }
-    else if (!abierto && recogido.current) { recogido.current = false; setOpen(true); }
+  // Con el chat abierto o escribiendo código no cabe todo: el menú se recoge y vuelve solo después
+  const chat = useRef(false), codigo = ruta.startsWith("/laboratorio/");
+  const ajusta = useEffectEvent(() => {
+    const sobra = chat.current || codigo;
+    if (sobra && open && innerWidth < 1600) { recogido.current = true; setOpen(false); }
+    else if (!sobra && recogido.current) { recogido.current = false; setOpen(true); }
   });
-  useEffect(() => { const f = (e: Event) => alChat((e as CustomEvent<boolean>).detail); addEventListener(CHAT, f); return () => removeEventListener(CHAT, f); }, []);
+  useEffect(() => { const f = (e: Event) => { chat.current = (e as CustomEvent<boolean>).detail; ajusta(); }; addEventListener(CHAT, f); return () => removeEventListener(CHAT, f); }, []);
+  useEffect(() => ajusta(), [codigo]);
   const materia = materiaDe(ruta, retos);
   const cierra = () => setOpenMobile(false);
   return (

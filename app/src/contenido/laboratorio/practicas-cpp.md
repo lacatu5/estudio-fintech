@@ -515,7 +515,7 @@ Que `m1` siga teniendo un 1 en la esquina demuestra que tu copia es de verdad. S
 @texto
 **Ahora en papel.** Cierra la tapa y escribe en un folio el ejercicio que más te haya costado. Después pásalo aquí tal cual y mira qué se te escapó: así ves los fallos que cometerás en el examen.
 
-# practica-2 | cpp | c10 cf1 c6 | Práctica 2: una matriz que crece | practica
+# practica-2 | cpp | c9 cf1 c6 | Práctica 2: una matriz que crece | practica
 El laboratorio 2: unique_ptr, reservar y redimensionar.
 
 @texto
@@ -799,8 +799,9 @@ El cambio es casi mecánico: `template <typename T>` encima de la clase y `T` do
 @reto cpp
 Escribe la clase genérica `matrix<T>` con `std::unique_ptr<T[]>`:
 
-- Constructor con filas y columnas, constructor de copia y de movimiento.
-- `operator+`, que lanza `std::invalid_argument` si no coinciden los tamaños.
+- Constructor con filas y columnas.
+- Copia y movimiento, cada uno con su constructor y su asignación.
+- `operator+` y `operator*` (el producto de matrices). Si los tamaños no encajan, lanzan `std::invalid_argument`.
 - `filas()`, `columnas()` y `operator()(i, j)`.
 - `operator<<` fuera de la clase, también genérico, con el formato de la práctica 1.
 @pista
@@ -829,6 +830,25 @@ public:
         m.columnas_ = 0;
     }
 
+    matrix & operator=(const matrix & m) {
+        if (this == &m) { return *this; }
+        auto aux = std::make_unique<T[]>(m.filas_ * m.columnas_);
+        std::copy_n(m.buffer_.get(), m.filas_ * m.columnas_, aux.get());
+        buffer_ = std::move(aux);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        return *this;
+    }
+    matrix & operator=(matrix && m) noexcept {
+        if (this == &m) { return *this; }
+        buffer_ = std::move(m.buffer_);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        m.filas_ = 0;
+        m.columnas_ = 0;
+        return *this;
+    }
+
     matrix operator+(const matrix & m) const {
         if (filas_ != m.filas_ || columnas_ != m.columnas_) {
             throw std::invalid_argument{"tamaños distintos"};
@@ -837,6 +857,21 @@ public:
         for (std::size_t i = 0; i < filas_; ++i) {
             for (std::size_t j = 0; j < columnas_; ++j) {
                 r(i, j) = (*this)(i, j) + m(i, j);
+            }
+        }
+        return r;
+    }
+
+    matrix operator*(const matrix & m) const {
+        if (columnas_ != m.filas_) {
+            throw std::invalid_argument{"tamaños que no encajan"};
+        }
+        matrix r{filas_, m.columnas_};
+        for (std::size_t i = 0; i < filas_; ++i) {
+            for (std::size_t j = 0; j < m.columnas_; ++j) {
+                for (std::size_t k = 0; k < columnas_; ++k) {
+                    r(i, j) += (*this)(i, k) * m(k, j);
+                }
             }
         }
         return r;
@@ -876,6 +911,15 @@ matrix<std::string> t{1, 1}; t(0, 0) = "ab";
 COMPRUEBA("con textos", (t + t)(0, 0) == "abab");
 matrix<int> f{1, 2};
 LANZA("con tamaños distintos lanza std::invalid_argument", std::invalid_argument, a + f);
+auto p = a * a;
+COMPRUEBA("el producto a * a", p(0, 0) == 7 && p(0, 1) == 10 && p(1, 0) == 15 && p(1, 1) == 22);
+auto q = f * a;
+COMPRUEBA("1 × 2 por 2 × 2 da 1 × 2", q.filas() == 1 && q.columnas() == 2);
+LANZA("un producto que no encaja lanza std::invalid_argument", std::invalid_argument, a * f);
+matrix<int> g{1, 1}; g = a; g(0, 0) = 9;
+COMPRUEBA("asignar copia: g cambia y a no", g.filas() == 2 && g(1, 1) == 4 && a(0, 0) == 1);
+matrix<int> h{1, 1}; h = std::move(g);
+COMPRUEBA("asignar moviendo: h recibe y g queda vacía", h(0, 0) == 9 && g.filas() == 0 && g.columnas() == 0);
 @explica
 Las plantillas van enteras en el `.hpp`: el compilador necesita ver el código para fabricar la versión de cada tipo. Aquí sumar textos funciona porque `std::string` tiene `+`; un tipo sin `+` daría error al compilar.
 
@@ -908,6 +952,25 @@ public:
         m.columnas_ = 0;
     }
 
+    matrix & operator=(const matrix & m) {
+        if (this == &m) { return *this; }
+        auto aux = std::make_unique<T[]>(m.filas_ * m.columnas_);
+        std::copy_n(m.buffer_.get(), m.filas_ * m.columnas_, aux.get());
+        buffer_ = std::move(aux);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        return *this;
+    }
+    matrix & operator=(matrix && m) noexcept {
+        if (this == &m) { return *this; }
+        buffer_ = std::move(m.buffer_);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        m.filas_ = 0;
+        m.columnas_ = 0;
+        return *this;
+    }
+
     matrix operator+(const matrix & m) const {
         if (filas_ != m.filas_ || columnas_ != m.columnas_) {
             throw std::invalid_argument{"tamaños distintos"};
@@ -916,6 +979,21 @@ public:
         for (std::size_t i = 0; i < filas_; ++i) {
             for (std::size_t j = 0; j < columnas_; ++j) {
                 r(i, j) = (*this)(i, j) + m(i, j);
+            }
+        }
+        return r;
+    }
+
+    matrix operator*(const matrix & m) const {
+        if (columnas_ != m.filas_) {
+            throw std::invalid_argument{"tamaños que no encajan"};
+        }
+        matrix r{filas_, m.columnas_};
+        for (std::size_t i = 0; i < filas_; ++i) {
+            for (std::size_t j = 0; j < m.columnas_; ++j) {
+                for (std::size_t k = 0; k < columnas_; ++k) {
+                    r(i, j) += (*this)(i, k) * m(k, j);
+                }
             }
         }
         return r;
@@ -1001,6 +1079,25 @@ public:
         m.columnas_ = 0;
     }
 
+    matrix & operator=(const matrix & m) {
+        if (this == &m) { return *this; }
+        auto aux = std::make_unique<T[]>(m.filas_ * m.columnas_);
+        std::copy_n(m.buffer_.get(), m.filas_ * m.columnas_, aux.get());
+        buffer_ = std::move(aux);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        return *this;
+    }
+    matrix & operator=(matrix && m) noexcept {
+        if (this == &m) { return *this; }
+        buffer_ = std::move(m.buffer_);
+        filas_ = m.filas_;
+        columnas_ = m.columnas_;
+        m.filas_ = 0;
+        m.columnas_ = 0;
+        return *this;
+    }
+
     matrix operator+(const matrix & m) const {
         if (filas_ != m.filas_ || columnas_ != m.columnas_) {
             throw std::invalid_argument{"tamaños distintos"};
@@ -1009,6 +1106,21 @@ public:
         for (std::size_t i = 0; i < filas_; ++i) {
             for (std::size_t j = 0; j < columnas_; ++j) {
                 r(i, j) = (*this)(i, j) + m(i, j);
+            }
+        }
+        return r;
+    }
+
+    matrix operator*(const matrix & m) const {
+        if (columnas_ != m.filas_) {
+            throw std::invalid_argument{"tamaños que no encajan"};
+        }
+        matrix r{filas_, m.columnas_};
+        for (std::size_t i = 0; i < filas_; ++i) {
+            for (std::size_t j = 0; j < m.columnas_; ++j) {
+                for (std::size_t k = 0; k < columnas_; ++k) {
+                    r(i, j) += (*this)(i, k) * m(k, j);
+                }
             }
         }
         return r;
@@ -1334,7 +1446,7 @@ Si cada tarea empezase en `inicial`, sumar con inicial 10 y 4 tareas daría 30 d
 @texto
 **Ahora en papel.** Cierra la tapa y escribe en un folio el ejercicio que más te haya costado. Después pásalo aquí tal cual y mira qué se te escapó: así ves los fallos que cometerás en el examen.
 
-# programas | cpp | c1 c2 c12 c11 c13 | Programas enteros desde cero | practica
+# programas | cpp | c1 c2 c4 c6 c8 c9 c10 c12 c11 c13 | Programas enteros desde cero | practica
 Ocho programas con su main, de fácil a difícil. La hoja está en blanco.
 
 @texto

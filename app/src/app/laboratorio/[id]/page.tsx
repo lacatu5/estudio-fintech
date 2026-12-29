@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: P) { return { title: leccion(
 export default async function Leccion({ params }: P) {
   const x = leccion((await params).id);
   if (!x) notFound();
-  const deVoz = x.id.startsWith("matriz-"), serie = LECCIONES().filter((y) => y.s === x.s && y.id.startsWith("matriz-") === deVoz), i = serie.findIndex((y) => y.id === x.id), antes = serie[i - 1], otro = serie[i + 1];
-  const cabecera = <Titulo sub={<><span className="flex flex-wrap items-center gap-x-2"><Materia s={x.s} /><Link href={`/asignaturas/${x.s}?ver=${deVoz ? "lecciones" : "codigo"}`} className="font-medium text-tinta underline-offset-4 hover:underline">{deVoz ? "Lecciones" : "Código"} de {S[x.s].n}</Link><span>{i + 1} de {serie.length}</span></span><span className="mt-1 block">{x.q}</span></>}>{x.t}</Titulo>;
+  const deMatriz = x.id.startsWith("matriz-"), serie = LECCIONES().filter((y) => y.s === x.s && y.id.startsWith("matriz-") === deMatriz), i = serie.findIndex((y) => y.id === x.id), antes = serie[i - 1], otro = serie[i + 1];
+  const cabecera = <Titulo sub={<><span className="flex flex-wrap items-center gap-x-2"><Materia s={x.s} /><Link href={`/asignaturas/${x.s}?ver=codigo`} className="font-medium text-tinta underline-offset-4 hover:underline">Código de {S[x.s].n}</Link><span>{i + 1} de {serie.length}</span></span><span className="mt-1 block">{x.q}</span></>}>{x.t}</Titulo>;
   const pie = (
     <>
       <section className="mt-12 max-w-[70ch] border-t pt-6">

@@ -15,7 +15,7 @@ for (const nom of process.argv.slice(2)) {
     if (meta.titulo?.length > 34) m('título largo');
     if (S.length !== txt.length) m(`${S.length} pasos y ${txt.length} líneas`);
     const O = Object.keys(L.objs), B = Object.keys(L.blks);
-    if (O.length > 3) m('más de 3 tarjetas');
+    if (S.some((s) => O.filter((o) => Object.assign({}, ...s.k.map((z) => z[1]))[o]).length > 3)) m('más de 3 tarjetas a la vez');
     if (O.some((o) => !/^[a-z]$/.test(o)) || B.some((b) => !/^[A-Z]$/.test(b))) m('ids: tarjetas a-z, grupos A-Z');
     const limpio = (l) => l.replace(/\{[abxc]:([^{}]*)\}/g, '$1').replace(/⟦[^⟧]*⟧/g, '          ');
     for (const c of [...CODES, L.huecos]) { if (c.length > 9) m('código de más de 9 líneas'); for (const l of c) if (limpio(l).length > 50) m('línea larga: ' + limpio(l)); }
@@ -43,6 +43,7 @@ for (const nom of process.argv.slice(2)) {
     });
     if (preguntas < 2) m('menos de 2 preguntas');
 
+    if (!fs.existsSync(`retos/${nom}.md`)) { console.log(mal.length ? `${nom}:\n  - ${mal.join('\n  - ')}` : `${nom}: bien, sin reto`); total += mal.length; continue; }
     const r = fs.readFileSync(`retos/${nom}.md`, 'utf8');
     if (!r.startsWith(`# matriz-${nom} | cpp | ${meta.tema}`) || !/\| matriz( \| matriz-[a-z]+)?\n/.test(r)) m('cabecera del reto');
     const campos = {}; let c = 'cab';

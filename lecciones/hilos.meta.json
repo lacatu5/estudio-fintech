@@ -1,1 +1,1 @@
-{"orden": 13, "titulo": "Hilos y carreras de datos", "entrada": "Qué es un hilo, por qué dos pueden pisarse y cómo se evita. Al final lo escribes tú.", "tema": "c13"}
+{"orden": 20, "titulo": "Hilos: varios a la vez", "entrada": "Crear trabajadores, darles datos, esperarlos y ver por qué dos pueden pisarse.", "tema": "c13"}

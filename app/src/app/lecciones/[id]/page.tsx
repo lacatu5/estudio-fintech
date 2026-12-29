@@ -10,6 +10,6 @@ export async function generateMetadata({ params }: P) { return { title: datosLec
 export default async function Pagina({ params }: P) {
   const { id } = await params, x = datosLeccion(id);
   if (!x) notFound();
-  const a = avanceLecciones()[id], reto = leccion(`matriz-${id}`), i = INDICE_LECCIONES.findIndex((y) => y.id === id);
-  return <Reproductor key={id} x={x} paso={a?.paso ?? 0} terminada={!!a?.terminada} siguiente={INDICE_LECCIONES[i + 1]} reto={reto && <Cuaderno leccion={reto.id} celdas={celdas(reto)} />} />;
+  const a = avanceLecciones()[id], reto = leccion(`matriz-${id}`), l = INDICE_LECCIONES.filter((y) => y.s === (x.s ?? "cpp"));
+  return <Reproductor key={id} x={x} paso={a?.paso ?? 0} terminada={!!a?.terminada} siguiente={l[l.findIndex((y) => y.id === id) + 1]} reto={reto && <Cuaderno leccion={reto.id} celdas={celdas(reto)} />} />;
 }

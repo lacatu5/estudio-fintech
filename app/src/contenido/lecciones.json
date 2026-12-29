@@ -1,107 +1,524 @@
 [
  {
   "id": "basico",
+  "s": "cpp",
+  "tema": "c1",
   "orden": 1,
   "titulo": "Variables, decisiones y bucles",
-  "pasos": 7,
-  "segundos": 105
+  "pasos": 11,
+  "segundos": 143
  },
  {
   "id": "punteros",
+  "s": "cpp",
+  "tema": "c3",
   "orden": 2,
   "titulo": "Cajas, referencias y punteros",
-  "pasos": 8,
-  "segundos": 109
+  "pasos": 10,
+  "segundos": 129
  },
  {
   "id": "constructores",
+  "s": "cpp",
+  "tema": "c4",
   "orden": 3,
   "titulo": "Constructor y destructor",
-  "pasos": 8,
-  "segundos": 120
- },
- {
-  "id": "copia",
-  "orden": 4,
-  "titulo": "El constructor de copia",
-  "pasos": 7,
-  "segundos": 79
- },
- {
-  "id": "asignacion",
-  "orden": 5,
-  "titulo": "El operador de asignación",
-  "pasos": 7,
-  "segundos": 110
- },
- {
-  "id": "movimiento",
-  "orden": 6,
-  "titulo": "El movimiento",
-  "pasos": 8,
-  "segundos": 115
- },
- {
-  "id": "excepciones",
-  "orden": 7,
-  "titulo": "Excepciones y garantías",
-  "pasos": 7,
-  "segundos": 93
+  "pasos": 13,
+  "segundos": 179
  },
  {
   "id": "operadores",
-  "orden": 8,
+  "s": "cpp",
+  "tema": "c4",
+  "orden": 4,
   "titulo": "Los operadores de vecnum",
-  "pasos": 8,
-  "segundos": 106
- },
- {
-  "id": "inteligentes",
-  "orden": 9,
-  "titulo": "Punteros inteligentes",
-  "pasos": 7,
-  "segundos": 95
- },
- {
-  "id": "herencia",
-  "orden": 10,
-  "titulo": "Herencia y virtual",
-  "pasos": 7,
-  "segundos": 99
- },
- {
-  "id": "plantillas",
-  "orden": 11,
-  "titulo": "Plantillas y lambdas",
-  "pasos": 7,
-  "segundos": 95
- },
- {
-  "id": "contenedores",
-  "orden": 12,
-  "titulo": "Vector, map e iteradores",
-  "pasos": 7,
-  "segundos": 94
- },
- {
-  "id": "hilos",
-  "orden": 13,
-  "titulo": "Hilos y carreras de datos",
-  "pasos": 7,
-  "segundos": 102
- },
- {
-  "id": "tbb",
-  "orden": 14,
-  "titulo": "Paralelismo con oneTBB",
-  "pasos": 7,
-  "segundos": 97
+  "pasos": 11,
+  "segundos": 153
  },
  {
   "id": "amdahl",
-  "orden": 15,
+  "s": "cpp",
+  "tema": "c5",
+  "orden": 5,
   "titulo": "Amdahl y Gustafson",
-  "pasos": 6,
-  "segundos": 92
+  "pasos": 10,
+  "segundos": 135
+ },
+ {
+  "id": "copia",
+  "s": "cpp",
+  "tema": "c6",
+  "orden": 6,
+  "titulo": "El constructor de copia",
+  "pasos": 9,
+  "segundos": 110
+ },
+ {
+  "id": "asignacion",
+  "s": "cpp",
+  "tema": "c6",
+  "orden": 7,
+  "titulo": "El operador de asignación",
+  "pasos": 10,
+  "segundos": 133
+ },
+ {
+  "id": "movimiento",
+  "s": "cpp",
+  "tema": "c7",
+  "orden": 8,
+  "titulo": "El movimiento",
+  "pasos": 11,
+  "segundos": 137
+ },
+ {
+  "id": "reglas",
+  "s": "cpp",
+  "tema": "c7",
+  "orden": 9,
+  "titulo": "Las cinco funciones, en orden",
+  "pasos": 13,
+  "segundos": 192
+ },
+ {
+  "id": "vecnum",
+  "s": "cpp",
+  "tema": "c7",
+  "orden": 10,
+  "titulo": "vecnum entera, para el papel",
+  "pasos": 13,
+  "segundos": 180
+ },
+ {
+  "id": "excepciones",
+  "s": "cpp",
+  "tema": "c8",
+  "orden": 11,
+  "titulo": "Excepciones y garantías",
+  "pasos": 14,
+  "segundos": 197
+ },
+ {
+  "id": "inteligentes",
+  "s": "cpp",
+  "tema": "c9",
+  "orden": 12,
+  "titulo": "unique_ptr: un solo dueño",
+  "pasos": 12,
+  "segundos": 164
+ },
+ {
+  "id": "compartidos",
+  "s": "cpp",
+  "tema": "c9",
+  "orden": 13,
+  "titulo": "shared_ptr y weak_ptr",
+  "pasos": 13,
+  "segundos": 168
+ },
+ {
+  "id": "herencia",
+  "s": "cpp",
+  "tema": "c10",
+  "orden": 14,
+  "titulo": "Herencia: padres e hijos",
+  "pasos": 13,
+  "segundos": 179
+ },
+ {
+  "id": "virtuales",
+  "s": "cpp",
+  "tema": "c10",
+  "orden": 15,
+  "titulo": "Clases abstractas y su borrado",
+  "pasos": 14,
+  "segundos": 183
+ },
+ {
+  "id": "plantillas",
+  "s": "cpp",
+  "tema": "c11",
+  "orden": 16,
+  "titulo": "Plantillas: un hueco para el tipo",
+  "pasos": 13,
+  "segundos": 180
+ },
+ {
+  "id": "lambdas",
+  "s": "cpp",
+  "tema": "c11",
+  "orden": 17,
+  "titulo": "Lambdas y capturas",
+  "pasos": 14,
+  "segundos": 187
+ },
+ {
+  "id": "contenedores",
+  "s": "cpp",
+  "tema": "c12",
+  "orden": 18,
+  "titulo": "Vector, map e iteradores",
+  "pasos": 14,
+  "segundos": 197
+ },
+ {
+  "id": "algoritmos",
+  "s": "cpp",
+  "tema": "c12",
+  "orden": 19,
+  "titulo": "Algoritmos ya hechos",
+  "pasos": 13,
+  "segundos": 170
+ },
+ {
+  "id": "hilos",
+  "s": "cpp",
+  "tema": "c13",
+  "orden": 20,
+  "titulo": "Hilos: varios a la vez",
+  "pasos": 13,
+  "segundos": 163
+ },
+ {
+  "id": "condicion",
+  "s": "cpp",
+  "tema": "c13",
+  "orden": 21,
+  "titulo": "Cerrojos y esperas",
+  "pasos": 13,
+  "segundos": 169
+ },
+ {
+  "id": "futuros",
+  "s": "cpp",
+  "tema": "c13",
+  "orden": 22,
+  "titulo": "async y futuros",
+  "pasos": 13,
+  "segundos": 157
+ },
+ {
+  "id": "tbb",
+  "s": "cpp",
+  "tema": "c14",
+  "orden": 23,
+  "titulo": "Repartir trabajo con oneTBB",
+  "pasos": 13,
+  "segundos": 172
+ },
+ {
+  "id": "scan",
+  "s": "cpp",
+  "tema": "c14",
+  "orden": 24,
+  "titulo": "Suma prefija y STL paralela",
+  "pasos": 13,
+  "segundos": 169
+ },
+ {
+  "id": "mer-dinero",
+  "s": "mer",
+  "tema": "m8",
+  "orden": 101,
+  "titulo": "El valor del dinero en el tiempo",
+  "pasos": 12,
+  "segundos": 152
+ },
+ {
+  "id": "mer-rentas",
+  "s": "mer",
+  "tema": "m8",
+  "orden": 102,
+  "titulo": "Rentas: muchos pagos de golpe",
+  "pasos": 12,
+  "segundos": 149
+ },
+ {
+  "id": "mer-bonos",
+  "s": "mer",
+  "tema": "m8",
+  "orden": 105,
+  "titulo": "Bonos: qué cobras y cuánto valen",
+  "pasos": 11,
+  "segundos": 128
+ },
+ {
+  "id": "mer-forward",
+  "s": "mer",
+  "tema": "m8",
+  "orden": 106,
+  "titulo": "Spot, forward y la curva de tipos",
+  "pasos": 10,
+  "segundos": 114
+ },
+ {
+  "id": "mer-duracion",
+  "s": "mer",
+  "tema": "m8",
+  "orden": 107,
+  "titulo": "Riesgo de un bono: la duración",
+  "pasos": 11,
+  "segundos": 138
+ },
+ {
+  "id": "mer-mercado",
+  "s": "mer",
+  "tema": "m9",
+  "orden": 108,
+  "titulo": "Los mercados: dónde se negocia",
+  "pasos": 11,
+  "segundos": 142
+ },
+ {
+  "id": "mer-liquidez",
+  "s": "mer",
+  "tema": "m9",
+  "orden": 109,
+  "titulo": "Liquidez, órdenes y subastas",
+  "pasos": 12,
+  "segundos": 154
+ },
+ {
+  "id": "mer-cartera",
+  "s": "mer",
+  "tema": "m9",
+  "orden": 110,
+  "titulo": "Diversificar: el riesgo no se suma",
+  "pasos": 12,
+  "segundos": 144
+ },
+ {
+  "id": "mer-capm",
+  "s": "mer",
+  "tema": "m9",
+  "orden": 112,
+  "titulo": "CAPM: beta, alfa y factores",
+  "pasos": 14,
+  "segundos": 179
+ },
+ {
+  "id": "mer-fondos",
+  "s": "mer",
+  "tema": "m7",
+  "orden": 113,
+  "titulo": "Fondos de inversión por dentro",
+  "pasos": 11,
+  "segundos": 135
+ },
+ {
+  "id": "mer-hedge",
+  "s": "mer",
+  "tema": "m7",
+  "orden": 114,
+  "titulo": "Hedge funds",
+  "pasos": 11,
+  "segundos": 136
+ },
+ {
+  "id": "mer-asg",
+  "s": "mer",
+  "tema": "m2",
+  "orden": 116,
+  "titulo": "Estrategias sostenibles",
+  "pasos": 12,
+  "segundos": 147
+ },
+ {
+  "id": "mer-clima",
+  "s": "mer",
+  "tema": "m3",
+  "orden": 117,
+  "titulo": "Riesgo físico y de transición",
+  "pasos": 10,
+  "segundos": 122
+ },
+ {
+  "id": "big-que-es",
+  "s": "big",
+  "tema": "b1",
+  "orden": 201,
+  "titulo": "Qué es Big Data",
+  "pasos": 12,
+  "segundos": 150
+ },
+ {
+  "id": "big-almacen",
+  "s": "big",
+  "tema": "b1",
+  "orden": 202,
+  "titulo": "El almacén de datos",
+  "pasos": 13,
+  "segundos": 164
+ },
+ {
+  "id": "big-nosql",
+  "s": "big",
+  "tema": "b3",
+  "orden": 203,
+  "titulo": "NoSQL: crecer hacia los lados",
+  "pasos": 13,
+  "segundos": 163
+ },
+ {
+  "id": "big-mapreduce",
+  "s": "big",
+  "tema": "b3",
+  "orden": 204,
+  "titulo": "MapReduce, contando palabras",
+  "pasos": 11,
+  "segundos": 130
+ },
+ {
+  "id": "big-calidad",
+  "s": "big",
+  "tema": "b4",
+  "orden": 205,
+  "titulo": "¿Te puedes fiar del dato?",
+  "pasos": 13,
+  "segundos": 160
+ },
+ {
+  "id": "big-sparql",
+  "s": "big",
+  "tema": "b5",
+  "orden": 207,
+  "titulo": "SPARQL: frases con huecos",
+  "pasos": 10,
+  "segundos": 115
+ },
+ {
+  "id": "big-documentos",
+  "s": "big",
+  "tema": "b6",
+  "orden": 209,
+  "titulo": "MongoDB: el documento",
+  "pasos": 13,
+  "segundos": 144
+ },
+ {
+  "id": "big-indices",
+  "s": "big",
+  "tema": "b9",
+  "orden": 215,
+  "titulo": "Índices: encontrar sin leer todo",
+  "pasos": 13,
+  "segundos": 151
+ },
+ {
+  "id": "big-hadoop",
+  "s": "big",
+  "tema": "b11",
+  "orden": 217,
+  "titulo": "Hadoop: un disco de mil máquinas",
+  "pasos": 13,
+  "segundos": 161
+ },
+ {
+  "id": "big-hive",
+  "s": "big",
+  "tema": "b13",
+  "orden": 220,
+  "titulo": "Hive: SQL en su orden real",
+  "pasos": 11,
+  "segundos": 131
+ },
+ {
+  "id": "big-taller",
+  "s": "big",
+  "tema": "b12",
+  "orden": 224,
+  "titulo": "Taller: arregla este código",
+  "pasos": 12,
+  "segundos": 143
+ },
+ {
+  "id": "tec-latencia",
+  "s": "tec",
+  "tema": "t1",
+  "orden": 301,
+  "titulo": "Latencia: medirla bien",
+  "pasos": 14,
+  "segundos": 169
+ },
+ {
+  "id": "tec-red",
+  "s": "tec",
+  "tema": "t2",
+  "orden": 302,
+  "titulo": "TCP, UDP y multicast",
+  "pasos": 14,
+  "segundos": 164
+ },
+ {
+  "id": "tec-topologias",
+  "s": "tec",
+  "tema": "t3",
+  "orden": 303,
+  "titulo": "Topologías y topics",
+  "pasos": 13,
+  "segundos": 151
+ },
+ {
+  "id": "tec-imdg",
+  "s": "tec",
+  "tema": "t6",
+  "orden": 307,
+  "titulo": "IMDG: memoria repartida",
+  "pasos": 14,
+  "segundos": 168
+ },
+ {
+  "id": "tec-imdg-avanzado",
+  "s": "tec",
+  "tema": "t7",
+  "orden": 308,
+  "titulo": "Llevar el cálculo al dato",
+  "pasos": 14,
+  "segundos": 163
+ },
+ {
+  "id": "tec-serializar",
+  "s": "tec",
+  "tema": "t9",
+  "orden": 310,
+  "titulo": "Serializar: de objeto a bytes",
+  "pasos": 10,
+  "segundos": 115
+ },
+ {
+  "id": "tec-disruptor",
+  "s": "tec",
+  "tema": "t9",
+  "orden": 311,
+  "titulo": "El Disruptor",
+  "pasos": 11,
+  "segundos": 133
+ },
+ {
+  "id": "tec-nube",
+  "s": "tec",
+  "tema": "t12",
+  "orden": 315,
+  "titulo": "La nube",
+  "pasos": 12,
+  "segundos": 148
+ },
+ {
+  "id": "tec-micro",
+  "s": "tec",
+  "tema": "t12",
+  "orden": 316,
+  "titulo": "Contenedores y microservicios",
+  "pasos": 11,
+  "segundos": 131
+ },
+ {
+  "id": "tec-bitcoin",
+  "s": "tec",
+  "tema": "t13",
+  "orden": 317,
+  "titulo": "Bitcoin: billetes, no saldo",
+  "pasos": 17,
+  "segundos": 206
  }
 ]

@@ -7,6 +7,7 @@ pasos = [int(x) for x in sys.argv[2:]] or range(1, len(lineas)+1)
 sem = 7
 norm = lambda w: re.sub(r'[^a-z0-9ñ]', '', ''.join(c for c in unicodedata.normalize('NFD', w.lower().replace('ñ','~')) if not unicodedata.combining(c)).replace('~','ñ'))
 import mlx.core as mx
+from pausas import acorta
 from mlx_audio.tts.utils import load_model
 m = load_model(str(V/'modelo-base')); A = D/'audio'/nom; A.mkdir(exist_ok=True)
 pf = D/'palabras'/f'{nom}.json'; todo = json.loads(pf.read_text()) if pf.exists() else {}
@@ -16,6 +17,9 @@ def clave(w):
     cifras = dict(zip('uno dos tres cuatro cinco seis siete ocho nueve diez once doce'.split(), map(str, range(1, 13))))
     letras = {'b':'be','v':'be','ve':'be','equis':'x','ye':'y','erre':'r','pe':'p','ene':'n','ah':'a','ha':'a','niu':'new','un':'1','una':'1'}
     n = letras.get(n, n); return cifras.get(n, n)
+NUMEROS = set('cero uno un una dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento mil millon millones medio y con coma por ciento'.split())
+# Una cifra escrita con números, o una palabra inglesa con pronunciación a mano, no merece repetir el paso
+def perdona(pal, i, j, k, l): return k < l and i < j and all(p[0] != p[1] or norm(p[1]) in NUMEROS or re.match('(veinti|\\w+cient|quinient)', norm(p[1])) for p in pal[i:j])
 def oye(wav):
     subprocess.run(['whisper-cli','-m',V/'whisper/ggml-large-v3-turbo-q5_0.bin','-l','es','-f',wav,'-ojf','-of',str(wav)[:-4],'-np','-dtw','large.v3.turbo','-nfa'],check=True,capture_output=True)
     j = pathlib.Path(str(wav)[:-4]+'.json'); d = json.loads(j.read_bytes().decode('utf8','ignore')); j.unlink(); out = []
@@ -33,10 +37,11 @@ for n in pasos:
     for intento in range(3):
         mx.random.seed(sem+intento)
         a = np.concatenate([np.array(r.audio) for r in m.generate(text=dicho, ref_audio=str(D/'voz-referencia.wav'), ref_text=REF, lang_code='spanish')])
+        a, _ = acorta(a, m.sample_rate)
         wav = A/f'{n}-{intento}.wav'; w = wave.open(str(wav),'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(m.sample_rate); w.writeframes((np.clip(a,-1,1)*32767).astype('<i2').tobytes()); w.close()
         wav16 = A/f'{n}-t.wav'; subprocess.run(['ffmpeg','-v','error','-y','-i',wav,'-ar','16000',wav16],check=True)
         o = oye(wav16); wav16.unlink(); x = [clave(p[1]) for p in pal]; y = [clave(q[0]) for q in o]
-        ops = [q for q in difflib.SequenceMatcher(None,x,y,False).get_opcodes()]; mal = [(x[i:j],y[k:l]) for t,i,j,k,l in ops if t!='equal']
+        ops = [q for q in difflib.SequenceMatcher(None,x,y,False).get_opcodes()]; mal = [(x[i:j],y[k:l]) for t,i,j,k,l in ops if t!='equal' and not perdona(pal,i,j,k,l)]
         if mejor is None or len(mal) < len(mejor[1]): mejor = (wav, mal, ops, o, len(a)/m.sample_rate)
         if not mal: break
     wav, mal, ops, o, dur = mejor; t = [None]*len(pal)

@@ -9,7 +9,7 @@ import { Kbd } from "@/components/ui/kbd";
 import type { Sid } from "@/nucleo/tipos";
 
 const llano = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-export function Buscador({ temas, lecciones, diapositivas, asignaturas }: { asignaturas: { s: Sid; n: string }[]; temas: { id: string; s: Sid; t: string; a: string }[]; lecciones: { id: string; s: Sid; t: string }[]; diapositivas: { id: string; t: string }[] }) {
+export function Buscador({ temas, voz, lecciones, diapositivas, asignaturas }: { asignaturas: { s: Sid; n: string }[]; temas: { id: string; s: Sid; t: string; a: string }[]; voz: { id: string; s: Sid; t: string; a: string }[]; lecciones: { id: string; s: Sid; t: string }[]; diapositivas: { id: string; t: string }[] }) {
   const [abierto, setAbierto] = useState(false), router = useRouter();
   const ir = (a: string) => { setAbierto(false); router.push(a); };
   useEffect(() => {
@@ -32,7 +32,11 @@ export function Buscador({ temas, lecciones, diapositivas, asignaturas }: { asig
               {asignaturas.map(({ s, n }) => (
                 <CommandItem key={s} value={`${n} practicar fallos`} data-s={s} className="min-h-10" onSelect={() => ir(`/asignaturas/${s}?ver=practicar`)}><Materia s={s} />{n}: practicar y simulacros</CommandItem>
               ))}
-              <CommandItem value="Lecciones con voz C++" data-s="cpp" className="min-h-10" onSelect={() => ir("/asignaturas/cpp?ver=lecciones")}><Materia s="cpp" />C++: lecciones con voz</CommandItem>
+            </CommandGroup>
+            <CommandGroup heading="Lecciones con voz">
+              {voz.map((x) => (
+                <CommandItem key={x.id} value={`${x.t} lección con voz ${x.a}`} data-s={x.s} className="min-h-10" onSelect={() => ir(`/lecciones/${x.id}`)}><Materia s={x.s} />{x.t}</CommandItem>
+              ))}
             </CommandGroup>
             <CommandGroup heading="Diapositivas">
               {diapositivas.map((x) => (

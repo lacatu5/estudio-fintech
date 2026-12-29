@@ -1,18 +1,20 @@
 import Link from "next/link";
-import { BookOpenIcon, ExamIcon, PencilSimpleLineIcon } from "@phosphor-icons/react/ssr";
+import { ExamIcon } from "@phosphor-icons/react/ssr";
 import { Materia } from "@/componentes/iconos";
 import { Titulo } from "@/componentes/html";
-import { Casilla, Horas, Lanza } from "@/componentes/piezas";
+import { Horas, Lanza } from "@/componentes/piezas";
+import { Pasos } from "@/componentes/pasos";
 import { Button } from "@/components/ui/button";
-import { cuantos, diasHasta, duracion, fecha, mayus } from "@/nucleo/formato";
+import { cuantos, diasHasta, duracion, fecha, mayus, minutos } from "@/nucleo/formato";
 import Estudio from "@/nucleo/estudio.js";
 import { S, START, exam } from "@/nucleo/plan.js";
 import { practicarFallos, practicarTema, repasarHoy } from "@/servidor/acciones";
-import { BANCO, asignaturaDe, bloquesDia, completa, esUnica, hoy, marcas, marcasDe, pendientes, planActual, proximoExamen, repasos, resumen, sinSitio } from "@/servidor/datos";
+import { BANCO, asignaturaDe, bloquesDia, completa, deTema, esUnica, hoy, marcas, marcasDe, pendientes, planActual, proximoExamen, repasos, resumen, sinSitio } from "@/servidor/datos";
+import { avanceLecciones, vozDe } from "@/servidor/lecciones";
 import { sesionAbierta } from "@/servidor/sesiones";
 
 export default function Hoy() {
-  const d = hoy(), M = marcas(), R = repasos(), P = planActual(M), ex = exam(d), prox = proximoExamen();
+  const d = hoy(), M = marcas(), A = avanceLecciones(), R = repasos(), P = planActual(M), ex = exam(d), prox = proximoExamen();
   if (!prox) return <><Titulo sub="No queda nada en el plan. Las guías siguen en el menú.">Has terminado los exámenes</Titulo></>;
   const primero = P.days[0], tareas = (primero && P.out[primero]) || [], porRepasar = pendientes(R).length, abierta = sesionAbierta();
   const quedan = diasHasta(d, S[prox].e), fuera = sinSitio(P), hechasHoy = resumen(M, R).filter((x) => x.hecho && Object.values(x.m).includes(d));
@@ -35,12 +37,7 @@ export default function Hoy() {
                         <Link href={`/tema/${t.id}`} className="font-medium underline-offset-4 hover:underline">{t.t}</Link>
                         <p className="text-sm text-muted-foreground">{S[t.s].n}, {duracion(n)}{n < t.b && ` de ${duracion(t.b)}`}</p>
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:w-full max-sm:pl-11">
-                        <Marcar t={t.id} />
-                        {!esUnica(t) && (marcasDe(M, t.id).leida
-                          ? <Lanza variant="outline" className="h-11 min-w-32" aria-label={`Practicar: ${t.t}`} accion={practicarTema.bind(null, t.id)}><PencilSimpleLineIcon aria-hidden />Practicar</Lanza>
-                          : <Button asChild variant="outline" className="h-11 min-w-32"><Link href={`/tema/${t.id}`} aria-label={`Leer: ${t.t}`}><BookOpenIcon aria-hidden />Leer</Link></Button>)}
-                      </div>
+                      <Pasos t={t} m={marcasDe(M, t.id)} avance={A} total={deTema(t.id).length} />
                     </li>
                   ))}
                 </ul>
@@ -53,12 +50,6 @@ export default function Hoy() {
       </div>
     </>
   );
-
-  function Marcar({ t }: { t: string }) {
-    const x = tareas.find((y) => y.t.id === t)!.t, m = marcasDe(M, t);
-    if (esUnica(x)) return <Casilla id={t} que="hecha" si={!!m.hecha} texto="Hecha" nombre={x.t} />;
-    return <div className="flex gap-5"><Casilla id={t} que="leida" si={!!m.leida} texto="Leída" nombre={x.t} /><Casilla id={t} que="practicada" si={!!m.practicada} texto="Practicada" nombre={x.t} /></div>;
-  }
 
   /** Una sola cosa que hacer ahora, por orden: lo que dejaste a medias, el repaso y el siguiente tema */
   function Ahora() {
@@ -74,9 +65,9 @@ export default function Hoy() {
       que = `Repasa ${cuantos(porRepasar, "pregunta", "preguntas")}`; detalle = "Son las que tocan hoy, de varios temas mezclados. Hazlo antes de empezar nada nuevo.";
       boton = <Lanza size="lg" accion={repasarHoy}>{porRepasar > 20 ? "Repasar las 20 primeras" : "Empezar el repaso"}</Lanza>;
     } else if (t) {
-      const leida = marcasDe(M, t.id).leida;
-      que = t.t; detalle = esUnica(t) ? t.q : leida ? "Ya la has leído. Ahora contesta sin mirar: es lo que más fija." : `Lee la guía, que parte de cero, y después practícala sin mirar. ${duracion(t.b)} en total.`;
-      boton = leida && !esUnica(t) ? <Lanza size="lg" accion={practicarTema.bind(null, t.id)}>Practicar el tema</Lanza> : <Button asChild size="lg"><Link href={`/tema/${t.id}`}>{esUnica(t) ? "Abrir la guía" : "Leer la guía"}</Link></Button>;
+      const leida = marcasDe(M, t.id).leida, voz = vozDe(t.id, A), oye = !leida && !esUnica(t) && voz.hechas < voz.l.length ? voz.toca : undefined;
+      que = t.t; detalle = esUnica(t) ? t.q : oye ? `Escucha la lección, que dura ${minutos(oye.segundos)}. Después lee la guía y practícala sin mirar. ${duracion(t.b)} en total.` : leida ? "Ya la has leído. Ahora contesta sin mirar: es lo que más fija." : `Lee la guía, que parte de cero, y después practícala sin mirar. ${duracion(t.b)} en total.`;
+      boton = oye ? <Button asChild size="lg"><Link href={`/lecciones/${oye.id}`}>Escuchar la lección</Link></Button> : leida && !esUnica(t) ? <Lanza size="lg" accion={practicarTema.bind(null, t.id)}>Practicar el tema</Lanza> : <Button asChild size="lg"><Link href={`/tema/${t.id}`}>{esUnica(t) ? "Abrir la guía" : "Leer la guía"}</Link></Button>;
     } else { que = "Ya está todo lo de hoy"; detalle = "Descansa, o adelanta un tema desde el menú."; }
     return (
       <section data-s={s} aria-label="Lo siguiente" className="rounded-xl bg-tinta-suave p-6 sm:p-8">
@@ -87,7 +78,7 @@ export default function Hoy() {
       </section>
     );
   }
-  /** Los días que vienen: una semana a la vista y el resto plegado */
+  /** Los días que vienen: el siguiente a la vista y el resto plegado */
   function Plan() {
     const l = P.days.filter((k) => k > d);
     if (!l.length) return null;
@@ -97,8 +88,8 @@ export default function Hoy() {
           <h2 id="dias" className="text-lg font-semibold tracking-tight">Los días que vienen</h2>
           <div className="flex items-center gap-3 text-sm"><span>Estudio al día</span><Horas n={bloquesDia()} /></div>
         </div>
-        <ol className="border-t">{l.slice(0, 7).map(dia)}</ol>
-        {l.length > 7 && <details className="group"><summary className="flex min-h-11 cursor-pointer items-center py-3 font-medium text-tinta underline-offset-4 hover:underline"><span className="group-open:hidden">Ver hasta el 20 de enero</span><span className="hidden group-open:inline">Ver solo la semana</span></summary><ol className="border-t">{l.slice(7).map(dia)}</ol></details>}
+        <ol className="border-t">{l.slice(0, 1).map(dia)}</ol>
+        {l.length > 1 && <details className="group"><summary className="flex min-h-11 cursor-pointer items-center py-3 font-medium text-tinta underline-offset-4 hover:underline"><span className="group-open:hidden">Ver hasta el 20 de enero</span><span className="hidden group-open:inline">Ver menos</span></summary><ol className="border-t">{l.slice(1).map(dia)}</ol></details>}
         <p className="mt-3 max-w-[70ch] text-sm text-muted-foreground">Si un día no puedes, no toques nada: lo pendiente se reparte solo entre los días que quedan.</p>
       </section>
     );

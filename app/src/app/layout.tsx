@@ -41,9 +41,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {/* En escritorio el panel es redondeado: la cabecera lo sigue, y su sombra tapa lo que pasa por las esquinas al bajar */}
                 <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-background px-4 md:top-2 md:rounded-t-xl md:shadow-[0_-12px_0_0_var(--sidebar)]">
                   <SidebarTrigger className="size-10" aria-label="Mostrar u ocultar el menú" />
-                  <Buscador asignaturas={SIDS.map((s) => ({ s, n: S[s].n }))} temas={T.map((t) => ({ id: t.id, s: t.s, t: t.t, a: S[t.s].n }))} lecciones={LECCIONES().map(({ id, s, t }) => ({ id, s, t }))} diapositivas={PRESENTACIONES().map(({ id, t }) => ({ id, t }))} />
+                  <Buscador asignaturas={SIDS.map((s) => ({ s, n: S[s].n }))} temas={T.map((t) => ({ id: t.id, s: t.s, t: t.t, a: S[t.s].n }))} voz={INDICE_LECCIONES.map((x) => ({ id: x.id, s: x.s, t: x.titulo, a: S[x.s].n }))} lecciones={LECCIONES().map(({ id, s, t }) => ({ id, s, t }))} diapositivas={PRESENTACIONES().map(({ id, t }) => ({ id, t }))} />
                 </header>
-                <div id="contenido" className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8 sm:py-10 has-data-partido:max-w-[110rem] has-data-partido:lg:py-4">{children}</div>
+                <div id="contenido" className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8 sm:py-10 has-[.guia]:max-w-6xl has-data-partido:max-w-[110rem] has-data-partido:lg:py-4">{children}</div>
               </SidebarInset>
             </SidebarProvider>}>{children}</Marco>
             <Asistente />

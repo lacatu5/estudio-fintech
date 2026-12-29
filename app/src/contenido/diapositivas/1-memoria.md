@@ -168,7 +168,7 @@ int main() {
 ## Los cuatro desastres | constr 8; constr 12-16
 ~~~tabla
 Desastre | Qué has hecho | Qué pasa
-**Goteo** | `new` sin su `delete` | La memoria se queda ocupada para siempre
+**Goteo** o fuga | `new` sin su `delete` | La memoria se queda ocupada para siempre
 **Doble liberación** | dos `delete` del mismo bloque | El programa aborta
 **Puntero colgante** | usar algo ya liberado | Lees basura o rompes otra cosa
 **Puntero nulo** | `*p` con `p` a `nullptr` | Violación de segmento
@@ -292,7 +292,7 @@ int main() {
 ~~~
 * 12: `vecnum v{3};` llama al constructor que recibe un `int`.
 | pila v {tamanyo_=?; buffer_=?}
-* 4-5: La **lista de iniciación** (lo que va tras `:`) da valor a los miembros antes de entrar en las llaves.
+* 4-5: La **lista de iniciación**, o lista de inicialización (lo que va tras `:`) da valor a los miembros antes de entrar en las llaves.
 | pila v {tamanyo_=3; buffer_=@b}
 | monton b = 0 0 0
 * 3: El constructor **por defecto** (sin argumentos) deja un vector vacío y válido.
@@ -378,7 +378,7 @@ Lo quieres de vuelta | `vecnum() = default;`
 Lo quieres prohibir | `vecnum() = delete;`
 ~~~
 ? Ojo con los tipos primitivos: si un `int` miembro no lo inicia nadie, ¿cuánto vale?
-= Basura. Iníciálo siempre, en la lista o en la declaración: `int tamanyo_ = 0;`
+= Basura. Inícialo siempre, en la lista o en la declaración: `int tamanyo_ = 0;`
 
 ## Copiar un objeto: lo que hace el compilador | copia 7
 `vecnum w{v};` construye una copia. Si no dices cómo, se copia **miembro a miembro**: el entero, y el puntero **tal cual**.

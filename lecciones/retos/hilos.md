@@ -13,7 +13,7 @@ Si empiezas de cero, la clase necesita también `filas_`, `columnas_` y `buffer_
 #include <mutex>
 #include <thread>
 @pista
-Dentro de `suma`: `double total = 0;`, `std::mutex m;` y `int mitad = filas_ * columnas_ / 2;`. Cada hilo recibe una lambda `[&] { ... }` (una función sin nombre; `[&]` le deja usar las variables de fuera) con un `for`: `std::thread a{[&] { ... }};`. Dentro va el `for`, y dentro del `for`, el `std::lock_guard<std::mutex> l{m};` antes de sumar.
+Dentro de `suma`: `double total = 0;`, `std::mutex m;` y `std::size_t mitad = filas_ * columnas_ / 2;`. Cada hilo recibe una lambda `[&] { ... }` (una función sin nombre; `[&]` le deja usar las variables de fuera) con un `for`: `std::thread a{[&] { ... }};`. Dentro va el `for`, y dentro del `for`, el `std::lock_guard<std::mutex> l{m};` antes de sumar.
 @sol
 #include <cstddef>
 #include <mutex>

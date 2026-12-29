@@ -1,1 +1,1 @@
-{"orden": 3, "titulo": "Constructor y destructor", "entrada": "Cómo nace y cómo muere un vecnum, y para qué sirve explicit. Al final lo escribes tú.", "tema": "c6"}
+{"orden": 3, "titulo": "Constructor y destructor", "entrada": "Fabricamos vecnum: el constructor alquila un trastero para los números y el destructor lo devuelve.", "tema": "c4"}

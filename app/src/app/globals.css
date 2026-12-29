@@ -190,12 +190,14 @@
   .diapo ul { @apply list-disc space-y-2 pl-6; }
   .diapo li::marker { color: var(--tinta); }
   .diapo b { @apply font-semibold; }
-  pre.diapo-cod { @apply py-3 text-[14px] leading-[1.55] lg:text-[15px]; }
+  .diapo-cod { @apply font-mono font-medium; font-size: var(--letra, 15px); line-height: 1.6; tab-size: 4; }
   .diapo-cod .cl { color: var(--tinta); }
   .diapo-cod .co { @apply text-muted-foreground; }
 
   .prosa { @apply text-[1.0625rem] leading-7; overflow-wrap: break-word; }
   .prosa > * + * { @apply mt-4; }
+  /* En las guías el texto va estrecho para leer bien y el código usa todo el ancho */
+  .guia > :is(p, ul, ol, h3, h4, .ojo, .formula, details) { max-width: 70ch; }
   .prosa h3 { @apply mt-10 scroll-mt-20 text-xl font-semibold tracking-tight; }
   .prosa h4 { @apply mt-8 font-semibold; }
   .prosa ul { @apply list-disc pl-5; }

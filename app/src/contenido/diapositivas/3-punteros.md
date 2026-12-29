@@ -620,7 +620,7 @@ circulo
 # c11 | Plantillas y lambdas
 
 
-## Una plantilla es un molde | generic 6; generic 8-14
+## Una plantilla deja un hueco para el tipo | generic 6; generic 8-14
 ~~~cpp
 #include <iostream>
 #include <string>

@@ -1,0 +1,1 @@
+{"orden": 21, "titulo": "Cerrojos y esperas", "tema": "c13", "entrada": "Turnarse con un mutex, no quedarse bloqueados para siempre y avisar a quien espera."}

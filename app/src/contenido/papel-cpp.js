@@ -118,7 +118,7 @@ matrix & operator=(matrix && o) noexcept {
     capacidad_ = n * m;
 }`,
     cri: ["Bloque nuevo de <code>n * m</code> a cero", "Recorre solo hasta el mínimo de filas y de columnas", "Calcula el destino con <code>i * m + j</code> y el origen con <code>i * columnas_ + j</code>", "Libera el viejo y actualiza filas, columnas y capacidad"],
-    x: "<p>El error típico es copiar el bloque de golpe: al cambiar las columnas, los números se corren de sitio.</p>" },
+    x: "<p>El error típico es copiar el bloque de golpe: al cambiar las columnas, los números cambian de sitio.</p>" },
   { id: "pc-plantilla", s: "c11", g: "escribir", f: "Escribe", d: L3,
     q: "Escribe una clase <code>matrix&lt;T&gt;</code> mínima: constructor con filas y columnas, <code>operator()</code> para leer y escribir, y <code>map(f)</code>, que devuelve otra matriz con <code>f</code> aplicada a cada elemento. Puedes usar <code>std::vector</code>.",
     pi: "<code>template &lt;typename T&gt;</code> delante de la clase y otro <code>template &lt;typename F&gt;</code> delante de <code>map</code>.",

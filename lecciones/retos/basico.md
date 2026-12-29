@@ -2,7 +2,7 @@
 Una matriz guardada en un std::vector, y dos funciones que la recorren.
 
 @reto cpp
-Escribe la clase `matrix`, una tabla de números `double`. Es la que irás completando tema a tema, así que escríbela con calma.
+Escribe la clase `matrix`, una tabla de números `double`. Es la que irás completando tema a tema, así que escríbela con calma. Las clases se explican en la lección 3: si aún no las has visto, abre la pista, que trae la forma.
 
 - Datos privados: `filas_` y `columnas_` (de tipo `std::size_t`) y `buffer_` (`std::vector<double>`) con `filas * columnas` casillas. La casilla `(i, j)` es `i * columnas_ + j`.
 - Constructor `matrix(std::size_t filas, std::size_t columnas)`: todo a cero.

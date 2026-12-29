@@ -7,10 +7,12 @@ El ejemplo de clase es SIEMPRE `vecnum` (vector de números: `buffer_`, `tamanyo
 El temario del curso está en `../app/src/contenido/diapositivas/*.md` y `../app/src/contenido/laboratorio/cpp.md`
 (notación del curso: respétala, p. ej. Amdahl con F y S').
 
-Cada capítulo `<nombre>` son 4 ficheros: `<nombre>.js`, `<nombre>.txt`, `<nombre>.meta.json`, `retos/<nombre>.md`.
+Cada capítulo `<nombre>` son 4 ficheros (el reto es opcional): `<nombre>.js`, `<nombre>.txt`, `<nombre>.meta.json`, `retos/<nombre>.md`.
 
 ## <nombre>.txt: el guion
-Una línea por paso, en el mismo orden que `S`. 5 a 8 pasos, 30 a 45 palabras cada uno (1,5 a 2,5 minutos en total). Si algo se puede olvidar, un paso dice por qué está y qué se rompe sin ello.
+Una línea por paso, en el mismo orden que `S`. 9 a 13 pasos, 35 a 55 palabras cada uno (3 a 5 minutos). Si no cabe, el tema se parte en dos lecciones.
+Orden: enlace con la lección anterior, para qué sirve, cómo funciona con un ejemplo entero, fallo típico, lo que piden en el examen, resumen y puente a la siguiente.
+Una idea por paso. Cada palabra nueva se explica al salir. Mismas imágenes en todas: variable = caja, puntero = papel con una dirección, bloque de memoria = trastero alquilado.
 Lo lee una voz sintética: números y símbolos con letras ("cinco", "igual a"). Si en pantalla debe verse distinto de como se dice,
 `mostrado|dicho` (una sola palabra a cada lado): `b|be`, `v|ve`, `x|equis`, `std::move|muv`. Evita siglas y código largo en el guion.
 El último paso es siempre "Te toca. Completa los N huecos sin mirar atrás."
@@ -47,7 +49,7 @@ OJO: el PRIMER elemento `[0,{...}]` de cada paso debe traer TODO el estado con e
 los siguientes solo lo que cambia. Que el dibujo cambie a menudo y a la vez que se nombra cada cosa.
 `q`: pregunta al acabar el paso `{p:'pregunta',o:['tres','opciones','cortas'],ok:índice,w:'por qué'}` (opciones de máximo 40 caracteres;
 la correcta no siempre en la misma posición), o nada (pasa solo al siguiente), o `'huecos'` (solo y siempre el último, con `code:null`).
-Entre 2 y 4 preguntas por capítulo.
+Entre 2 y 4 preguntas por capítulo, separadas: cada una para la voz.
 
 El dibujo tiene que explicar el concepto de verdad (memoria, qué apunta a qué, quién hace qué). Si el tema no es de memoria,
 usa tarjetas y grupos como actores y casillas (hilos y contador, procesadores y tramos de tiempo, clase base y derivada...).

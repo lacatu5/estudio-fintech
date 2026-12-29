@@ -45,6 +45,7 @@ export function Editor({ valor, lengua, nombre, alCambiar, alEjecutar, alSalir }
           Prec.highest(keymap.of([{ key: "Mod-Enter", run: () => { f.current.alEjecutar(); return true; } }])),
           lineNumbers(), placeholder("Escribe aquí tu código"), history(), highlightActiveLine(), highlightActiveLineGutter(), indentOnInput(), bracketMatching(), indentUnit.of(lengua === "cpp" ? "    " : "  "),
           keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]), LENGUA[lengua](), syntaxHighlighting(COLORES), TEMA,
+          EditorView.lineWrapping,
           EditorView.contentAttributes.of({ "aria-label": nombre, spellcheck: "false", autocorrect: "off", autocapitalize: "off" }),
           EditorView.updateListener.of((u) => { if (u.docChanged) f.current.alCambiar(u.state.doc.toString()); }),
           EditorView.domEventHandlers({ blur: () => { f.current.alSalir(); } }),
